@@ -19,7 +19,6 @@ const INSTRUCTIONS = [
   `(${TECH.join(', ')}), and an enterprise label, for what an organisation should do now (${ENT.join(', ')}).`,
   'A label holds under the conditions its entry states, so read the entry before applying it to a situation.',
   'It defines an AI agent and its harness once, and uses both terms in those senses only: about_radar gives the definitions.',
-  `Evidence runs to ${ED.evidence_cutoff}.`,
   'Start with search_radar or check_plan; use get_entry for the judgement, the test to run first, the failure to watch for and the sources.',
   ...(sectors.length ? [`For ${sectors.map((x) => x.name.toLowerCase()).join(' or ')}, get_sector gives the sector lens: what binds there, where to start and the entries placed differently;`
     + ' search_radar, check_plan and show_radar take a sector too.'] : []),

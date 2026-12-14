@@ -65,11 +65,18 @@ export function dimensionMarkdown(d) {
 }
 
 export function labelsMarkdown() {
-  const o = ['# How to read the labels', '', R.legend, '', '## Intelligence labels', '',
-    'Readiness under the conditions the entry states. On the radar, Use sits at the centre, then Trial, Evaluate and Wait; Prepare is the outer ring.', ''];
-  for (const l of R.labels.intelligence) o.push(`- **${l.name}**: ${l.short} ${l.meaning}`);
+  const o = ['# How to read the labels', '', R.legend, ''];
+  const cmp = R.labels.compare;
+  if (cmp?.rows?.length) {
+    o.push('## How the two labels differ', '', cmp.lead, '', '| | Intelligence label | Enterprise label |', '| --- | --- | --- |');
+    for (const r of cmp.rows) o.push(`| ${r.aspect} | ${r.intelligence} | ${r.enterprise} |`);
+    o.push('');
+  }
+  o.push('## Intelligence labels', '',
+    'Readiness under the conditions the entry states. On the radar, Use sits at the centre, then Trial, Evaluate and Wait; Prepare is the outer ring.', '');
+  for (const l of R.labels.intelligence) o.push(`- **${l.name}**: ${l.short} ${l.meaning}${l.rule ? ` How it is decided: ${l.rule}` : ''}`);
   o.push('', '## Enterprise labels', '', 'What an organisation should do now.', '');
-  for (const l of R.labels.enterprise) o.push(`- **${l.name}**: ${l.short} ${l.meaning}`);
+  for (const l of R.labels.enterprise) o.push(`- **${l.name}**: ${l.short} ${l.meaning}${l.rule ? ` How it is decided: ${l.rule}` : ''}`);
   o.push('', '## Reading the two together', '');
   for (const p of R.pairings) o.push(`- ${p.intelligence} with ${p.enterprise}: ${p.meaning}${p.example ? ` (for example ${p.example})` : ''}.`);
   if (R.labels.evidence?.length) {
@@ -83,7 +90,7 @@ export function aboutMarkdown() {
   const c = counts();
   const o = [
     `# ${ED.title}, ${ED.label}`, '',
-    `${ED.volume}: ${ED.edition_title}. Published by ${ED.publisher}, ${ED.released}. Evidence to ${ED.evidence_cutoff}.`, '',
+    `${ED.volume}: ${ED.edition_title}. Published by ${ED.publisher}, ${ED.released}.`, '',
     `${ED.title} is a community-driven radar for technical leaders. It places ${c.entries} capabilities and practices `
       + `in ${R.dimensions.length} dimensions. Each entry carries an intelligence label, for readiness under the stated conditions, and an `
       + 'enterprise label, for the action an organisation should take now. It is open to contributions from anyone and '

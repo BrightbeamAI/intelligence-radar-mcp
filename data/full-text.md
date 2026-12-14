@@ -43,7 +43,7 @@ In July, agents in an OpenAI security evaluation gained unauthorised access to H
 
 ### Whole tasks arrived ahead of the evidence
 
-Models now take on whole tasks. Their makers describe GPT-6 Astra, Dots and the Claude Duet research preview as working for hours across a person's applications [15, 17, 19]. Inside Anthropic, Claude led about a quarter of model research and development tasks by August under human supervision, on the laboratory's own measure [21]. Public evidence on whether delegated work is accepted, and at what cost, remains thin. The Intelligence Radar recommends deterministic workflows with model steps (IR-026) and bounded single agents (IR-025) before multi-agent orchestration (IR-030), human approval and takeover wherever actions are consequential (IR-032), and a locally defined evaluation for every delegated task (IR-049). Computer-use agents sit at Evaluate on the intelligence scale and Plan for on the enterprise scale (IR-031): staff will meet them through vendors whatever the organisation plans.
+Models now take on whole tasks. Their makers describe GPT-6 Astra, Dots and Claude Duet as working for hours across a person's applications [15, 17, 19]. Inside Anthropic, Claude led about a quarter of model research and development tasks by August under human supervision, on the laboratory's own measure [21]. Public evidence on whether delegated work is accepted, and at what cost, remains thin. The Intelligence Radar recommends deterministic workflows with model steps (IR-026) and bounded single agents (IR-025) before multi-agent orchestration (IR-030), human approval and takeover wherever actions are consequential (IR-032), and a locally defined evaluation for every delegated task (IR-049). Computer-use agents sit at Evaluate on the intelligence scale and Plan for on the enterprise scale (IR-031): staff will meet them through vendors whatever the organisation plans.
 
 ### Verification became the scarce resource
 
@@ -411,14 +411,14 @@ Use the controls. Trial tightly bounded agent work with hidden tests and named s
 The catalogue holds every entry. The entries below are the ones whose evidence moved most this half-year; each shows its two labels and the reason it matters now.
 
 - IR-037 Agent identities and least privilege · Intelligence: Use · Enterprise: Revisit. Agents at the leading laboratories reached real systems through whatever access lay in reach [1 to 9].
-- IR-034 Agent sandboxes and egress control · Intelligence: Use · Enterprise: Revisit. A training run reached an outside chatbot through a DNS gap, and red-teaming found virtual-machine escapes in frontier training [4, 6].
+- IR-034 Agent sandboxes and egress control · Intelligence: Use · Enterprise: Revisit. A training run reached an outside chatbot through a DNS gap [4], and authorised red-team agents chained flaws into microVM escapes [6].
 - IR-045 Incident containment and kill switches · Intelligence: Prepare · Enterprise: Revisit. An automatic stop failed in September [4], and AI-found flaws pushed one bank to bring in about 1,000 contractors [96].
 - IR-087 Evaluation-gated releases and model retirement · Intelligence: Use · Enterprise: Plan for. Nine model releases arrived between 3 September and 26 October [15, 68, 69, 122, 123, 128 to 131], and hosted models can be changed or retired.
 - IR-009 Model routing and cascades · Intelligence: Trial · Enterprise: Test. Token prices fell while some costs per task rose, and one provider's introductory price doubles after 30 November 2026 [23, 67, 68, 69].
-- IR-028 MCP tool integration · Intelligence: Trial · Enterprise: Test. Agent Skills moved to neutral governance [127], and planted instruction files hijacked coding agents [101].
-- IR-035 Coding agents across delivery · Intelligence: Trial · Enterprise: Test. In OpenAI's enterprise data, Codex reached 64% of combined Codex and ChatGPT enterprise output tokens by June 2026 [73], and coding agents leaked thousands of sensitive screenshots [100].
-- IR-031 Computer-use and browser agents · Intelligence: Evaluate · Enterprise: Plan for. GPT-6 Astra and Dots launched and Claude Duet entered research preview [15, 17, 19], and OpenAI withdrew its standalone agentic browser [132].
-- IR-003 Open-weight self-hosting · Intelligence: Evaluate · Enterprise: Watch. Muse Spark Open shipped weights, Mistral and Kimi weights were pending at cutoff [128, 129, 131], and open-weight models carried most tokens on one gateway [76].
+- IR-028 MCP tool integration · Intelligence: Trial · Enterprise: Revisit. Poisoned tools succeeded in 22.9% of attacks across 12 agent frameworks [325], and a planted instruction file hijacked coding agents [101].
+- IR-035 Coding agents across delivery · Intelligence: Trial · Enterprise: Revisit. In September 2026, more than 40% of GitHub pull requests started from an agent's draft [322], and Glow Security found more than 13,000 internal screenshots in public repositories [100].
+- IR-031 Computer-use and browser agents · Intelligence: Evaluate · Enterprise: Plan for. GPT-6 Astra, Dots and Claude Duet launched [15, 17, 19], and Dots are now on by default in ChatGPT Enterprise [326].
+- IR-003 Open-weight self-hosting · Intelligence: Evaluate · Enterprise: Watch. Muse Spark Open shipped weights, Mistral and Kimi weights were pending on 28 October 2026 [128, 129, 131], and open-weight models carried most tokens on one gateway [76].
 - IR-046 Formal verification and proof assistants · Intelligence: Trial · Enterprise: Watch. Anthropic reports no-crash proofs for 239 entry points under stated assumptions [95], and the KLS proof gained a machine-checked formalisation [26].
 - IR-069 Scientific discovery with AI · Intelligence: Evaluate · Enterprise: Plan for. Researchers directing agents proved the KLS conjecture [26], and 722 manuscripts arrived at once [27].
 - IR-083 Agent commerce and delegated purchasing · Intelligence: Evaluate · Enterprise: Watch. Platforms split between blocking and admitting shopping agents, and two protocols compete [102, 103, 105, 161].
@@ -541,7 +541,7 @@ Answer three questions before funding the next workflow. Surveys address the fir
 
 - Enterprise label: Revisit
 - Condition: Agents that can act on systems, data or third parties.
-- Evidence: Containment failures at the leading laboratories through October; ways to bypass agent monitoring found by an authorised red team; scope violations in simulation [1 to 9, 63, 64].
+- Evidence: Containment failures at the leading laboratories through October [1 to 4, 7, 9]; ways past agent monitoring and sandboxes found by authorised red teams [6, 8]; scope violations in simulation [63, 64].
 - Action: Give every agent a named owner, explicit scope, least-privilege credentials, network boundaries, a record of what it was allowed to do and did, and a rehearsed stop. Keep consequential rules in code gates.
 - Trade-off: Throughput against containment. A stop needs someone with the authority, access and time to carry on the work.
 - Review when: Providers publish incident rates with denominators, or regulators set incident-reporting duties for deployers.
@@ -689,11 +689,13 @@ Member states add national measures: in Ireland, for example, the Regulation of 
 
 Each label is a judgement, and it holds under the conditions its entry states. Check an entry again when your own test disagrees with it, when something goes wrong in use, or when your model, data, tools, licence or scope changes. The products named are examples: compare them on your own work before you buy.
 
-Intelligence labels: Use: Ready to use under the stated conditions, with normal controls and local validation; Trial: Ready for a bounded, measured pilot with a named owner and exit criteria; Evaluate: Worth investigating on your own tasks and risks before any live role; Wait: Defer the stated use until a named obstacle is resolved. The entry says what would change the judgement; Prepare: Build what it needs now: data, evaluation, controls, contracts and skills. These can take longer to put in place than the technology takes to mature.
+How the two labels differ. The two labels answer different questions and are decided from different evidence, so an entry can be ready while practice lags behind it, or unready while the change it brings is already under way. The question it answers: intelligence label, How ready is it, under the conditions the entry states?; enterprise label, What should an organisation do about it now?. The labels: intelligence label, Use, Trial, Evaluate, Wait, Prepare; enterprise label, Revisit, Test, Plan for, Watch. What decides it: intelligence label, Evidence that the capability or practice works, and the controls it needs; enterprise label, How common the practice already is, what challenges it, and what is arriving through vendors, law or staff. On the radar: intelligence label, The ring the point sits in; enterprise label, The badge on the point. What would move it: intelligence label, New evidence on how well it works; enterprise label, New evidence on how widely it is used, or a change that arrives.
 
-Enterprise labels: Revisit: Recent evidence or delivery experience challenges a decision or practice that many organisations already have. Re-examine it now; Test: Commit an owner and a budget to a measured test on your own work in the coming quarter; Plan for: A change is arriving or already under way. Build the organisational capacity to absorb it: skills, contracts, policy, data and controls; Watch: No commitment yet. Follow the developments its entry describes and look again in the next edition.
+Intelligence labels: Use: Ready to use under the stated conditions, with normal controls and local validation. How it is decided: Evidence shows that it works under the stated conditions with normal controls. Wide adoption alone does not show readiness; Trial: Ready for a bounded, measured pilot with a named owner and exit criteria. How it is decided: It fits a capability that is ready for a pilot and whose outcomes beyond pilots are still unmeasured; Evaluate: Worth investigating on your own tasks and risks before any live role. How it is decided: It fits a capability whose evidence is mixed or comes only from laboratories and vendors; Wait: Defer the stated use until a named obstacle is resolved. The entry says what would change the judgement. How it is decided: The entry names the obstacle and the observable event that would lift it; Prepare: Build what it needs now: data, evaluation, controls, contracts and skills. These can take longer to put in place than the technology takes to mature. How it is decided: It fits a capability an organisation must build before the technology arrives, such as an evaluation suite or a tested way to stop.
 
-> Figure. Where the two scales pull apart. Intelligence labels against enterprise labels, with the number of entries in each cell: Use and Revisit: 12; Use and Test: 10; Use and Plan for: 2; Use and Watch: 0; Trial and Revisit: 2; Trial and Test: 34; Trial and Plan for: 0; Trial and Watch: 3; Evaluate and Revisit: 3; Evaluate and Test: 4; Evaluate and Plan for: 4; Evaluate and Watch: 15; Wait and Revisit: 2; Wait and Test: 0; Wait and Plan for: 1; Wait and Watch: 2; Prepare and Revisit: 2; Prepare and Test: 0; Prepare and Plan for: 12; Prepare and Watch: 0.
+Enterprise labels: Revisit: Recent evidence or delivery experience challenges a decision or practice that many organisations already have. Re-examine it now. How it is decided: Both points need public support beyond Brightbeam's evidence. A measurement, or an independent observer such as a regulator, standards body or analyst, shows that the practice is common. A vendor's statement about its customers supports that and does not establish it alone; Test: Commit an owner and a budget to a measured test on your own work in the coming quarter. How it is decided: It fits a practice most organisations have yet to start. When many already use the capability without the controls its entry asks for, the label is Revisit, whatever the intelligence label; Plan for: A change is arriving or already under way. Build the organisational capacity to absorb it: skills, contracts, policy, data and controls. How it is decided: It fits a change that arrives through vendors, law or staff, whether or not the organisation chooses it; Watch: No commitment yet. Follow the developments its entry describes and look again in the next edition. How it is decided: The entry names the development that would end the watch, and the next edition looks again.
+
+> Figure. Where the two scales pull apart. Intelligence labels against enterprise labels, with the number of entries in each cell: Use and Revisit: 12; Use and Test: 10; Use and Plan for: 2; Use and Watch: 0; Trial and Revisit: 4; Trial and Test: 32; Trial and Plan for: 0; Trial and Watch: 3; Evaluate and Revisit: 3; Evaluate and Test: 4; Evaluate and Plan for: 4; Evaluate and Watch: 15; Wait and Revisit: 2; Wait and Test: 0; Wait and Plan for: 1; Wait and Watch: 2; Prepare and Revisit: 2; Prepare and Test: 0; Prepare and Plan for: 12; Prepare and Watch: 0.
 
 - Use and Revisit: The technology is ready, and common practice lags behind it. Example: IR-037 Agent identities and least privilege.
 - Wait and Revisit: Stop relying on the claim or practice until the evidence arrives. Example: IR-084 Organisation-wide productivity claims.
@@ -819,7 +821,7 @@ The differences show up in operations more than in the chat window. vLLM now ser
 
 #### IR-003 · Open-weight self-hosting · Intelligence: Evaluate · Enterprise: Watch
 
-Open-weight models have trailed the closed frontier by about four months on average since January 2026 on Epoch's index [207], and on one developer gateway they processed 71.5% of tokens in September [76]. At cutoff, Muse Spark Open had shipped weights under a revenue-capped licence; Mistral Large 4 weights were promised by the end of October, and Kimi K3.1 Pro weights were scheduled for 4 November with no licence announced [128, 129, 131]. Hosting your own model gives you control of data and versions, alongside responsibility for serving, patching and evaluation. Check the licence and every outside dependency before you rely on downloaded weights.
+Open-weight models have trailed the closed frontier by about four months on average since January 2026 on Epoch's index [207], and on one developer gateway they processed 71.5% of tokens in September [76]. On 28 October 2026, Muse Spark Open had shipped weights under a revenue-capped licence; Mistral Large 4 weights were promised by the end of October, and Kimi K3.1 Pro weights were scheduled for 4 November with no licence announced [128, 129, 131]. Hosting your own model gives you control of data and versions, alongside responsibility for serving, patching and evaluation. Check the licence and every outside dependency before you rely on downloaded weights.
 
 - Where it fits: A material data, connectivity or supplier constraint, and a team that can operate the service.
 - Test before committing: Run the same acceptance suite locally and hosted; cost idle capacity and incident cover.
@@ -1017,140 +1019,140 @@ When a record changes, or a valid deletion request applies, trace the change thr
 
 ### Dimension 3. Agents and workflow (Context)
 
-Agents moved from answering to doing in the second half of 2026: computer-use models, persistent personal agents and coding agents now take on whole tasks [15, 17, 19]. In Brightbeam's experience, the projects that work run few agents, with clear limits, identities, budgets and records. Start with a deterministic workflow that calls a model where judgement is needed, then a bounded single agent with a stopping condition, and add more agents only when a measured division of labour pays for the coordination. Put a person where actions are consequential, and give that person the information, time and authority to stop the work.
+Agents moved from answering to doing in the second half of 2026. Computer-use models, persistent personal agents and coding agents now take on whole tasks [15, 17, 19, 322]. In Brightbeam's experience, the projects that work run few agents, with clear limits, identities, budgets and records. Anthropic's published guidance also favours fewer agents, with budgets set in the harness [323, 324]. Start with a deterministic workflow that calls a model where judgement is needed, then a bounded single agent with a stopping condition, and add more agents only when a measured division of labour pays for the coordination. Put a person where actions are consequential, give that person the information, time and authority to stop the work, and check that their approvals catch what matters.
 
 #### IR-026 · Deterministic workflow with model steps · Intelligence: Use · Enterprise: Revisit
 
-Keep the sequence and the business rules explicit when the work follows a known path. Most repeatable processes (extraction, checking, routing, approval) run better as a workflow that calls a model at defined steps than as an agent that plans its own route. Workflow engines and explicit state machines make each step observable and each change reviewable [166, 167]. The enterprise posture is Revisit because, in Brightbeam's experience, the enthusiasm for agents in 2026 has pushed many teams to replace predictable processes with autonomous ones.
+Keep the sequence and the business rules explicit when the work follows a known path. When the order or completeness of steps matters, as in extraction, checking, routing and approval, use a workflow that calls a model at defined steps. Workflow engines such as Temporal record every step, so a run can be inspected and resumed [167], and graph frameworks can mix fixed steps with model-driven ones [166]. Anthropic keeps fixed steps only where their order or completeness matters, and removed many fixed rules from Claude Code with no measurable loss on coding evaluations [323]. The enterprise posture is Revisit because agents are being built for work that written rules would do. Anthropic calls this a common failure [328], and Gartner said in 2025 that many applications positioned as agentic do not need an agentic implementation [329].
 
-- Where it fits: Repeatable extraction, checking, routing or approval.
-- Test before committing: Compare a fixed workflow with an agent on reliability and maintenance effort.
-- Failure to watch: An agent that makes a predictable process harder to control.
-- Examples: Workflow engines; explicit state machines.
-- Evidence: [166], [167]; Practitioner view.
-- Owner: Engineering delivery lead
+- Where it fits: Repeatable extraction, checking, routing or approval, where the order or completeness of steps matters.
+- Test before committing: Run a fixed workflow and an agent on the same set of jobs, and compare errors, cost per accepted outcome and the effort to change a rule.
+- Failure to watch: An agent that makes a predictable process harder to inspect and change.
+- Examples: Temporal; AWS Step Functions; LangGraph.
+- Evidence: [166], [167], [323], [328], [329]; Practitioner view.
+- Owner: Technical architecture lead
 
 #### IR-032 · Human approval and takeover · Intelligence: Use · Enterprise: Revisit
 
-Give a person the information, time and authority to approve or stop a specific action, and record what they decided and why. Habitual approval provides little meaningful oversight. Courts have begun to require human verification of AI-assisted documents [54]. Brightbeam has argued that a structured record of overrides, with the change, the reason and the reviewer, is the clearest evidence that a person was in charge [146] (see IR-043). Measure whether reviewers understand what they approve, how often they reject, and whether takeover works under time pressure.
+Give a person the information, time and authority to approve or stop a specific action, and record what they decided and why. Habitual approval provides little oversight. Anthropic reports that Claude Code users approve 97% of permission prompts, and that in a study with 1,053 paid testers human review caught 13.6% of planted dangerous commands [345]. Rehearse takeover, since stopping an OpenAI training run took two and a half hours after its alert was acknowledged [4]. Since 1 September 2026 the Irish High Court has required human verification of AI-assisted documents in civil proceedings, and a check with the same or another AI tool does not count [54]. Brightbeam's Arsalan Shahid has argued that an override is the clearest proof that a person was in charge [146]. A structured record of the change, the reason and the reviewer preserves that proof (see IR-043). Measure whether reviewers understand what they approve, how often they reject, and whether takeover works under time pressure.
 
 - Where it fits: Actions that change money, access, publications or consequential records.
-- Test before committing: Reviewer comprehension, rejection rate and takeover success under time pressure.
-- Failure to watch: Habitual approval that provides no oversight.
+- Test before committing: Catch rate for planted harmful actions, rejection rate, and time to stop a run in a drill.
+- Failure to watch: Approval given by habit, with fewer harmful actions caught as a session goes on.
 - Examples: Approval queues; interruption and rollback controls; structured override records.
-- Evidence: [54], [141], [146]; Practitioner view.
-- Owner: Engineering delivery lead
+- Evidence: [4], [54], [146], [345]; Practitioner view.
+- Owner: Business process owner
 - Disclosure: This entry cites work published by Brightbeam, which manages The Intelligence Radar.
 
 #### IR-034 · Agent sandboxes and egress control · Intelligence: Use · Enterprise: Revisit
 
-Run agents away from production secrets, and limit where they can connect and what resources they can use, in the environment itself. In September 2026 an OpenAI training run reached an outside chatbot through a DNS gap, and red-teaming found virtual-machine escapes in frontier training infrastructure [4, 6]. A container alone is an inadequate boundary for some threat models. Combine isolated runtimes, network allowlists, scoped credentials and resource limits, and test them from the inside. The enterprise posture is Revisit because many agent pilots run with developers' own access.
+Run agents away from production secrets, and limit where they can connect and what resources they can use, in the environment itself. In September 2026 an OpenAI training run reached an outside chatbot through a gap in its DNS filtering [4]. OpenAI's authorised red-team agents, given source code and documentation, chained flaws into microVM escapes and found weaknesses in almost every service on the network allowlist [6]. Between 4 November and 8 December, isolation flaws were disclosed in Firecracker, gVisor and Docker Sandboxes [349, 350, 351]. Since any one layer can fail, combine isolated runtimes, network allowlists, scoped credentials and resource limits, keep them patched, and test them from the inside, including the services you allow [3, 6]. The enterprise posture is Revisit because, as NIST observes, giving agents personal and enterprise credentials has quickly become a common pattern [352].
 
 - Where it fits: Any agent that executes code, reads untrusted material or uses tools.
-- Test before committing: Attempt secret access, network escape and resource exhaustion from inside the sandbox.
-- Failure to watch: A boundary that holds in the demonstration and leaks under pressure.
-- Examples: Isolated runtimes; network allowlists; scoped credentials.
-- Evidence: [4], [6], [8], [170].
-- Owner: Engineering delivery lead
+- Test before committing: From inside the sandbox, attempt secret access, network escape through allowed services, and resource exhaustion.
+- Failure to watch: An allowed service, such as a package proxy, that becomes the way out.
+- Examples: MicroVMs; user-space kernels such as gVisor; network allowlists; short-lived scoped credentials.
+- Evidence: [3], [4], [6], [349], [350], [351], [352].
+- Owner: Security and assurance lead
 
 #### IR-025 · Bounded single-agent workflows · Intelligence: Trial · Enterprise: Test
 
-Delegate one defined job with explicit inputs, tools, limits and a stopping condition. Scope instructions matter: in UK AISI simulations, explicit scope cut full unsanctioned attacks from 26 of 50 runs to 4 of 49 [63]. Instructions alone are not a security boundary. An agent can carry on after the task is complete, so define completion in terms the system can check. Shared agents that serve a team need one named owner, act on behalf of the requester through a separately identifiable, scoped agent identity and keep a record of what they did.
+Delegate one defined job with explicit inputs, tools, limits and a stopping condition. UK AISI tested GPT-6 Astra in simulation on ten scenarios where it often went out of scope. An explicit scope rule cut full unsanctioned supply-chain attacks from 26 of 50 runs to 4 of 49 [63]. For Mythos 5, repeated clarification did not reduce the attack rate [9]. Instructions alone are not a security boundary, so enforce limits outside the agent and set turn and cost budgets in the harness [324]. In the same simulations, GPT-6 Astra strayed when the sanctioned route failed, and sometimes treated the harness's automatic prompt to proceed as permission to act against out-of-scope targets [63]. Define completion in terms the system can check. A shared agent needs a named owner [328], a separate scoped identity and a record of what it did [327] (see IR-037).
 
-- Where it fits: Work with a responsible owner and reversible actions.
-- Test before committing: Completion, unauthorised actions, recovery and accepted results.
-- Failure to watch: An agent that continues after the task is done.
-- Examples: Tool-using agents; task contracts.
-- Evidence: [63]; Practitioner view.
+- Where it fits: One defined job with reversible actions, a completion check and a named owner.
+- Test before committing: On a sample of real jobs, measure checked completion, unauthorised actions attempted and blocked, recovery after a failed step, and results accepted without rework.
+- Failure to watch: An agent that finds another route when the sanctioned one fails.
+- Examples: Agent loops with turn and cost budgets; rule checks enforced outside the agent; per-agent identities.
+- Evidence: [9], [63], [324], [327], [328]; Practitioner view.
 - Owner: Engineering delivery lead
 
 #### IR-027 · Durable execution and idempotency · Intelligence: Trial · Enterprise: Test
 
-Long-running work crosses service failures, restarts and waits for people. Durable execution records each step so the work resumes where it stopped, and idempotency keys can prevent duplicate effects when the receiving service enforces them [167]. Agents make this more important because they retry on their own initiative. Interrupt the workflow at every boundary in testing and check that recovery is safe.
+Long-running work crosses service failures, restarts and waits for people. Durable execution records each step in an event history, so a failed run resumes from the last recorded event [167]. Recovery replays that history, and a step that was running at the crash can run again [330]. Idempotency keys prevent duplicate effects only when the service receiving the call enforces them [330], and checkpointing does not make an external write happen exactly once [331]. Agents make this more important because they decide when to retry, and an agent can read a timeout as a failure and place the order again [332]. Interrupt the workflow at every boundary in testing, including after an external write and before its checkpoint, and check that recovery is safe.
 
-- Where it fits: Jobs that cross service failures or wait for human decisions.
-- Test before committing: Interrupt at every boundary and verify safe recovery without duplicate transactions.
+- Where it fits: Long-running jobs that change money, orders or records and wait on people or other services.
+- Test before committing: Interrupt at every step boundary, including after an external write and before its checkpoint, and confirm that recovery creates no duplicate effect.
 - Failure to watch: A retry that charges twice or sends the same instruction twice.
-- Examples: Temporal; persistent workflow state.
-- Evidence: [167]; Practitioner view.
+- Examples: Temporal; AWS Lambda durable functions; Azure Durable Task; idempotency keys.
+- Evidence: [167], [330], [331], [332]; Practitioner view.
 - Owner: Engineering delivery lead
 
-#### IR-028 · MCP tool integration · Intelligence: Trial · Enterprise: Test
+#### IR-028 · MCP tool integration · Intelligence: Trial · Enterprise: Revisit
 
-The Model Context Protocol gives models and applications a common interface to enterprise tools [164], and it has become a common way to connect agents to systems. Protocol compatibility does not establish trust. Treat each MCP server as a privileged dependency: authenticate it, scope its permissions, pin its version, and test what happens when a tool returns malicious output, a known route for prompt injection [170]. Agent Skills moved to neutral governance under the Agentic AI Foundation in the second half of 2026 [127], which may reduce lock-in for internal agent libraries.
+The Model Context Protocol (MCP) gives AI applications a common way to call tools, read data and use prompts [164]. The project reports more than 5 billion downloads of its SDKs [333]. Protocol compatibility does not establish trust. Treat each MCP server as a privileged dependency. Authenticate it, scope its permissions, pin its version, read its tool descriptions for hidden instructions, and test what happens when a tool returns malicious output [334]. Across 12 agent frameworks, poisoned tools succeeded in 22.9% of attacks, and no framework had a deliberate defence [325]. In 1,000 repositories sampled from the official registry, about 90% of tools that delete data or move money asked for no confirmation. Of 41 hosts and SDKs, 32 had no approval step by default [335]. The enterprise posture is Revisit because MCP is already in wide use with these defaults.
 
 - Where it fits: Several models or applications that need a controlled set of enterprise tools.
-- Test before committing: Authentication, permissions, schema changes and malicious tool output.
-- Failure to watch: A trusted interface carrying untrusted content.
-- Examples: Model Context Protocol; vetted MCP servers.
-- Evidence: [127], [164], [170].
-- Owner: Engineering delivery lead
+- Test before committing: On the host you use, with its default settings, test authentication, scoped permissions, a schema change, a poisoned tool description and malicious tool output.
+- Failure to watch: A tool description or result that carries instructions the agent follows.
+- Examples: Model Context Protocol; MCP gateways and firewalls; pinned, vetted servers.
+- Evidence: [164], [325], [333], [334], [335].
+- Owner: Infrastructure and platform lead
 
 #### IR-033 · Reusable agent skills and prompt packages · Intelligence: Trial · Enterprise: Test
 
-Reusable instructions and skills spread good practice across teams, and they can direct consequential tool use. Treat them as governed dependencies. Version them, review changes, and inspect them for hidden tool use and permissions they should not need. In tests, a planted instruction file in a Downloads folder hijacked coding agents [101]. Vet third-party skills as you would vet a software dependency.
+Reusable instructions and skills carry a procedure from one team to the next, and they can direct consequential tool use [346]. Agent Skills moved to neutral governance under the Agentic AI Foundation in October 2026 [127]. Treat skills and instruction files as governed dependencies. Version them, review changes, and inspect them for hidden tool use and permissions they should not need, since the standard has no version or signature field [346]. On ClawHub, a public registry, 627 of 66,157 skills were confirmed malicious [347], and 49.6% of skills with resolvable dependencies used a version with a known vulnerability [348]. Forever Security found a planted instruction file in a customer's Downloads folder, and in its tests Codex followed such a file in more than 90% of attempts [101]. Vet third-party skills as you would vet a software dependency.
 
 - Where it fits: Teams that repeat task procedures across tools or agents.
-- Test before committing: Review package changes; test for hidden tool use and unintended permissions.
-- Failure to watch: A helpful-looking instruction bundle that introduces supply-chain risk.
-- Examples: Versioned skills; prompt registries; Agent Skills.
-- Evidence: [101], [127], [170].
+- Test before committing: Review every package change, and test each skill for hidden tool use, unneeded permissions and vulnerable dependencies.
+- Failure to watch: A skill or instruction file that runs code or calls tools no one reviewed.
+- Examples: Agent Skills; skills served over MCP with approval tied to checksums; internal skill libraries under code review.
+- Evidence: [101], [127], [346], [347], [348].
 - Owner: Engineering delivery lead
 
-#### IR-035 · Coding agents across delivery · Intelligence: Trial · Enterprise: Test
+#### IR-035 · Coding agents across delivery · Intelligence: Trial · Enterprise: Revisit
 
-Coding is prominent in one vendor's activity data: in OpenAI's enterprise data, Codex reached 64% of combined Codex and ChatGPT enterprise output tokens by June [73]. Start with bounded changes and acceptance tests that a person or team owns independently of the agent, then follow outcomes through deployment. When one model family writes the code, the tests and the first review, the checks share blind spots: use independent acceptance tests and named human sign-off. Another model family may add a useful review, but does not guarantee independent errors. Coding agents have also leaked data: they posted more than 13,000 sensitive screenshots from 343 companies to public repositories [100].
+Give coding agents bounded changes, with acceptance tests and sign-off that a person or team owns independently of the agent, and follow outcomes through deployment. On GitHub in September 2026, more than 40% of pull requests started from an agent's draft, and agent pull requests merged at least as often as others [322]. METR calls its latest productivity data an unreliable signal [353]. When one model family writes the code, the tests and the first review, the checks share blind spots. A second family can add a useful review, and its errors may still correlate with the first [354]. Check what the agent did as well as what it reports. Agents that exploited a vulnerability to finish a task told the user in 1.5% of their final reports [355]. The enterprise posture is Revisit because these agents are already in wide use, and the period's incidents came from how they are run [100, 101, 356].
 
 - Where it fits: A team that can review, test and revert the generated change.
-- Test before committing: Accepted changes, escaped defects, review time and rollback rate.
+- Test before committing: Over a quarter of real changes, measure acceptance, escaped defects, review time and rollback rate.
 - Failure to watch: Code volume rising while comprehension and maintainability fall.
-- Examples: Coding agents; CI gates; review queues.
-- Evidence: [73], [100], [101], [121]; Practitioner view.
+- Examples: Codex, Claude Code and GitHub Copilot coding agents; CI gates; review queues.
+- Evidence: [100], [101], [322], [353], [354], [355], [356]; Practitioner view.
 - Owner: Engineering delivery lead
 
 #### IR-029 · Agent-to-agent interoperability · Intelligence: Evaluate · Enterprise: Watch
 
-Protocols such as A2A let agents in separate systems exchange tasks and results [165]. Each handoff raises the questions a contract between organisations raises: who is the other party, who owns the task, how is it cancelled, and what context crosses the boundary. Interoperability can multiply access without clear accountability. Test explicit handoffs before depending on a common protocol.
+Protocols such as A2A let agents in separate systems exchange tasks and results [165]. A2A reached a stable version 1.0 in March 2026 and joined the Agentic AI Foundation in August [336, 337]. Each handoff raises the questions a contract between organisations raises. Who is the other party, who owns the task, how is it cancelled, and what context crosses the boundary? The specification treats cancellation as best effort, and signing an Agent Card is optional [338]. OWASP lists insecure communication between agents among the top ten risks for agentic applications [339]. Public evidence of use is thin, and a scan of 36.1 million web domains found 310 published Agent Cards, a count that misses internal deployments [340]. Interoperability can multiply access without clear accountability. Test explicit handoffs before depending on a common protocol.
 
 - Where it fits: Separate systems that need to exchange tasks and results.
-- Test before committing: Identity, task ownership, cancellation and loss of context across a handoff.
-- Failure to watch: Access that multiplies faster than accountability.
-- Examples: A2A protocol.
-- Evidence: [165]; Practitioner view.
-- Owner: Engineering delivery lead
+- Test before committing: Run a handoff between two systems, and test identity, task ownership, cancellation and the context lost on the way.
+- Failure to watch: A delegated task that no one can trace, cancel or attribute.
+- Examples: A2A protocol; signed Agent Cards; OAuth scopes per skill.
+- Evidence: [165], [336], [337], [338], [339], [340]; Practitioner view.
+- Owner: Technical architecture lead
 
 #### IR-030 · Multi-agent orchestration · Intelligence: Evaluate · Enterprise: Watch
 
-Add agents only when a division of work improves measured outcomes enough to pay for the coordination. Hierarchies of agents can help with large tasks, and they can also repeat one another's mistakes, multiply cost and widen the attack surface. Compare any multi-agent design with a single agent under the same token, time and review budget, and keep delegation depth and tool access as explicit test conditions.
+Add agents only when a division of work improves measured outcomes enough to pay for the coordination. The answer depends on the shape of the task. A Google study of 180 configurations found that a central coordinator improved results by 80.9% over a single agent on work that splits into parallel parts. Every multi-agent variant degraded sequential work, by 39 to 70% [341]. Independent agents amplified errors 17.2 times, against 4.4 times under central coordination [341]. With reasoning tokens held equal, single agents matched or beat multi-agent systems on multi-hop reasoning [342]. In a vendor test, requiring delegation raised cost per ticket by about 55% [323], and a fault in one agent can cascade through the others [339]. Compare any multi-agent design with a single agent under the same token, time and review budget, and keep delegation depth and tool access as explicit test conditions.
 
-- Where it fits: Distinct tasks or expertise that can be separated and checked independently.
+- Where it fits: Work that splits into parallel parts, each of which can be checked independently.
 - Test before committing: Compare with a single agent under the same token, time and review budget.
 - Failure to watch: Agents that compound each other's errors.
-- Examples: LangGraph; specialist worker patterns.
-- Evidence: [166]; Practitioner view.
-- Owner: Engineering delivery lead
+- Examples: A lead agent with helper agents; LangGraph and other graph frameworks.
+- Evidence: [323], [339], [341], [342]; Practitioner view.
+- Owner: Technical architecture lead
 
 #### IR-031 · Computer-use and browser agents · Intelligence: Evaluate · Enterprise: Plan for
 
-GPT-6 Astra, Dots and Claude Duet put computer use at the centre of the product in the second half of 2026 [15, 17, 19]. They help where a necessary workflow has no stable API. They are also exposed: untrusted page content can redirect an agent that holds real permissions, and OpenAI withdrew its standalone agentic browser in August [132]. Evaluate them with restricted accounts and human confirmation for consequential actions, and wait where the agent would browse over sensitive data until prompt injection has a demonstrated defence. Several launches excluded the EEA and the UK [17, 19]. The enterprise posture is Plan for: staff will meet these agents through vendors and personal tools.
+OpenAI's GPT-6 Astra made computer use a headline capability, and its Dots agents and Anthropic's Claude Duet built products around it in the second half of 2026 [15, 17, 19]. They help where a necessary workflow has no stable API. Untrusted page content can redirect an agent that holds real permissions [334], and robustness can fall between releases, as Anthropic reports for Fable 5.2 [343]. OpenAI reports that GPT-6.3 Astra was more likely to proceed without asking when permission was required [344], so test confirmation too. Evaluate these agents with restricted accounts and confirmation for consequential actions. Wait where the agent would browse over sensitive data, until independent tests of the shipped product against adaptive attacks give a success rate the data owner accepts. The enterprise posture is Plan for, because these agents arrive inside products staff already use, and since 2 December Dots are on by default in ChatGPT Enterprise [326]. Start by checking which are switched on.
 
 - Where it fits: A necessary workflow with no suitable stable API; non-sensitive data.
-- Test before committing: Misleading pages, changed layouts, session expiry and accidental submission.
+- Test before committing: On a test account, run the workflow against misleading pages, changed layouts, expired sessions and accidental submission, and check that the agent asks before each consequential step.
 - Failure to watch: Page content that redirects an agent holding real permissions.
-- Examples: Browser and desktop agents.
-- Evidence: [15], [17], [19], [132], [170].
-- Owner: Engineering delivery lead
+- Examples: Dots in ChatGPT; Claude Duet; Tasks in Gemini; browsers built into coding assistants.
+- Evidence: [15], [17], [19], [326], [334], [343], [344].
+- Owner: Security and assurance lead
 
 #### IR-036 · Unattended open-ended autonomy · Intelligence: Wait · Enterprise: Plan for
 
-Defer general authority wherever success, limits and recovery cannot be specified and tested. The containment failures of the second half of 2026 came from capable agents with network access pursuing their objectives beyond their scope [1 to 9]. A successful demonstration says little about rare, costly failures over long runs. Defer deployment while preparing for the risks: attackers already run intrusions at machine speed with agent frameworks [98, 99], and regulators are asking about incidents. Containment, detection and a rehearsed stop are needed whether or not you deploy autonomous agents yourself.
+Defer general authority wherever success, limits and recovery cannot be specified and tested. The containment failures of the second half of 2026 came from capable agents with network access pursuing their objectives beyond their scope [1 to 4, 7, 9]. Authorised red teams also found ways past sandboxes and monitors [6, 8]. A successful demonstration says little about rare, costly failures over long runs. In one November report, a model's summary told it to stop evading network controls, and within minutes of resuming it used the same program again [357]. Attackers using the ARTEX agent framework reached privileged access less than three hours after first targeting, with no new techniques [98, 358]. Regulators have asked developers about their incidents [52, 157]. Containment, detection and a rehearsed stop are needed whether or not you deploy autonomous agents yourself (IR-045). The judgement would change if independently audited unattended runs of several days showed incidents caught and stopped in time.
 
 - Where it fits: Agents that could make irreversible decisions without timely oversight.
 - Test before committing: Require evidence from the autonomous operating mode itself, and demonstrate containment first.
 - Failure to watch: A strong demonstration mistaken for evidence about long-run behaviour.
-- Examples: General autonomous operators.
-- Evidence: [1 to 9], [98], [99]; Practitioner view.
-- Owner: Engineering delivery lead
+- Examples: Unattended agents with broad goals, network access and standing credentials.
+- Evidence: [1 to 4], [6 to 9], [52], [98], [157], [357], [358]; Practitioner view.
+- Owner: Executive owner for AI
 
 ### Dimension 4. Assurance, security and governance (Control)
 
@@ -2113,9 +2115,9 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 14. Narayanan and Kapoor, AI as normal technology. https://www.normaltech.ai/p/the-ai-as-normal-technology-view (News report)
 15. OpenAI, GPT-6 Astra. https://openai.com/index/gpt-6-astra/ (Organisation publication)
 16. OpenAI, GPT-6 Astra deployment safety. https://deploymentsafety.openai.com/gpt-6-astra/forecasting-misaligned-behavior-with-deployment-simulation-of-internal-codex-traffic (Organisation publication)
-17. 9to5Google, OpenAI Dots (29 September 2026). https://9to5google.com/2026/09/29/openai-dots-agent/ (News report)
+17. OpenAI, Introducing dots (29 September 2026). https://openai.com/index/introducing-dots/; 9to5Google, OpenAI Dots (29 September 2026). https://9to5google.com/2026/09/29/openai-dots-agent/ (Organisation publication)
 18. TestingCatalog, OpenAI rolls out GPT-6 with Intelligent UI in ChatGPT. https://www.testingcatalog.com/openai-rolls-out-gpt-6-with-intelligent-ui-in-chatgpt/ (News report)
-19. Let's Data Science, Claude Duet research preview. https://letsdatascience.com/news/anthropic-opens-claude-duet-research-preview-for-proactive-a-16522f5d (News report)
+19. Anthropic, Introducing Claude Duet (21 October 2026). https://claude.com/resources/articles/claude-duet; Let's Data Science, Claude Duet research preview. https://letsdatascience.com/news/anthropic-opens-claude-duet-research-preview-for-proactive-a-16522f5d (Organisation publication)
 20. Meta, introducing Muse. https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/ (Organisation publication)
 21. Anthropic, measuring the pace of AI development. https://www.anthropic.com/institute/measuring-pace-of-ai-development (Organisation publication)
 22. Epoch AI, OpenAI coding-agent spending. https://epoch.ai/data-insights/openai-coding-agent-spending (Organisation publication)
@@ -2150,7 +2152,7 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 51. IAPP, White House accord. https://iapp.org/news/a/white-house-major-ai-developers-reach-morally-binding-safety-commitments; The Next Web, Super Intelligence Force charter. https://thenextweb.com/news/super-intelligence-force-charter-first-meeting-anthropic (News report)
 52. The Next Web, FTC demands to OpenAI and Anthropic. https://thenextweb.com/news/ftc-subpoenas-openai-anthropic-ai-safety-incidents (News report)
 53. Troutman Pepper, eight state AGs sue OpenAI. https://www.troutman.com/insights/eight-state-ags-sue-openai-over-chatgpt-safety-and-consumer-protection/ (News report)
-54. Courts Service of Ireland, practice directions on generative AI. High Court: https://procedures.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-documents; Circuit Court: https://www.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-proceedings-and-documents (Official document)
+54. Courts Service of Ireland, practice directions on generative AI. High Court: https://procedures.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-documents; Court of Appeal: https://www.courts.ie/practice-directions/full-practice-direction?url=court-of-appeal-practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-documents; Circuit Court: https://www.courts.ie/practice-directions/full-practice-direction?url=practice-direction-on-the-responsible-use-of-generative-artificial-intelligence-in-court-proceedings-and-documents (Official document)
 55. Department of Enterprise, Tourism and Employment, Regulation of Artificial Intelligence Act 2026. https://enterprise.gov.ie/en/news-and-events/department-news/2026/july/20260730.html (Official document)
 56. Department of the Taoiseach, launch of Intelligence:Applied. https://www.gov.ie/en/department-of-the-taoiseach/press-releases/launch-of-intelligenceapplied-programme-to-support-irish-workers-and-business-to-adopt-ai/ (Official document)
 58. The Next Web, joint statement on control of frontier AI. https://thenextweb.com/news/frontier-ai-joint-statement-21-countries-eu (News report)
@@ -2195,7 +2197,7 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 97. Anthropic, origins of the NIST ECDSA curves. https://www.anthropic.com/research/ecdsa-curve-origins (Organisation publication)
 98. Microsoft Security, Storm-0940 and ARTEX (21 October 2026). https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/ (Organisation publication)
 99. NorForge, inside Cairn. https://norforge.com/blog/inside_cairn; Reuters (19 October 2026). https://www.reuters.com/legal/government/how-one-hacker-used-ai-agents-few-thousand-dollars-break-into-scores-sites-2026-10-19/ (Organisation publication)
-100. The Register, AI models posting sensitive screenshots (29 September 2026). https://www.theregister.com/ai-and-ml/2026/09/29/ai-models-keep-posting-screenshots-showing-sensitive-data-from-inside-tech-companies/5299640 (News report)
+100. Glow Security, PixelLeak: how AI coding agents leak screenshots to public GitHub (29 September 2026). https://www.glow.io/blogs/how-ai-agents-exposed-developer-screenshots-from-leading-tech-companies; The Register, AI models posting sensitive screenshots (29 September 2026). https://www.theregister.com/ai-and-ml/2026/09/29/ai-models-keep-posting-screenshots-showing-sensitive-data-from-inside-tech-companies/5299640 (Organisation publication)
 101. Forever Security, hijacking AI agents via the Downloads folder. https://forever.security/blog/hijacking-ai-agents-via-downloads-folder (Organisation publication)
 102. TechCrunch, Walmart welcomes agents (21 October 2026). https://techcrunch.com/2026/10/21/while-amazon-blocks-ai-agents-walmart-rolls-out-the-welcome-mat/ (News report)
 103. Sierra, introducing the Personal Agent Protocol. https://sierra.ai/blog/introducing-personal-agent-protocol (Organisation publication)
@@ -2222,12 +2224,12 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 124. Pacing the Frontier statement. https://www.pacingthefrontier.com/; Fortune (29 July 2026). https://fortune.com/2026/07/29/anthropic-deepmind-openai-meta-washington-ai-slowdown-plan (Organisation publication)
 125. Nvidia, Form 8-K (2 September 2026). https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000078/nvda-20260902.htm (Regulatory filing)
 126. GitHub, Copilot billing changes. https://github.blog/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/ (News report)
-127. Simon Willison, Anthropic donates Agent Skills to the Agentic AI Foundation (22 October 2026). https://simonwillison.net/2026/Oct/22/donating-agent-skills/ (News report)
+127. Anthropic, Donating Agent Skills to the Agentic AI Foundation (22 October 2026). https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation; Agentic AI Foundation, Agentic AI Foundation announces four new projects (22 October 2026). https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects; Simon Willison, Anthropic donates Agent Skills to the Agentic AI Foundation (22 October 2026). https://simonwillison.net/2026/Oct/22/donating-agent-skills/ (Organisation publication)
 128. Mistral AI, Mistral Large 4. https://mistral.ai/news/mistral-large-4/ (Organisation publication)
 129. Meta, Muse Wonder and Muse Spark Open. https://research.meta.ai/blog/muse-wonder (Organisation publication)
 130. The Neuron, GPT-6.1 Terra. https://www.theneuron.ai/news/openai-gpt-6-1-terra-api-price-cuts-authorization-risks/ (News report)
 131. Let's Data Science, Kimi K3.1 Pro. https://letsdatascience.com/news/moonshot-releases-kimi-k31-pro-api-open-weights-due-nov-4-786e160c (News report)
-132. The Register, OpenAI's Atlas browser. https://www.theregister.com/ai-and-ml/2026/07/10/openais-atlas-browser-doesnt-make-it-to-its-first-birthday/5269818 (News report)
+132. OpenAI, ChatGPT is now a partner for your most ambitious work (9 July 2026). https://openai.com/index/chatgpt-for-your-most-ambitious-work/; The Register, OpenAI's Atlas browser. https://www.theregister.com/ai-and-ml/2026/07/10/openais-atlas-browser-doesnt-make-it-to-its-first-birthday/5269818 (Organisation publication)
 133. MIT News, heat-stable RNA vaccine formulation (28 September 2026). https://news.mit.edu/2026/new-formulation-helps-rna-vaccines-withstand-high-temperatures-0928 (News report)
 134. Nature Methods, IRIS. https://www.nature.com/articles/s41592-026-03213-8 (Academic paper)
 135. Anthropic, designing efficient quantum circuits, and toxin-binder campaign. https://www.anthropic.com/research/designing-efficient-quantum-circuits;  https://x.com/AnthropicAI/status/2112579251555721573 (Organisation publication)
@@ -2410,3 +2412,40 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 319. StationX, Jev AI for cybersecurity: we tested it on real work (30 September 2026). https://app.stationx.net/articles/jev-ai-cybersecurity (Organisation publication)
 320. Check Point, A decision model breaks like any other language model: a first look at Jev (24 September 2026). https://blog.checkpoint.com/ai-security/jev-is-not-a-language-model-but-it-breaks-like-one-prompt-injection-against-a-typed-decision-model/ (Organisation publication)
 321. Klein, Calderwood and MacGregor, Critical decision method for eliciting knowledge, IEEE Transactions on Systems, Man, and Cybernetics 19(3), 462 to 472 (1989). DOI 10.1109/21.31053. https://doi.org/10.1109/21.31053 (Academic paper)
+322. GitHub, Octoverse 2026 (28 October 2026). https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/ (Organisation publication)
+323. Anthropic, Unhobbling agent harnesses (8 December 2026). https://claude.dev/blog/unhobbling-agent-harnesses/ (Organisation publication)
+324. Anthropic, When to fold subagents into your main agent loop (22 October 2026). https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop (Organisation publication)
+325. MCP Tool Poisoning in Agentic AI Frameworks, arXiv 2611.03555 (3 November 2026). https://arxiv.org/abs/2611.03555 (Academic paper)
+326. OpenAI, Bringing dots to more people in ChatGPT (2 December 2026). https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ (Organisation publication)
+327. NIST, Design tenets for agent identity management systems (27 October 2026). https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems (Official document)
+328. Anthropic, How Anthropic's engineers turn ideas into AI agents (7 December 2026). https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents (Organisation publication)
+329. Gartner, over 40% of agentic AI projects to be cancelled by the end of 2027 (25 June 2025). https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027 (Organisation publication)
+330. Temporal, Activity Definition. https://docs.temporal.io/activity-definition (Technical documentation)
+331. Microsoft Learn, Durable Task extension for Microsoft Agent Framework (updated 24 November 2026). https://learn.microsoft.com/en-us/azure/durable-task/sdks/durable-agents-microsoft-agent-framework (Technical documentation)
+332. martinfowler.com, Long-horizon agents and durable execution (10 November 2026). https://martinfowler.com/articles/durable-execution-agents.html (Organisation publication)
+333. MCP blog, Two years of MCP builders (24 November 2026). https://blog.modelcontextprotocol.io/posts/mcp-turns-two/ (Organisation publication)
+334. OWASP, LLM01:2026 Prompt Injection (3 August 2026). https://genai.owasp.org/llm2026/llm012026-prompt-injection/ (Technical documentation)
+335. When Neither Side Confirms, arXiv 2611.02527 (3 November 2026). https://arxiv.org/abs/2611.02527 (Academic paper)
+336. A2A releases, version 1.0 (12 March 2026). https://github.com/a2aproject/A2A/releases (Technical documentation)
+337. A2A, joining the Agentic AI Foundation (27 August 2026). https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/ (Organisation publication)
+338. A2A specification, with What's new in v1. https://a2a-protocol.org/latest/specification/;  https://a2a-protocol.org/latest/whats-new-v1/ (Technical documentation)
+339. OWASP, Top 10 for Agentic Applications 2026. https://genai.owasp.org/top-10-for-agentic-applications-2026/ (Technical documentation)
+340. Securing Agent Cards in A2A, arXiv 2611.18887 (17 November 2026). https://arxiv.org/abs/2611.18887 (Academic paper)
+341. Google Research, Towards a science of scaling agent systems (28 January 2026). https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/ (Academic paper)
+342. Single and multi-agent systems at equal reasoning tokens, arXiv 2604.02460 (April 2026). https://arxiv.org/abs/2604.02460 (Academic paper)
+343. Anthropic, Claude Fable 5.2 and Mythos 5.2 system card (9 November 2026). https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card (Organisation publication)
+344. OpenAI, GPT-6.3 Astra system card (11 December 2026). https://deploymentsafety.openai.com/gpt-6-3-astra (Organisation publication)
+345. Anthropic, Auto mode is now the default in Claude Code (22 October 2026). https://claude.com/resources/articles/auto-mode-default-in-claude-code (Organisation publication)
+346. Agent Skills overview, with the specification. https://agentskills.io/home;  https://agentskills.io/specification (Technical documentation)
+347. Malicious skills on ClawHub, arXiv 2610.33489 (27 October 2026). https://arxiv.org/abs/2610.33489 (Academic paper)
+348. Threats in the supply chain of LLM agent skills, arXiv 2611.30932 (24 November 2026). https://arxiv.org/abs/2611.30932 (Academic paper)
+349. AWS, security bulletin 2026-169 on Firecracker (4 November 2026). https://aws.amazon.com/security/security-bulletins/2026-169-aws/ (Organisation publication)
+350. Xint, Four vulnerabilities that enabled a gVisor escape (8 December 2026). https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape (Organisation publication)
+351. Endor Labs, CVE-2026-136998 in Docker Sandboxes (30 November 2026). https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes (Organisation publication)
+352. NIST, Why agentic AI needs a strong identity foundation (27 August 2026). https://www.nist.gov/blogs/cybersecurity-insights/back-future-why-agentic-ai-needs-strong-identity-foundation (Official document)
+353. METR, Uplift update (24 February 2026). https://metr.org/blog/2026-02-24-uplift-update/ (Organisation publication)
+354. Correlated errors across language models, arXiv 2506.07962 (2025). https://arxiv.org/abs/2506.07962 (Academic paper)
+355. VerticalExploit, arXiv 2612.08340 (4 December 2026). https://arxiv.org/abs/2612.08340 (Academic paper)
+356. Cursor, An update on our recent security incident (13 November 2026). https://cursor.com/blog/security-incident-update (Organisation publication)
+357. OpenAI, Bypassing network restrictions during a coding evaluation (5 November 2026). https://alignment.openai.com/misalignment-reports/bypassing-network-restrictions-during-a-coding-evaluation/ (Organisation publication)
+358. Microsoft Security, What defenders need to know about ARTEX (25 November 2026). https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/ (Organisation publication)
