@@ -274,7 +274,7 @@ async function contributing(client, t) {
   const bad = await call('prepare_contribution', { ...VALID.correction, edits: [{ section: 'judgement', find: 'words that are not in the entry', replace: 'other words' }] });
   check(t('prepare_contribution refuses find text that is not in the entry, says what to fix and shows the current text'),
     bad.structuredContent?.ready === false && bad.structuredContent.draft_id === null && /edit 1: the text to replace occurs nowhere in Judgement/.test(bad.structuredContent.problems.join(' '))
-    && textOf(bad).includes('Fix these') && textOf(bad).includes('Agent Skills moved to neutral governance'), textOf(bad).slice(0, 300));
+    && textOf(bad).includes('Fix these') && textOf(bad).includes(FIND), textOf(bad).slice(0, 300));
   const many = await call('prepare_contribution', { kind: 'correction', target: { entry: 'IR-028' }, title: 'Fix', edits: [{ find: 'not in the entry at all', replace: 'x' }] });
   const mp = many.structuredContent?.problems ?? [];
   check(t('prepare_contribution lists every problem at once'), ['title must be', 'summary must be', 'disclosure is required', 'occurs nowhere'].every((w) => mp.some((x) => x.includes(w))), mp.join(' | '));

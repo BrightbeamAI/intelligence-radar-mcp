@@ -352,7 +352,7 @@ $('#rv-expand').addEventListener('click', async () => {
 // ------------------------------------------------------------------ start
 const ed = DATA.edition;
 $('#rv-edition').textContent = `${ed.label} · ${ed.volume}`;
-$('#rv-foot').innerHTML = `${esc(ed.volume)}: ${esc(ed.edition_title)}. Evidence to ${esc(ed.evidence_cutoff)}. Managed by Brightbeam. `
+$('#rv-foot').innerHTML = `${esc(ed.volume)}: ${esc(ed.edition_title)}. Managed by Brightbeam. `
   + `<a href="${esc(ed.site_url)}" data-link>${esc(ed.site_url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</a>`;
 $('#rv-foot a').addEventListener('click', (ev) => { ev.preventDefault(); openLink(ed.site_url); });
 S.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
