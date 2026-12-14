@@ -1962,7 +1962,7 @@ Lengthen refresh cycles where you can, secure supply early through supplier agre
 
 ## The sector lens
 
-How The Intelligence Radar reads in six sectors: the rules that bind there, with their dates; three entries to start with; the entries placed differently there, each with its reason and primary sources; and what to hold back. Elsewhere, an entry's labels hold as the catalogue gives them. The rules are the EU's unless a card says otherwise; check national measures, and your organisation's role, before applying a date (IR-092).
+How The Intelligence Radar reads in four sectors: the rules that bind there, with their dates; three entries to start with; the entries placed differently there, each with its reason and primary sources; and what to hold back. Elsewhere, an entry's labels hold as the catalogue gives them. The rules are the EU's unless a card says otherwise; check national measures, and your organisation's role, before applying a date (IR-092).
 
 ### The sector lens: Financial services (Banking, payments and lending)
 
@@ -1987,30 +1987,6 @@ Hold back:
 - IR-048 High-stakes autonomous decisions: A consumer can ask for a person to explain and review any automated assessment: keep someone ready, with the record and the authority to change it, for every credit decision about a person. [253]
 
 Entries that matter most here: IR-013, IR-021, IR-032, IR-037, IR-038, IR-043, IR-044, IR-048, IR-053, IR-054, IR-061, IR-062, IR-067, IR-074, IR-078, IR-085, IR-087, IR-090, IR-092, IR-093, IR-103.
-
-### The sector lens: Insurance (Life, health and general insurance)
-
-Price without proxies, and keep a person on every refusal.
-
-What binds:
-- AI that assesses risk and sets prices for individuals in life and health insurance is high-risk under the AI Act, and an insurer must assess its impact on fundamental rights before using it. These obligations apply from 2 December 2027, and to systems already in use once they change significantly. [254, 49, 271]
-- Since 21 December 2012, a person's sex may not lead to different premiums or benefits in the EU. [257]
-- For AI outside the high-risk class, such as claims handling, fraud detection and pricing outside life and health, EIOPA's Opinion of 6 August 2025 sets out what Solvency II and the Insurance Distribution Directive already expect: data governance, records, fairness, explainability and human oversight, in proportion to the risk. [258]
-
-Start with:
-- IR-016 Document parsing and OCR: Start with claims and policy documents, checking every extraction against the page.
-- IR-061 Classical tabular ML baselines: Keep an explainable baseline beside every pricing and claims model.
-- IR-053 Drift, slices and uncertainty: Watch pricing and claims outcomes by customer group, so drift and unfair outcomes show early.
-
-Placed differently here:
-- IR-062 Tabular foundation models: Intelligence Evaluate, Enterprise Watch here (elsewhere Trial and Test). Pricing life and health cover for individuals is high-risk from December 2027, and sex may not move a premium. Treat a pricing model you cannot explain, or cannot test for proxies of sex, as not ready. [254, 257]
-- IR-043 Structured oversight records: Intelligence Evaluate, Enterprise Test here (elsewhere Evaluate and Plan for). EIOPA expects records of AI systems in proportion to their risk, and life and health pricing needs an impact assessment from December 2027. Test that a real underwriting decision can be reconstructed from its record. [258, 254]
-- IR-090 Resilience and supplier exit: Intelligence Prepare, Enterprise Revisit here (elsewhere Prepare and Plan for). DORA applies to most insurers and reinsurers: exit strategies for ICT services behind critical or important functions already apply. Check that your AI suppliers are in them. [255]
-
-Hold back:
-- IR-048 High-stakes autonomous decisions: People can contest a decision made solely by automated processing and ask for a person to step in. Keep someone who can explain and change the outcome ready for every refusal of cover and every claim denial. [259]
-
-Entries that matter most here: IR-004, IR-013, IR-016, IR-021, IR-032, IR-043, IR-044, IR-048, IR-053, IR-061, IR-062, IR-064, IR-066, IR-067, IR-074, IR-075, IR-085, IR-090, IR-092, IR-103.
 
 ### The sector lens: Pharma and biotech (Discovery, clinical trials and manufacturing)
 
@@ -2082,29 +2058,6 @@ Hold back:
 - IR-071 Robotics and vision-language-action systems: Keep self-learning models out of safety functions: from 20 January 2027, machinery whose safety functions rely on self-evolving machine learning needs a notified body's assessment. [267]
 
 Entries that matter most here: IR-004, IR-016, IR-022, IR-042, IR-045, IR-053, IR-061, IR-063, IR-064, IR-065, IR-066, IR-068, IR-070, IR-071, IR-072, IR-077, IR-085, IR-086, IR-090, IR-093, IR-096, IR-104, IR-107.
-
-### The sector lens: Public services (Benefits, services and public bodies)
-
-Explain every decision about a person, and keep the service open to everyone.
-
-What binds:
-- AI social scoring that leads to unjustified or unrelated harmful treatment of people has been banned in the EU since 2 February 2025, for public bodies and companies alike. [254]
-- From 2 December 2027, AI used by or for public authorities to assess eligibility for essential public benefits and services, healthcare included, or to grant, reduce, revoke or reclaim them, is high-risk: before using it, a public body must assess its impact on fundamental rights and register the use in the EU database. Systems already in use must comply by 2 August 2030. [254, 49, 271]
-- Public sector websites and mobile apps must be perceivable, operable, understandable and robust, a duty in force since 2019 for newer websites, 2020 for the rest and 2021 for apps. An AI assistant a public body puts on them is held to the same duty. [270]
-
-Start with:
-- IR-085 AI service and dependency inventory: Keep a register of every AI system in use, with its owner; impact assessments and EU database entries start from it.
-- IR-076 Enterprise search and knowledge assistance: Help staff find policy and case guidance, with permissions applied and sources shown.
-- IR-073 Document drafting and analysis assistants: Draft letters and summaries that a caseworker checks against the file.
-
-Placed differently here:
-- IR-082 Accessible and multilingual AI services: Intelligence Trial, Enterprise Revisit here (elsewhere Trial and Test). Accessibility duties for public websites and apps already apply, and an AI assistant on them is no exception. Re-examine the ones you run with the people and assistive technologies they must serve. [270]
-- IR-043 Structured oversight records: Intelligence Evaluate, Enterprise Test here (elsewhere Evaluate and Plan for). An explanation on request depends on a record of how each decision was made, and the impact assessment on records of how the system is used. Test that a real case can be reconstructed from its record before December 2027. [254, 49]
-
-Hold back:
-- IR-048 High-stakes autonomous decisions: Keep a caseworker who can explain and change the outcome in every decision about a benefit or service: a person affected by a decision with legal or similarly significant effects can ask for an explanation of the AI's role. [254]
-
-Entries that matter most here: IR-005, IR-013, IR-021, IR-032, IR-043, IR-044, IR-048, IR-053, IR-073, IR-074, IR-075, IR-076, IR-081, IR-082, IR-085, IR-090, IR-091, IR-092, IR-103.
 
 ### Smaller organisations, in any sector: start with one workflow and one owner.
 
@@ -2396,9 +2349,6 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 254. EUR-Lex, Regulation (EU) 2024/1689, the AI Act: Articles 2(6), 5(1)(c), 6(1), 26(8), 27, 43(4), 86 and 113, and Annexes I and III (13 June 2024). https://eur-lex.europa.eu/eli/reg/2024/1689/oj (Official document)
 255. EUR-Lex, Regulation (EU) 2022/2554, the Digital Operational Resilience Act, Articles 3(21), 28 and 64 (14 December 2022). https://eur-lex.europa.eu/eli/reg/2022/2554/oj (Official document)
 256. European Supervisory Authorities, designation of critical ICT third-party providers under DORA (18 November 2025). https://www.eiopa.europa.eu/european-supervisory-authorities-designate-critical-ict-third-party-providers-under-digital-2025-11-18_en (Official document)
-257. EUR-Lex, Court of Justice of the EU, Case C-236/09, Test-Achats: sex may not lead to different insurance premiums and benefits from 21 December 2012 (1 March 2011). https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62009CJ0236 (Official document)
-258. EIOPA, Opinion on AI governance and risk management (6 August 2025). https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en (Official document)
-259. EUR-Lex, Regulation (EU) 2016/679, the General Data Protection Regulation, Article 22 (27 April 2016). https://eur-lex.europa.eu/eli/reg/2016/679/oj (Official document)
 260. European Commission, EudraLex Volume 4, Good Manufacturing Practice, Annex 11: Computerised Systems (applies from 30 June 2011). https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf (Official document)
 261. European Commission, consultation on EudraLex Volume 4: revised Chapter 4 and Annex 11, and the draft Annex 22 on AI (7 July to 7 October 2025). https://health.ec.europa.eu/consultations/stakeholders-consultation-eudralex-volume-4-good-manufacturing-practice-guidelines-chapter-4-annex_en; Draft Annex 22. https://health.ec.europa.eu/document/download/5f38a92d-bb8e-4264-8898-ea076e926db6_en?filename=mp_vol4_chap4_annex22_consultation_guideline_en.pdf (Official document)
 262. EMA and US FDA, Guiding principles of good AI practice in drug development (January 2026). https://www.ema.europa.eu/en/documents/other/guiding-principles-good-ai-practice-drug-development_en.pdf (Official document)
@@ -2409,7 +2359,6 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 267. EUR-Lex, Regulation (EU) 2023/1230 on machinery: Article 54 and Annex I, Part A, points 5 and 6, with the corrigendum setting the date of application at 20 January 2027 (14 June 2023). https://eur-lex.europa.eu/eli/reg/2023/1230/oj; Corrigendum. https://eur-lex.europa.eu/eli/reg/2023/1230/corrigendum/2023-07-04/oj/eng (Official document)
 268. EUR-Lex, Regulation (EU) 2024/2847, the Cyber Resilience Act: Articles 13(5), 14 and 71 (23 October 2024). https://eur-lex.europa.eu/eli/reg/2024/2847/oj (Official document)
 269. EUR-Lex, Directive (EU) 2024/2853 on liability for defective products: Articles 2, 4, 7 and 11 (23 October 2024). https://eur-lex.europa.eu/eli/dir/2024/2853/oj (Official document)
-270. EUR-Lex, Directive (EU) 2016/2102 on the accessibility of the websites and mobile applications of public sector bodies: Articles 4 and 12 (26 October 2016). https://eur-lex.europa.eu/eli/dir/2016/2102/oj (Official document)
 271. EUR-Lex, Regulation (EU) 2026/1744, the Digital Omnibus on AI: Article 1(39) to (41), amending Articles 111 and 113 and Annex I of the AI Act, and Article 3, amending the Machinery Regulation (8 July 2026). https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744 (Official document)
 272. EMA, Multistakeholder workshop on expert contributions to AI guidance development (Annex 22), 30 June and 1 July 2026, with its report (2 October 2026). https://www.ema.europa.eu/en/events/good-manufacturing-practice-multistakeholder-workshop-expert-contributions-artificial-intelligence-guidance-development-annex-22 (Official document)
 273. Implicator, Apple expands Xcode and Foundation Models for WWDC AI developers (8 June 2026). https://www.implicator.ai/apple-expands-xcode-and-foundation-models-for-wwdc-ai-developers/ (News report)
