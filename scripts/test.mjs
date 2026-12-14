@@ -125,7 +125,7 @@ async function run(label, options) {
 
   // the sector lens
   const L = R.sectors;
-  check(t('carries the sector lens'), Array.isArray(L) && L.length >= 6 && R.starting_points === undefined, `${L?.length} sectors`);
+  check(t('carries the sector lens'), Array.isArray(L) && L.length >= 4 && R.starting_points === undefined, `${L?.length} sectors`);
   const list = textOf(await client.callTool({ name: 'get_sector', arguments: {} }));
   check(t('get_sector lists the sectors'), L.every((x) => list.includes(x.name) && list.includes(x.headline)));
   for (const x of L) {
@@ -282,8 +282,8 @@ async function contributing(client, t) {
   check(t('prepare_contribution reports an entry it cannot find'), noEntry.structuredContent?.ready === false && /No entry of The Intelligence Radar matches/.test(textOf(noEntry)));
 
   const dim = C.dimensions['3'];
-  const sec = C.sectors.insurance;
-  for (const [what, target, find] of [['dimension', { dimension: 'Agents and workflow' }, dim.question], ['sector', { sector: 'Insurance' }, sec.headline]]) {
+  const sec = C.sectors['financial-services'];
+  for (const [what, target, find] of [['dimension', { dimension: 'Agents and workflow' }, dim.question], ['sector', { sector: 'Financial services' }, sec.headline]]) {
     const r = await call('prepare_contribution', { kind: 'correction', target, title: `Sharpen the ${what} wording`, summary: 'The wording should say who answers for the outcome.',
       edits: [{ find, replace: `${find} Say who answers for it.` }], disclosure: 'None' });
     check(t(`prepare_contribution checks a correction to a ${what} against its text`), r.structuredContent?.ready === true, JSON.stringify(r.structuredContent?.problems));
