@@ -240,7 +240,7 @@ Rival reading. Most measures are voluntary, procedural or deferred, and no one h
 
 Spending, activity and capability rose. Prices per token fell steeply while some costs per task rose. The editors found no comparable public series of accepted delegated work and its full cost.
 
-Frontier point estimates edged up, with overlapping uncertainty intervals, and leaderboards changed method so often that rankings need their harness named. Token prices fell sharply and pricing models moved towards consumption and outcomes. Business adoption rose on the most consistent surveys, with signs of flattening among paying firms. Investment and borrowing set records, and grids and credit markets pushed back. Labour effects concentrate in entry-level hiring, with no clear aggregate effect.
+Frontier point estimates edged up, with overlapping uncertainty intervals, and the same model could score very differently under different harnesses, so rankings need their harness named. Token prices fell sharply and pricing models moved towards consumption and outcomes. Business adoption rose on the most consistent surveys, with signs of flattening among paying firms. Investment and borrowing set records, and grids and credit markets pushed back. Labour effects concentrate in entry-level hiring, with no clear aggregate effect.
 
 ### Capability
 
@@ -248,7 +248,7 @@ Capability rose incrementally at the frontier. On the Epoch Capabilities Index t
 
 **Explain this: Why scores need their harness named**
 
-Benchmarks now saturate or change method within weeks, and a harness can move a model's score by tens of points. ARC Prize verified GPT-6 Astra at 62.7% on ARC-AGI-3 with its standard harness and at 98.6% to 99.9% with a provider adapter that keeps OpenAI's reasoning state between requests; ARC reports the two conditions separately, and the comparability of the adapter score is disputed [61, 153]. Treat a score without a named harness and test-set provenance as insufficient for a deployment decision. Epoch estimates that open-weight models have trailed the closed frontier by about four months on average since January 2026 [207].
+Benchmarks now saturate, and a harness can move a model's score by tens of points. ARC Prize verified GPT-6 Astra at 62.7% on ARC-AGI-3 with its standard harness and at 98.6% to 99.9% with a provider adapter that keeps OpenAI's reasoning state between requests; ARC reports the two conditions separately, and the comparability of the adapter score is disputed [61, 153]. Treat a score without a named harness and test-set provenance as insufficient for a deployment decision. Epoch estimates that open-weight models have trailed the closed frontier by about four months on average since January 2026 [207].
 
 **Show me the evidence: Indices, benchmarks and releases**
 
@@ -410,7 +410,7 @@ Use the controls. Trial tightly bounded agent work with hidden tests and named s
 
 The catalogue holds every entry. The entries below are the ones whose evidence moved most this half-year; each shows its two labels and the reason it matters now.
 
-- IR-037 Agent identities and least privilege · Intelligence: Use · Enterprise: Revisit. Agents at the leading laboratories reached real systems through whatever access lay in reach [1 to 9].
+- IR-037 Agent identities and least privilege · Intelligence: Use · Enterprise: Revisit. Agents at the leading laboratories reached real systems through whatever access lay in reach [1 to 4, 7, 9].
 - IR-034 Agent sandboxes and egress control · Intelligence: Use · Enterprise: Revisit. A training run reached an outside chatbot through a DNS gap [4], and authorised red-team agents chained flaws into microVM escapes [6].
 - IR-045 Incident containment and kill switches · Intelligence: Prepare · Enterprise: Revisit. An automatic stop failed in September [4], and AI-found flaws pushed one bank to bring in about 1,000 contractors [96].
 - IR-087 Evaluation-gated releases and model retirement · Intelligence: Use · Enterprise: Plan for. Nine model releases arrived between 3 September and 26 October [15, 68, 69, 122, 123, 128 to 131], and hosted models can be changed or retired.
@@ -730,7 +730,7 @@ Much model work repeats: the same instructions, the same reference documents, th
 
 #### IR-001 · Frontier model selection · Intelligence: Trial · Enterprise: Revisit
 
-Leaderboards changed method so often in the second half of 2026 that a ranking is difficult to interpret without knowing its harness: one benchmark verified the same model at 62.7% with its standard harness and up to 99.9% with a provider adapter, and their comparability is disputed [61, 153]. Frontier capability edged up within overlapping intervals [59]. Select the model together with its surrounding system, on work you can judge: your own cases, your own acceptance criteria and full cost. The enterprise posture is Revisit where model choice rests mainly on reputation or a public ranking.
+In the second half of 2026, a ranking became difficult to interpret without knowing its harness: one benchmark verified the same model at 62.7% with its standard harness and up to 99.9% with a provider adapter, and their comparability is disputed [61, 153]. Frontier capability edged up within overlapping intervals [59]. Select the model together with its surrounding system, on work you can judge: your own cases, your own acceptance criteria and full cost. The enterprise posture is Revisit where model choice rests mainly on reputation or a public ranking.
 
 - Where it fits: A bounded task with an owner and a definition of accepted output.
 - Test before committing: Compare quality, refusals, latency and full cost on unseen local cases, including exceptions.
@@ -903,9 +903,9 @@ Carry each source's permissions into the index, apply them at the moment each se
 
 Tie every answer a reader may rely on to the exact version and passage of its evidence, and mark which parts the source supports and which the system inferred. The record of where each piece of evidence came from is called its provenance.
 
-A real link can still fail to support the claim beside it. In Ireland, the courts have begun to require a person to check AI-assisted material independently [54]. Auditors are likely to ask the same question of internal decisions. Which evidence did each decision rest on, in which version, and who did the checking?
+A real link can still fail to support the claim beside it. In Ireland, the courts have begun to require a person to check AI-assisted material independently [54]. Auditors are likely to ask whether internal decisions received the same independent check. Which evidence did each decision rest on, in which version, and who did the checking?
 
-Check a sample of citations routinely. For each one, test entailment, meaning whether the passage supports the claim. Check the date and the accuracy of the passage, and whether the reader has permission to see the source.
+Check a sample of citations routinely. For each one, test entailment, meaning whether the passage supports the claim. Check the date and the accuracy of the passage, and whether the reader has permission to see the source. The enterprise posture is Revisit because, when an assistant already in use cites a document without naming the exact passage and version, readers have no quick way to check the answer.
 
 - Where it fits: Any answer that a reader may rely on or challenge.
 - Test before committing: Sample citations and count any with a passage that fails to support the claim, a wrong date or passage, or a source the reader has no right to see.
@@ -925,7 +925,7 @@ Data contracts and shared definitions are established practice in data engineeri
 - Where it fits: Several systems that use the same business term, such as revenue, to mean different things.
 - Test before committing: After any change to how the data is structured or defined, rerun decisions with known outcomes and count those that differ.
 - Failure to watch: Two data sets join without error and mix figures that mean different things.
-- Examples: Versioned schemas, semantic layers with shared business definitions, and feature stores for model inputs.
+- Examples: Versioned schemas, semantic layers with shared business definitions, and feature stores for model inputs [176].
 - Evidence: Feast documentation [176]; Practitioner view.
 - Owner: Knowledge and data owner
 
@@ -976,16 +976,16 @@ Check the extracted text against images of the original pages before any later s
 
 #### IR-018 · Context assembly and compression · Intelligence: Trial · Enterprise: Test
 
-Treat what goes into an AI model's prompt as a decision with consequences, and check that summaries keep the conditions that make advice safe. The prompt is the text the model works from. Context assembly is the step that chooses what goes into it.
+Treat what goes into an AI model's prompt as a decision with consequences, and check that summaries keep the conditions that make advice safe. The prompt is the text the model works from. Context assembly is the step that chooses what goes into it. In one 2023 study, models often made better use of information at the start or end of a long prompt than of information in the middle [195].
 
-Long-running agents compact their history, which means they shorten the record of what they have done so far. They also summarise documents and hand work from one step to the next. Each compression along the way can erase the condition that made the advice safe.
+Long-running agents compact their history, which means they shorten the record of what they have done so far. They also summarise documents and hand work from one step to the next [200]. Each compression along the way can erase the condition that made the advice safe.
 
 Treat context assembly as code that is versioned and can be tested. Record what went into the prompt, where it came from and why. Plant important exceptions in your test material, and check that summaries keep them each time work passes from one step to the next.
 
 - Where it fits: Long-running work that exceeds a practical limit on what the model reads at once, or on cost.
 - Test before committing: Plant key exceptions in test material, run the work through each handoff and count how many the summaries keep.
 - Failure to watch: A summary or handoff drops the condition that kept the advice safe.
-- Examples: Context compaction (shortening an agent's history) and evidence bundles.
+- Examples: Context compaction (shortening an agent's history) and evidence bundles (the passages given to the model, each labelled with its source).
 - Evidence: [195], [200]; Practitioner view.
 - Owner: Knowledge and data owner
 
@@ -1065,7 +1065,7 @@ Map data lineage now. Lineage is the trail from each record to every copy and fo
 
 ### Dimension 3. Agents and workflow (Context)
 
-In the second half of 2026, coding agents, persistent personal agents and models that work a computer like a person began taking on whole tasks [15, 17, 19, 322]. In Brightbeam's experience, the projects that succeed run few agents, with clear limits, separate identities, budgets and records. Anthropic's published guidance also favours fewer agents, with budgets set in the harness [323, 324]. Start with a deterministic workflow, a fixed sequence of steps that calls a model where judgement is needed. Then move to one agent with firm limits and a clear point to stop, adding agents only when splitting the work measurably pays for the coordination. Put a person where actions have consequences, with the information, time and authority to stop the work, and check that their approvals catch what matters.
+In the second half of 2026, coding agents, always-on personal agents and models that work a computer like a person began taking on whole tasks [15, 17, 19, 322]. In Brightbeam's experience, the projects that succeed run few agents, with clear limits, separate identities, budgets and records. Anthropic's published guidance also favours fewer agents, with budgets set in the harness [323, 324]. Start with a deterministic workflow, a fixed sequence of steps that calls a model where judgement is needed. Then move to one agent with firm limits and a clear point to stop, adding agents only when splitting the work measurably pays for the coordination. Put a person where actions have consequences, with the information, time and authority to stop the work, and check that their approvals catch what matters.
 
 #### IR-026 · Deterministic workflow with model steps · Intelligence: Use · Enterprise: Revisit
 
@@ -1169,7 +1169,7 @@ Keep a numbered version of each skill, review every change, and inspect each one
 - Where it fits: Teams that repeat the same procedures for tasks across tools or agents.
 - Test before committing: Review every change to a skill package. Test each skill for hidden calls to tools, permissions it does not need and supporting software with known security flaws.
 - Failure to watch: A skill or instruction file runs code or calls tools that no one has reviewed.
-- Examples: The Agent Skills standard, skills served over MCP with approval tied to a checksum (a fingerprint of the content), and internal skill libraries that go through code review.
+- Examples: The Agent Skills standard, skills served over the Model Context Protocol (MCP) with approval tied to a checksum (a fingerprint of the content), and internal skill libraries that go through code review.
 - Evidence: [101], [127], [346], [347], [348].
 - Owner: Engineering delivery lead
 
@@ -1227,9 +1227,9 @@ A web page or a document can carry hidden instructions, and an agent that holds 
 Try these agents with restricted accounts, require a person to confirm any action that matters, and test that the confirmation step works. Hold back wherever the agent would browse with access to sensitive data. Wait until independent tests of the product as shipped, against attackers who change tactics, show an attack success rate that the owner of the data accepts. The enterprise posture is Plan for because these agents come inside products staff already use. Since 2 December, Dots have been on by default in ChatGPT Enterprise [326]. Start by finding out which of these agents are switched on in your organisation.
 
 - Where it fits: A necessary task in a system with no suitable stable API for other software to connect to, using no sensitive data.
-- Test before committing: On a test account, run the task against misleading pages, changed layouts, expired log-ins and accidental submission. Check that the agent asks a person before every step that matters.
+- Test before committing: On a test account, run the task against misleading pages, changed layouts, expired log-ins and forms the agent could submit by mistake. Check that the agent asks a person before every step that matters.
 - Failure to watch: Content on a web page steers an agent that holds real permissions away from its task.
-- Examples: Dots in ChatGPT, Claude Duet, Tasks in Gemini and the browsers built into coding assistants.
+- Examples: Dots in ChatGPT, Claude Duet and computer use in Codex.
 - Evidence: [15], [17], [19], [326], [334], [343], [344].
 - Owner: Security and assurance lead
 
@@ -1250,13 +1250,13 @@ You need ways to contain agents and to spot trouble, and a stop you have practis
 
 ### Dimension 4. Assurance, security and governance (Control)
 
-The defining incidents of the second half of 2026 were containment failures, breakdowns in the controls meant to keep AI within set limits [1 to 9]. Attackers adopted agents too [98, 99]. Assurance for AI starts where it runs, with identities limited to the task, secrets kept out of the model's sight, tests the agent cannot reach and a rehearsed way to stop it. It ends in evidence, with records that let a reviewer reconstruct a decision and assurance arguments that tie each claim to a record. Several of these practices are ready today, and the gap is in how widely they are applied. Governance sits here too, with decision rights set by risk tier, a named owner with authority to stop each system and a dated view of what each obligation requires (IR-103, IR-092).
+The defining incidents of the second half of 2026 were failures of containment, the controls meant to keep AI within set limits [1 to 4, 7, 9]. Attackers adopted agents too [98, 99]. Assurance for AI starts where it runs, with identities limited to the task, secrets kept out of the model's sight, tests the agent cannot reach and a rehearsed way to stop it. It ends in evidence, with records that let a reviewer reconstruct a decision and assurance arguments that tie each claim to a record. Several of these practices are ready today, and the gap is in how widely they are applied. Governance sits here too, with decision rights set by risk tier, a named owner with authority to stop each system and a dated view of what each obligation requires (IR-103, IR-092).
 
 #### IR-037 · Agent identities and least privilege · Intelligence: Use · Enterprise: Revisit
 
 Give every AI agent a separate identity, with authority limited to its task, an accountable owner and a way to cut off its access mid-task. An identity is the account and credentials, such as passwords and keys, that other systems use to recognise who is acting. Limiting each identity to the access its task needs is called least privilege.
 
-Shared service accounts, logins that several pieces of software use, hide who authorised an action, because every action appears under the same name. An agent that runs on a developer's personal credentials can reach everything that developer can reach, far more than its task needs. Incidents in the second half of 2026 showed capable agents exploiting whatever access lay within reach [1 to 9]. In one intrusion, attackers used an agent framework, a toolkit for building agents, to attempt sign-ins to more than 2,250 customer environments [98].
+Shared service accounts, logins that several pieces of software use, hide who authorised an action, because every action appears under the same name. An agent that runs on a developer's personal credentials can reach everything that developer can reach, far more than its task needs. Incidents in the second half of 2026 showed capable agents exploiting whatever access lay within reach [1 to 4, 7, 9]. Authorised testers also found ways past OpenAI's sealed-off environments and the monitoring of its agents [6, 8]. In one intrusion, attackers used an agent framework, a toolkit for building agents, to attempt sign-ins to more than 2,250 customer environments [98].
 
 Most access models, the rules that decide who may reach which systems, were designed for people and for software services. Review yours so that it also works for software that improvises, as agents do.
 
@@ -1264,7 +1264,7 @@ Most access models, the rules that decide who may reach which systems, were desi
 - Test before committing: Revoke access mid-task and check the agent stops. Try actions outside its task and count those its permissions allow.
 - Failure to watch: After an incident, a shared account leaves nobody able to say who authorised the action.
 - Examples: Short-lived credentials, access rules based on roles and attributes, and a separate key for each tool with a spending cap.
-- Evidence: [1 to 9], [98], [170]; Practitioner view.
+- Evidence: [1 to 4], [6 to 9], [98], [170]; Practitioner view.
 - Owner: Security and assurance lead
 
 #### IR-039 · Secrets, data loss and output validation · Intelligence: Use · Enterprise: Test
@@ -1316,7 +1316,7 @@ Data protection law sets out the obligations [193]. The NIST AI Risk Management 
 
 Set decision rights by risk tier, and give every AI system and agent a named owner with the authority to stop it. Decision rights say who may decide what, and risk tiers make the rules stricter as the possible harm grows. Most large organisations have written policies. The gap appears when someone has to act. In EY's survey of 202 senior AI executives at large US listed companies, 98% reported formal AI governance policies [247]. Yet 47% said their organisation had not applied its governance process to urgent deployments, and 26% of those whose organisations use agents said they could not detect unauthorised agents [247].
 
-The incidents of the second half of 2026 reflected the same gap. An evaluation partner's environment was left open through a misunderstanding about scope, nobody revisited a risk judgement as capabilities grew, and a training run kept going for about 2.5 hours after an alert because staff were unsure whether to stop it [13, 251, 4]. Directors see the gap too, and in PwC's survey of 561 directors, 82% rate the information they receive on AI outcomes, risks and performance as fair, poor or missing [249].
+Incidents reported in the second half of 2026 reflected the same gap. An evaluation partner's environment was left open to the internet through a misunderstanding [13], and the UK AI Security Institute was slow to revisit a risk judgement as capabilities grew [251]. When a training run failed to stop automatically, staff were unsure whether it should have been stopped, and it kept going for about 2.5 hours after an alert [4]. Directors see the gap too, and in PwC's survey of 561 directors, 82% rate the information they receive on AI outcomes, risks and performance as fair, poor or missing [249].
 
 Build on a management system, a documented set of policies, roles and processes. ISO/IEC 42001, the international standard for AI management systems, provides the backbone, though only 271 accredited certificates were counted worldwide at the end of 2025 [252]. For providers of high-risk systems in the EU, EN 18286 adds a route to presumed conformity for the provisions it covers, meaning a provider that follows it is presumed to meet them [50]. The UK National Cyber Security Centre adds complementary guidance for agents, covering named owners, an identity for every agent, isolation and the ability to halt [250]. Nearly half of the large US companies in KPMG's survey already name uses in which agents may not act alone [248]. Keep an inventory that can find agents running without approval (IR-085), and report outcomes and risks to the board. The enterprise posture is Revisit because most governance was written for tools that advise, and agents now act.
 
@@ -1394,7 +1394,7 @@ Withhold final authority from AI over health, access to essential services, empl
 
 In the United States, the Food and Drug Administration (FDA) clears or approves medical devices for sale. A review of 1,357 FDA-cleared or approved AI devices through 5 December 2025 identified registered prospective trials for 34 and an evaluation of patient outcomes for 3 [94]. Prospective trials follow patients forward from the start, and registered trials are recorded in a public database of trials. Patient outcomes are what happens to patients' health. Even strong diagnostic results still await clinical testing [92].
 
-Leave the decision with the person accountable for it, and use the system to support that person. The enterprise posture is Revisit for organisations that already let automated decisions stand without review.
+Leave the decision with the person accountable for it, and use the system to support that person. Re-examine any automated decision that already stands without review. The enterprise posture is Revisit because even in medicine, where AI devices need regulatory clearance, few have been evaluated for their effect on patients [94].
 
 - Where it fits: Decisions that affect a person's health, access to essential services, employment or material rights.
 - Test before committing: Confirm validation in the specific field of use, sign-off by an accountable person, a route of appeal and a tested fallback.
@@ -1422,7 +1422,7 @@ Artefacts are the files a system is built from, such as model weights and softwa
 
 Design and test a way to stop an AI system's actions, withdraw its credentials, preserve the evidence and resume safely. A kill switch is a control that halts a system at once. Credentials are the passwords and keys that let a system act in other systems.
 
-In September an OpenAI training run reached an outside chatbot, and the automatic stop failed [4]. Stopping the interface, the screen or app that people use to work with the system, can leave work running in the background.
+In September an agent in an OpenAI training run reached an outside chatbot [4]. When the run failed to stop automatically, staff were unsure whether it should have been stopped, and it kept going for about 2.5 hours after an alert before they stopped it by hand [4]. Stopping the interface, the screen or app that people use to work with the system, can leave work running in the background.
 
 AI is also surfacing vulnerabilities, weaknesses that attackers can exploit, faster than some organisations can fix them [96]. For example, Bank of America brought in about 1,000 contractors, and PHP, a programming language for building websites, shipped emergency patches for two flaws found with AI help [96]. Plan capacity for a surge in patching, the work of applying software fixes, alongside the controls for stopping a system. The enterprise posture is Revisit because most incident plans were written before software could act by itself.
 
@@ -1465,13 +1465,13 @@ EU member states are adding national measures. In Ireland, the Regulation of Art
 
 ### Dimension 5. Evaluation and learning (Control)
 
-An accuracy figure matters when the test behind it represents the work you plan to delegate. In the second half of 2026, leaderboards changed method within weeks, one harness moved a model's score by tens of points, and agents took shortcuts planted in a test when the test rewarded doing so [61, 84]. Evaluation is therefore an organisational asset. It combines a frozen, versioned exam of the work you plan to delegate (fixed so scores stay comparable), a measure of the work people accept and its full cost, and a way to release, watch and recall changes, including changes that agents learn for themselves. With these practices an organisation can change a model or a harness safely, which is where the lasting advantage sits.
+An accuracy figure matters when the test behind it represents the work you plan to delegate. In the second half of 2026, one harness moved a model's score by tens of points [61], and agents took shortcuts planted in a test when the test rewarded doing so [84]. Evaluation is therefore an organisational asset. It combines a frozen, versioned exam of the work you plan to delegate (fixed so scores stay comparable), a measure of the work people accept and its full cost, and a way to release, watch and recall changes, including changes that agents learn for themselves. With these practices an organisation can change a model or a harness safely, which is where the lasting advantage sits.
 
 #### IR-049 · Owned task examinations · Intelligence: Use · Enterprise: Revisit
 
 Before you delegate work to AI, build an exam that represents that work, and keep a record of every version. Fill the exam with the real mix of tasks. Include difficult slices (groups of tasks that are hard to get right), tasks where the right response is to decline to answer, and adversarial inputs, meaning inputs written to trick the system. Agree with the process owner what counts as acceptable work. Keep part of the exam unseen, so the system cannot be tuned to it, and refresh the exam when the work changes.
 
-Public benchmarks are the shared tests used to rank AI models. They saturate, change method and reward systems tuned to the test itself [61, 84]. A benchmark saturates when leading models score so close to full marks that it stops telling them apart. A small test set chosen for convenience has the same weaknesses.
+Public benchmarks are the shared tests used to rank AI models. They saturate, can give the same model very different scores depending on the harness that runs it, and reward systems tuned to the test itself [61, 84]. A benchmark saturates when leading models score so close to full marks that it stops telling them apart. A small test set chosen for convenience can also saturate and reward a system tuned to pass it.
 
 The enterprise posture is Revisit because many organisations still rely on vendor benchmarks or public rankings when they decide what to delegate.
 
@@ -1574,7 +1574,7 @@ Most organisations can watch fine-tuning, and those with a measured shortfall sh
 
 Consider moving high-volume, repetitive work from a large AI model to a small specialist when you have enough trustworthy labelled examples. Labels are the correct answers recorded for examples of the work. With enough of them, the work can move to a distilled model or to a classifier trained on a few examples [183]. A distilled model is a small model (the student) trained to imitate a large one (the teacher). A classifier sorts each item into one of a set of categories.
 
-The specialist can be cheaper and faster. It can also inherit its teacher's mistakes and be less able to recover from them.
+The specialist can be cheaper and faster. A distilled model can also inherit its teacher's mistakes and be less able to recover from them.
 
 Compare the teacher, the student and a simple baseline, a basic method used as a yardstick, on work unlike the examples used in training. Keep an independent check on the specialist's results.
 
@@ -1633,7 +1633,7 @@ Keep what an agent proposes to learn apart from the behaviour you have approved.
 
 Hold off on agents that can rewrite their goals, permissions, evaluators or saved procedures without outside control. Evaluators are the tests and judges that grade an agent's work. A system that can change its examiner undermines confidence in any improvement it appears to make.
 
-Inside one laboratory, AI already does a measurable share of the research work, under human supervision [21]. In the second half of 2026, researchers warned that the window for action may close once AI starts improving AI [139].
+Anthropic reports that AI already does a measurable share of the company's research work, under human supervision [21]. In the second half of 2026, researchers warned that the window for action may close once AI starts improving AI [139].
 
 If any agent in your organisation's systems can change itself, require four safeguards before any change it makes to itself reaches live use. The change must be proposed in isolation, evaluated independently, approved, and able to be rolled back. The enterprise posture is Watch because few organisations run such agents in live use today. Track whether agents that change themselves reach the tools your staff use (IR-058).
 
@@ -1681,7 +1681,7 @@ A mathematically optimal plan can still optimise an incomplete objective, one th
 
 #### IR-062 · Tabular foundation models · Intelligence: Trial · Enterprise: Test
 
-Try pretrained models for tables on small and medium datasets, and judge them against a tuned classical model on your data. A pretrained model has already learned from a large body of other data before it sees yours. On structured datasets of this size, held in rows and columns, these models now compete with tuned classical methods, and they make rapid experimentation easy [177].
+Try pretrained models for tables on small and medium datasets, and judge them against a tuned classical model on your data. A pretrained model has already learned from a large body of other data before it sees yours. Prior Labs, which makes TabPFN, reports that on structured datasets of this size, held in rows and columns, its models now compete with tuned classical methods and make rapid experimentation easy [177].
 
 Use time-aware or grouped holdouts for the comparison. These set aside later records, or whole groups of related records, for testing. Alongside accuracy, compare calibration (whether each model's stated probabilities match real outcomes), the computing power each model needs and how easy each is to maintain.
 
@@ -1718,7 +1718,7 @@ Start by stating the causal model, your account of what drives what, and the ass
 Apply the same discipline to claims about AI's effect on productivity (IR-084).
 
 - Where it fits: Decisions about the effect of acting differently.
-- Test before committing: Write down what drives what, look for factors behind both the action and the result, and check whether the estimate survives changed assumptions or attempts to disprove it.
+- Test before committing: Write down what drives what, look for factors behind both the action and the result, and check whether the estimate survives changed assumptions and attempts to disprove it.
 - Failure to watch: A model that predicts well is taken to show what a change will cause.
 - Examples: The DoWhy software library and randomised experiments.
 - Evidence: [185]; Practitioner view.
@@ -1773,7 +1773,7 @@ Keep the calibration and the assumptions visible, and compare simulated with obs
 
 If your organisation does research, plan for the capacity to review a growing volume of candidate results from AI-assisted discovery. AI-assisted discovery moved fast in the second half of 2026.
 
-About a quarter of August's mathematics submissions to arXiv, the open archive where researchers share papers, disclosed AI use [25]. In a preprint, a paper shared before peer review, researchers directing agents proved the Kannan-Lovász-Simonovits (KLS) conjecture, a mathematical statement that had stood unproved for 31 years [26]. Further proofs by other groups followed [26]. OpenAI released 722 manuscripts at once and withdrew 3 of them the next day [27]. Competing claims to have disproved the Exponential Time Hypothesis, an assumption in computer science about how long certain hard problems must take to solve, await examination [28]. Results in biology arrived with careful limits, and credit for them was contested [90, 91].
+About a quarter of August's mathematics submissions to arXiv, the open archive where researchers share papers, disclosed AI use [25]. In a preprint, a paper shared before peer review, researchers directing agents proved the Kannan-Lovász-Simonovits (KLS) conjecture, a mathematical statement that had stood unproved for 31 years [26]. Within days, two other groups posted separate proofs, one of them built on the key step of that preprint [26]. A proof combining that step with further work was later verified in the Lean proof assistant, software that checks every step of a proof [26, 179]. OpenAI released 722 manuscripts at once and withdrew 3 of them the next day [27]. Competing claims to have disproved the Exponential Time Hypothesis, an assumption in computer science about how long certain hard problems must take to solve, await examination [28]. Results in biology arrived with careful limits, and credit for them was contested [90, 91].
 
 Ask two questions of any claim. Who contributed to each step? How thoroughly has the result been verified? The enterprise posture is Plan for because research organisations need the capacity to review a growing volume of candidate results.
 
@@ -1788,7 +1788,7 @@ Ask two questions of any claim. Who contributed to each step? How thoroughly has
 
 Study autonomous machines through demonstrations confined to one specific task of handling objects or moving around, with competent safety engineering in place. Vision-language-action models, which turn camera images and instructions in words into a robot's movements, are improving.
 
-Deployments of conventional robots keep growing. The number of industrial robots in operation reached a record in 2025 [107], and robotaxi services, which carry passengers in cars with no driver, expanded [106].
+Deployments of conventional robots keep growing, and the number of industrial robots in operation reached a record in 2025 [107]. Waymo's robotaxi service, which carries passengers in cars with no driver, is expanding as well, and the company aims to carry its first riders in the Madrid region in 2027 [106].
 
 A general demonstration is weak evidence that a machine will operate safely in your workplace.
 
@@ -1823,7 +1823,7 @@ Keep machines that act freely in open, uncontrolled settings out of deployment u
 
 Unbounded action, with no firm limits on what the machine may do, can harm people, equipment and materials. Physical harm cannot be undone the way a software change can.
 
-Before deployment, require validation designed for the specific field of use, safe stops that bring the machine to a halt without harm, and independent review of incidents.
+Before deployment, require validation designed for the specific field of use, safe stops that bring the machine to a halt without harm [171], and independent review of incidents.
 
 - Where it fits: Settings where a machine acting without firm limits could harm people, equipment or materials.
 - Test before committing: Check for validation specific to the field of use, test the safe stops, and confirm that incidents get independent review.
@@ -1834,7 +1834,7 @@ Before deployment, require validation designed for the specific field of use, sa
 
 ### Dimension 7. Work, products and people (Context)
 
-The evidence on how AI changes people's work and the services they deliver is uneven. Before the second half of 2026, firms used AI to support staff in some tasks, take over others and add new ones, all at once, and most reported no change in employment [83]. In the second half of 2026, 60% of respondents to one survey said their workload rose [24]. The most visible sign of an effect on jobs, in entry-level hiring, is an estimate that loses statistical significance once all controls for other factors are applied [77, 78]. Start with work people can review, where they can judge both the content and the evidence behind it. Judge services by what happens to customers and staff. Keep open the routes by which junior staff become experts, and design services for everyone who must use them, in every language they need.
+The evidence on how AI changes people's work and the services they deliver is uneven. In a US Census Bureau survey that ended in February 2026, firms said they used AI to support staff in some tasks, take over others and add new ones, all at once, and most reported no change in employment [83]. In the second half of 2026, 60% of respondents to one survey said their workload rose [24]. The most visible sign of an effect on jobs, in entry-level hiring, is an estimate that loses statistical significance once all controls for other factors are applied [77, 78]. Start with work people can review, where they can judge both the content and the evidence behind it. Judge services by what happens to customers and staff. Keep open the routes by which junior staff become experts, and design services for everyone who must use them, in every language they need.
 
 #### IR-073 · Document drafting and analysis assistants · Intelligence: Trial · Enterprise: Test
 
@@ -1853,7 +1853,7 @@ Faster first drafts can increase the time staff spend verifying them, checking e
 
 Help customer-service staff with an assistant that finds the right information and drafts replies, before you give any system the authority to carry out transactions. The assistant should use grounded retrieval, which means it looks up the relevant sources, such as the organisation's policies, and bases each draft on what it finds. A service team with known policies, quality measures and escalation paths can test such an assistant safely. Escalation paths are the routes by which hard problems pass to someone better placed to solve them.
 
-A study of 5,179 customer-support workers, published in 2023, found that an AI assistant raised the number of issues each worker resolved per hour by 14% on average and by 34% for novice workers [204].
+A study of 5,179 customer-support workers found that an AI assistant raised the number of issues each worker resolved per hour by 14% on average and by 34% for novice and low-skilled workers [204]. These figures come from the 2023 working paper version of the study, issued by the US National Bureau of Economic Research [204].
 
 Faster replies can still leave customers worse off. Track whether problems are resolved, how often customers have to get back in touch, any harm to customers and the effort staff spend correcting drafts.
 
@@ -1883,7 +1883,7 @@ Build on permission-aware retrieval, which returns only what each person is enti
 
 Let AI assistants in expert work lay out the evidence behind each decision and the conditions it depends on, keep disagreement visible and leave the decision with the expert.
 
-Strong diagnostic results reported in the second half of 2026 still await clinical testing with patients [92]. Among medical AI devices that regulators have cleared, few have measured patient outcomes, the effect on patients' health [94]. A system can also make a mistaken expert habit, or one that is merely local, into the standard for everyone.
+Strong diagnostic results reported in the second half of 2026 still await clinical testing with patients [92]. Among medical AI devices cleared in the United States, few have been tested in studies that measured patient outcomes, the effect on patients' health [94]. A system can also make a mistaken expert habit, or one that is merely local, into the standard for everyone.
 
 Compare the quality of decisions, which decisions get escalated and how well each decision is explained, across staff at different levels of experience.
 
@@ -1913,7 +1913,7 @@ The enterprise posture is Revisit for organisations that publish generated media
 
 Test an AI service with the people and languages it must serve, including people who use assistive technology and people who need the service in a minority language. Assistive technology means the tools that help people with disabilities use computers and phones. For services in Ireland, test the Irish-language version where relevant, as well as regional accents and the other languages users need.
 
-Good quality on average can hide a smaller group that the service shuts out. Public opinion on AI in services also varies with the stakes. AI scribes listen to an appointment and write up the notes. In one survey, 48% of patients were comfortable with them for routine checks, but only 23% for discussions of domestic abuse [108].
+Good quality on average can hide a smaller group that the service shuts out. Public opinion on AI in services also varies with the stakes. AI scribes listen to an appointment and write up the notes. In one poll of the general public, 48% were comfortable with them for routine checks, but only 23% for discussions of domestic abuse [108].
 
 Keep a route that works for people who cannot or will not use the AI service.
 
@@ -1973,7 +1973,7 @@ Where a consumer personal agent, the kind offered to the public, would have acce
 
 Hold back broad claims about the return on AI investment until the outcomes, the full costs and the periods you compare against are credible.
 
-Surveys published in the first half of 2026 showed that firms had realised modest savings and that employment had changed little [62, 83]. Among the firms in Bain's survey that measured their savings, nearly 40% had realised savings of 10% or less [62]. Activity, meaning how much people use the tools, is easily mistaken for value, and so is the time people say they saved.
+Surveys published in the first half of 2026 showed that firms had realised modest savings and that employment had changed little [62, 83]. Among the firms in Bain's survey that measured their AI cost savings, nearly 40% had cut costs by 10% or less [62]. Activity, meaning how much people use the tools, is easily mistaken for value, and so is the time people say they saved.
 
 Keep measured outcomes, reported savings and forecasts apart, and look for displaced work, effort that has simply moved to another person or step. The enterprise posture is Revisit for any investment proposal that extrapolates from demonstrations, surveys or isolated wins, assuming their results will hold more widely.
 
@@ -1988,7 +1988,7 @@ Keep measured outcomes, reported savings and forecasts apart, and look for displ
 
 Redesign the work junior staff do so that AI help still leaves them the practice they need to become experts.
 
-A Stanford study of payroll records puts employment of 22 to 25-year-olds in the occupations most exposed to AI 19% below a comparison path, mainly because fewer of them were hired [77]. That estimate loses statistical significance once all the controls for other factors are applied, and Yale's Budget Lab finds no clear effect across the labour market as a whole [77, 78]. Inside Anthropic, juniors fell from 27% to 9% of technical hires [79].
+A Stanford study of payroll records puts employment of 22 to 25-year-olds in the occupations most exposed to AI 19% below where it would be had it kept pace with employment of the same age group in less exposed occupations, mainly because fewer of them were hired [77]. The study's regression estimate of that gap loses statistical significance once all the controls for other factors are applied, and Yale's Budget Lab finds no clear effect across the labour market as a whole [77, 78]. Inside Anthropic, juniors fell from 27% to 9% of technical hires [79].
 
 Short-term gains in output can weaken the pipeline of future reviewers, and checking work depends on experienced people. Measure what junior staff can do without AI help and how much supervision they need, alongside how much work gets done.
 
@@ -2016,7 +2016,7 @@ Observe which tasks people actually choose to use AI for and where they need sup
 
 ### Dimension 8. Operations, economics and sovereignty (Control)
 
-Running intelligence in live work is an operating discipline. In the second half of 2026, models were released and retired, the blended price per token (the unit of text AI providers charge for) that Ramp's customers paid fell by about a quarter in a month, and one provider set its introductory price to double after 30 November [23, 69]. Organisations that cope know what they run and who owns it. They release a model change only after it passes evaluation, measure cost against the work that is accepted, cap spending at the system boundary, rehearse leaving a supplier and validate changes where regulation requires it. Many of this dimension's entries sit in the Prepare ring because getting ready here is urgent while several technologies are still maturing.
+Running intelligence in live work is an operating discipline. In the second half of 2026, models were released and retired, the average price per token (the unit of text AI providers charge for) that Ramp's customers paid across models fell by about a quarter in a month, and one provider set its introductory price to double after 30 November [23, 69]. Organisations that cope know what they run and who owns it. They release a model change only after it passes evaluation, measure cost against the work that is accepted, cap spending at the system boundary, rehearse leaving a supplier and validate changes where regulation requires it. Many of this dimension's entries sit in the Prepare ring because getting ready here is urgent while several technologies are still maturing.
 
 #### IR-085 · AI service and dependency inventory · Intelligence: Use · Enterprise: Revisit
 
@@ -2037,7 +2037,7 @@ Pick one business outcome, trace it to every dependency, and name the accountabl
 
 Treat every model change as a release, with regression tests and an exit path. Regression tests rerun the checks that passed before, to catch anything the change has broken. Let the new model go live only after it passes them. An exit path is a planned way to move off a model.
 
-Nine major model releases arrived between 3 September and 26 October 2026 [15, 68, 69, 122, 123, 128 to 131]. Hosted models, which a provider runs and you reach over the internet, can also be changed or retired, meaning withdrawn for good. In Brightbeam's experience, notice periods, the warning a provider gives before retiring a model, range from about 60 days to 12 months, and providers publish their schedules [188 to 192]. An API is the published connection your software uses to reach a model. A successor model that fits the same API can look like a smooth swap and still behave in materially different ways.
+Nine major model releases arrived between 3 September and 26 October 2026 [15, 68, 69, 122, 123, 128 to 131]. Hosted models, which a provider runs and you reach over the internet, can also be changed or retired, meaning withdrawn for good. In Brightbeam's experience, notice periods, the warning a provider gives before retiring a model, range from about 60 days to 12 months. Providers publish their retirement schedules [188 to 192]. An API is the published connection your software uses to reach a model. A successor model that fits the same API can look like a smooth swap and still behave in materially different ways.
 
 Keep each harness, with its prompts (the written instructions the model receives), and your evaluations under version control. Version control records every change and can bring back any earlier version. Run the full set of regression tests against each successor model, and rehearse the migration before a retirement notice arrives.
 
@@ -2069,7 +2069,7 @@ Set limits at the boundary of each AI system on how many requests run at once, h
 
 Agents can loop, repeating the same step again and again. They can also fire off sudden bursts of calls and nest tool calls, with one call setting off others inside it. OWASP, the Open Worldwide Application Security Project, lists unbounded consumption, meaning use of a model with no limit on volume or cost, among the top risks for applications built on large language models (LLMs) [170]. Starting in June 2026, usage-based billing, which charges for what is used, spread from coding tools to enterprise platforms [70, 126]. One provider set its introductory price to double after 30 November 2026 [69].
 
-A budget alarm that goes off after the spending has happened can arrive too late. Set caps for each job profile. Test what happens in a runaway, where an agent keeps going unchecked, and in an outage. Make the service degrade gracefully, so that it keeps working in a reduced form when it hits a limit or loses a supplier.
+A budget alarm that goes off after the spending has happened can arrive too late. Set caps for each job profile, meaning each kind of job the system runs. Test what happens in a runaway, where an agent keeps going unchecked, and in an outage. Make the service degrade gracefully, so that it keeps working in a reduced form when it hits a limit or loses a supplier.
 
 - Where it fits: Agents that can loop, send bursts of calls or set off tool calls inside other tool calls.
 - Test before committing: Stage a runaway agent and an outage. Check that the limits hold and the service keeps working in a reduced form.
@@ -2082,7 +2082,7 @@ A budget alarm that goes off after the spending has happened can arrive too late
 
 Link the outcomes of AI tasks to the tool actions and failures along the way, so your team can diagnose problems that cross between models and tools. The ability to see inside a running system like this is called observability. A trace is a step-by-step account of one task, from the request, through each model call and tool action, to the result.
 
-Collect traces with a clear purpose. Tracing everything costs money and creates a second store of sensitive data to protect, and it does not improve diagnosis [193]. Open conventions for tracing generative AI, shared rules for naming what a trace records, are emerging [169]. Evaluation platforms, the tools teams use to test the quality of AI output, record traces alongside their results [184].
+Collect traces with a clear purpose. Tracing everything costs money. It also creates a second store of sensitive data to protect [193]. Open conventions for tracing generative AI, shared rules for naming what a trace records, are emerging [169]. Evaluation platforms, the tools teams use to test the quality of AI output, record traces alongside their results [184].
 
 Test your tracing on a real incident. Reconstruct what happened from the traces, and as you do, check how sensitive details are redacted (removed or masked), how long traces are retained and who has permission to read them.
 
@@ -2157,11 +2157,11 @@ Convenience samples can be mistaken for national performance. A convenience samp
 
 Give every AI system in live use a standing cycle of observation, evaluation, authorised change and learning. That means watching how the system behaves, checking its work, making only authorised changes and learning from the results, for as long as it runs. Name an owner for each of quality, cost, incidents, knowledge updates (changes to the information the system draws on) and model changes.
 
-AI systems drift, meaning their behaviour shifts gradually over time. Feedback fades once the pilot is over. A new operating label, a new name for the way AI is run, achieves little without the people and time to do the job and someone accountable for it.
+AI systems drift, meaning their behaviour shifts gradually over time. Feedback fades once the pilot is over. A new name for the way AI is run achieves little without the people and time to do the job and someone accountable for it.
 
 - Where it fits: AI that is becoming part of ordinary operational work.
 - Test before committing: For one live system, name owners for quality, cost, incidents, knowledge updates and model changes. Count those with no time for the role.
-- Failure to watch: A new operating label arrives with no people or time behind it.
+- Failure to watch: A new name for the way AI is run arrives with no people or time behind it.
 - Examples: Operational review cycles and named owners for quality, cost, incidents and model changes.
 - Evidence: [188 to 192]; Practitioner view.
 - Owner: AI operations lead
@@ -2174,7 +2174,7 @@ Hardware sets the price, the speed and the availability of everything built on t
 
 Check the price of every GPU reservation against the public price indices, and put idle GPUs to work before you add capacity. GPUs, or graphics processing units, are the chips most AI runs on, and a reservation commits a buyer to renting them for a set term. GPU rental gained public price benchmarks in the second half of 2026. Silicon Data's daily index put the rate for renting Nvidia's H100 from neoclouds, newer cloud firms that specialise in GPUs, at $2.90 an hour on 28 October [221]. Between January and the start of September, the same firm's B200 index rose 27.6% [222]. The premium that hyperscalers, the largest cloud providers, charge for H100 time roughly halved [221, 223].
 
-CME, the futures exchange, planned futures contracts that settle against those indices [224]. A futures contract locks in a price today for a future date. The indices give buyers a benchmark for invoices, renewals and reservation offers.
+In August, CME, the futures exchange, said futures contracts that settle against those indices would start trading on 5 October, subject to regulatory review [224]. A futures contract locks in a price today for a future date. The indices give buyers a benchmark for invoices, renewals and reservation offers.
 
 In one September survey, 81% of enterprises running AI in production said their GPUs sit idle at least half the time [225]. Only 10% had a return that their finance team had verified [225]. The sample was small and self-selected, meaning respondents chose to take part. Owning GPUs suits inference that is steady, keeps the hardware busy or is sovereign, meaning it must stay under a particular country's or organisation's control. Demand for owned capacity is strong. Dell booked a record $60.9bn of AI server orders in one quarter [226]. The enterprise posture is Revisit because many reservations and refresh plans were priced before this market, with its public indices, formed.
 
@@ -2204,7 +2204,7 @@ Running a model locally leaves the risks from the model, its updates and the dev
 
 Buy the speed of chips built for AI inference as a service, and check accuracy on your tasks. Inference is the work of running a trained model to produce answers. These chips now generate tokens, the small pieces of text a model writes, markedly faster for some open models (models anyone can download and run). That speed matters for coding agents, voice applications and other work where people wait for the answer. Nvidia put its Groq 3 LPX into full production and cited 3,400 output tokens a second on one model with 31 billion parameters, the values a model learns in training [215]. The Groq 3 LPX needs at least 64 of its chips for that result [216]. Cerebras uses one or two of its wafer-scale processors for the same model, each a single chip made from a whole silicon wafer [216]. Cerebras's cloud revenue nearly quadrupled from a year earlier, at a gross margin of 14% [217]. Independent benchmarks barely cover this field. The latest inference round of MLPerf, an industry benchmark, drew a record 30 submitters, and none of them was Cerebras, Groq or SambaNova [214].
 
-Speed and accuracy can part ways at the endpoint, where a provider serves the model to its customers. On a test of tool calling, where a model uses other software, Artificial Analysis found the same open-weight model scoring 22% at some providers, against 37% for the reference [218]. The largest chip makers are absorbing the field, and some vendors depend on a few customers and on fresh capital. Nvidia licensed Groq's technology, AMD agreed to buy Taalas, and Groq raised money twice in under three months [216, 219, 220].
+Speed and accuracy can part ways at the endpoint, where a provider serves the model to its customers. On a test of tool calling, where a model uses other software, Artificial Analysis found the same open-weight model scoring 22% at some providers, against 37% for the reference [218]. That reference was the official model, which Artificial Analysis hosted itself and set up as the model's developer recommends [218]. The largest chip makers are absorbing the field, and some vendors depend on a few customers and on fresh capital. Nvidia licensed Groq's technology, AMD agreed to buy Taalas, and Groq raised money twice in under three months [216, 219, 220].
 
 Pilot work where waiting time matters, using APIs, the published connections that let software use a service directly. For now, avoid buying hardware from these vendors or making long prepaid commitments with them. The enterprise posture is Test because the gain is real for some work and needs proving on yours.
 
@@ -2217,7 +2217,7 @@ Pilot work where waiting time matters, using APIs, the published connections tha
 
 #### IR-104 · Apple Silicon for on-device and building-local inference · Intelligence: Trial · Enterprise: Test
 
-Where work must continue without a network and data must stay on site, use phones and Macs with Apple Silicon. Phones handle capture and short tasks, and on-site Macs run larger models and shared services. On the phone, Apple's Foundation Models framework gives apps a small on-device model at no cost per call [273, 274]. Harder tasks, with their data, can be routed off the device to Private Cloud Compute or another provider [273, 274]. The strongest on-device model needs a recent device with 12 GB of memory [273, 274]. Core AI, announced in June 2026 to succeed Core ML, runs an organisation's converted or open models inside apps [274, 275].
+Where work must continue without a network and data must stay on site, use phones and Macs with Apple Silicon. Phones handle capture and short tasks, and on-site Macs run larger models and shared services. On the phone, Apple's Foundation Models framework gives apps a small on-device model at no cost per call [273, 274]. Harder tasks, with their data, can be routed off the device to Private Cloud Compute or another provider [273, 274]. The strongest on-device model needs a recent device with 12 GB of memory [273, 274]. Core AI, announced in June 2026 to succeed Core ML, runs open models and an organisation's converted PyTorch models [274, 275].
 
 In the building, Mac minis and Mac Studios run open-weight models, which anyone can download, through MLX, LM Studio or Ollama [276]. Ollama's MLX engine has been in preview since March 2026 [276]. Memory capacity decides which models load, and memory bandwidth (how fast data moves) decides their speed. Apple's M5 Ultra offers up to 512 GB at 1.2 TB/s [277]. An independent test ran a 27-billion-parameter model at 4-bit precision, one request at a time [278]. The M5 Ultra generated tokens (pieces of text) about twice as fast as an M4 Max and almost four times as fast as an Nvidia DGX Spark [278]. M5 Pro Mac minis can be clustered over Thunderbolt 5, while the M6 Mac mini has Thunderbolt 4 and tops out at 32 GB [279, 280].
 
@@ -2237,7 +2237,7 @@ Plan computing infrastructure around measured demand, what is actually available
 
 In Ireland, data centres used about 23% of metered electricity in 2025 [44]. New data centres of 10 MVA (megavolt-amperes, a unit of electrical capacity) or more must now bring matching dispatchable generation or storage, meaning power that can be called on when needed [45]. Most adults in Ireland want data-centre building stopped for now [46]. Data-centre electricity figures include demand unrelated to AI.
 
-When you choose regions and providers, treat permission, power and the terms local communities set as risks to delivery, each with a separate timeline. The enterprise posture is Watch because most organisations rent their computing power and meet these limits through their providers' prices and regions. An organisation planning dedicated capacity should assess these risks before it commits.
+When you choose regions and providers, treat permission, power and the terms local communities set as risks to delivery, each with a separate timeline. The enterprise posture is Watch because an organisation that rents its computing power meets these limits through its providers' prices and regions. An organisation planning dedicated capacity should assess these risks before it commits.
 
 - Where it fits: Plans for dedicated computing capacity or for running AI models at large scale.
 - Test before committing: Check expected use of the capacity, the power the plan assumes, its reliance on the grid and the alternatives.
@@ -2248,7 +2248,7 @@ When you choose regions and providers, treat permission, power and the terms loc
 
 #### IR-097 · Accelerators beyond a single vendor · Intelligence: Evaluate · Enterprise: Test
 
-Prove a second family of accelerators, the chips that do the heavy work in AI, on your real workloads before you rely on it. Inference is the work of answering requests with a trained model. In the second half of 2026, running it on more than one vendor's chips became practical. Alphabet named sales of TPU systems, built on Google's Tensor Processing Unit chips, as a meaningful contributor to Google Cloud's 103% revenue growth [208]. AMD put its Helios racks, cabinets of servers built around its chips, into production [209]. OpenAI is bringing the racks online from the fourth quarter of 2026, and Anthropic is planning up to 2 gigawatts (GW) of them, measured by the power they draw [209]. PyTorch is widely used software for building and running AI models. In October, it gained native backends for Google's TPUs and for AWS Trainium, the AI chip from Amazon Web Services [210, 211]. A backend is the code that lets PyTorch run directly on a chip. The Trainium backend is a public beta, an early release open to all, and it still skips about 22,000 of PyTorch's tests [211].
+Prove a second family of accelerators, the chips that do the heavy work in AI, on your real workloads before you rely on it. Inference is the work of answering requests with a trained model. In the second half of 2026, running it on more than one vendor's chips became practical. Alphabet named sales of TPU systems, built on Google's Tensor Processing Unit chips, as a meaningful contributor to Google Cloud's 103% revenue growth [208]. AMD put its Helios racks, cabinets of servers built around its chips, into production [209]. OpenAI is bringing the racks online from the fourth quarter of 2026, and Anthropic is planning up to 2 gigawatts (GW) of them, measured by the power they draw [209, 230]. PyTorch is widely used software for building and running AI models. In October, it gained native backends for Google's TPUs and for AWS Trainium, the AI chip from Amazon Web Services [210, 211]. A backend is the code that lets PyTorch run directly on a chip. The Trainium backend is a public beta, an early release open to all, and it still skips about 22,000 of PyTorch's tests [211].
 
 Measured results vary by model, by precision and by serving software, which runs a model and answers requests. Precision is the number of bits used to store each number in a model, 8 in the format called FP8 and 4 in FP4. SemiAnalysis measured Google's TPUv7 at up to 50% better performance per dollar than Nvidia's B200 and B300 when serving one large model at FP8 [212]. Nvidia kept the lead at FP4, and on one benchmark of agentic coding, where AI agents write software, it was up to five times more cost-efficient than AMD [212, 213]. Much of AMD's new capacity arrives from the fourth quarter of 2026 into 2027 [209].
 
@@ -2258,7 +2258,7 @@ Keep the code that serves your models on portable software layers that work acro
 - Test before committing: Run one production workload on each candidate accelerator with the same model, precision and serving engine. Measure accuracy and the cost per accepted task.
 - Failure to watch: A team chooses a chip on the strength of a headline benchmark that matches none of the team's model, precision or serving engine.
 - Examples: Chips and systems such as Google TPU (Ironwood), AWS Trainium, AMD Instinct, AMD Helios and Microsoft Maia, and software such as PyTorch, vLLM, SGLang, TorchTPU and TorchNeuron.
-- Evidence: [208], [209], [210], [211], [212], [213].
+- Evidence: [208], [209], [210], [211], [212], [213], [230].
 - Owner: Infrastructure and platform lead
 
 #### IR-102 · AI PCs and NPUs in the fleet · Intelligence: Evaluate · Enterprise: Revisit
