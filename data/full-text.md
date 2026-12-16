@@ -704,178 +704,238 @@ Enterprise labels: Revisit: Recent evidence or delivery experience challenges a 
 
 ### Dimension 1. Models and inference (Capability)
 
-The model is still the engine, and the decisions that determine whether one works in an organisation now sit around it: how to choose it, size it, route work to it, host it and serve it. Nine major model releases arrived between 3 September and 26 October 2026 [15, 68, 69, 122, 123, 128 to 131], and token prices moved by double digits within weeks [23]. Model choice has become a recurring decision. Treat models as replaceable parts behind stable task contracts, and treat the ability to evaluate and replace them as the lasting asset (IR-049, IR-087).
+The model is still the engine, but whether it works in an organisation now turns on how it is chosen, sized, hosted and served, and how work is routed to it. Nine major model releases arrived between 3 September and 26 October 2026 [15, 68, 69, 122, 123, 128 to 131], and token prices moved by double digits within weeks [23], so choosing a model is now a recurring decision. Treat models as replaceable parts behind stable task contracts (what each task takes in and must deliver), and the ability to evaluate and replace them as the asset that lasts (IR-049, IR-087).
 
 #### IR-007 · Structured outputs and typed contracts · Intelligence: Use · Enterprise: Test
 
-When a model's output feeds another system, define the contract: a schema for the structure and rules for the meaning. Most model platforms can now constrain output to a schema, which removes a whole class of parsing failures. The harder problem remains: a perfectly formed record can still carry a wrong value, an impossible date or a confident fabrication. Validate both layers, the shape with the schema and the meaning with explicit checks maintained by the process owners.
+When a model's output feeds another system, define a contract that covers both the structure of the output and what it means. The contract pairs a schema, a formal description of the fields a record must hold and the type of each, with rules for the meaning.
 
-- Where it fits: Any model output passed into another system.
-- Test before committing: Inject missing fields, impossible values and well-formed but false results; confirm the receiving system rejects them.
-- Failure to watch: Valid JSON that carries a wrong decision.
-- Examples: JSON Schema [196]; typed tool arguments; validation layers.
+Most model platforms can now constrain output to a schema, so the model produces records only in the agreed shape. Constraining output this way removes a whole class of parsing failures, in which the receiving system cannot read what it was sent. The harder problem remains. A perfectly formed record can still carry a wrong value, an impossible date or a confident fabrication, something invented and stated as fact.
+
+Validate both layers. Check the shape with the schema, and test the meaning with explicit checks that the process owners maintain.
+
+- Where it fits: Any model output that another system takes in.
+- Test before committing: Send the receiving system outputs with missing fields, impossible values, and results that are well formed but false. Confirm that it rejects each one.
+- Failure to watch: Valid JSON, a common data format, carries a wrong decision.
+- Examples: JSON Schema [196], tool arguments with declared types, and validation layers.
 - Evidence: [196]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-011 · Caching and batch inference · Intelligence: Use · Enterprise: Test
 
-Much model work repeats: the same instructions, the same reference documents, the same overnight jobs. Prefix caching reuses prompt computation; response caching reuses an answer and needs separate validity and permission checks. Batch processing can reduce the cost of deferrable work. Both are mature and cut bills when the rules are explicit: what may be cached, for how long, for whom, and what invalidates it. The risk sits at the edges, where a cached answer outlasts the permission or information on which it depends.
+Test caching and batch processing to cut the cost of repeated model work, under explicit rules on what may be cached, for how long and for whom. Much model work repeats. The same instructions, the same reference documents and the same overnight jobs come round again and again.
 
-- Where it fits: Repeated prompts or overnight tasks with a clear expiry policy.
-- Test before committing: Stale entries, tenant boundaries, invalidation when permissions change, and the actual reduction in cost.
-- Failure to watch: Cached results that retain revoked or outdated information.
-- Examples: Prefix caching; queued batch processing.
+Caching stores work so that it can be reused. Prefix caching reuses the computation for the opening part of a prompt that many requests share. Response caching reuses a whole answer and needs separate checks that the answer is still valid and that the person asking may see it. Batch processing, which runs many requests together later, can reduce the cost of work that can wait.
+
+Caching and batch processing are both mature, and they cut bills when the rules are explicit. The rules need to say what may be cached, for how long, for whom, and what invalidates a cached result. The risk sits at the edges, where a cached answer outlasts the permission or the information it depends on.
+
+- Where it fits: Prompts that repeat, or overnight jobs, with a clear rule for when stored results expire.
+- Test before committing: Look for stale results and leaks across tenants (separate customers or teams sharing a system). Change a permission, check the cache drops what it should, and measure the real saving.
+- Failure to watch: A cached answer keeps showing outdated information or information whose access was revoked.
+- Examples: Prefix caching and queued batch processing.
 - Evidence: vLLM documentation [168]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-001 · Frontier model selection · Intelligence: Trial · Enterprise: Revisit
 
-In the second half of 2026, a ranking became difficult to interpret without knowing its harness: one benchmark verified the same model at 62.7% with its standard harness and up to 99.9% with a provider adapter, and their comparability is disputed [61, 153]. Frontier capability edged up within overlapping intervals [59]. Select the model together with its surrounding system, on work you can judge: your own cases, your own acceptance criteria and full cost. The enterprise posture is Revisit where model choice rests mainly on reputation or a public ranking.
+Choose a frontier model on evidence from your work, and revisit any choice that rests mainly on reputation or a public ranking. Frontier models are the most capable models available. In the second half of 2026, a ranking became hard to interpret without knowing the harness behind its scores.
 
-- Where it fits: A bounded task with an owner and a definition of accepted output.
-- Test before committing: Compare quality, refusals, latency and full cost on unseen local cases, including exceptions.
-- Failure to watch: A benchmark winner that fails on your exception cases.
-- Examples: Hosted model APIs; locally evaluated challengers.
+One benchmark, a standard test for comparing AI models, verified the same model at 62.7% with the standard harness and at up to 99.9% with a provider adapter, a harness that uses features designed by the model's maker [61, 153]. Whether the two scores can be compared is disputed [61, 153]. Measured capability at the frontier edged up within overlapping ranges of uncertainty [59].
+
+Select the model together with the system around it, on work whose results you can judge. Test the model and that system together on examples from your work, against your acceptance criteria, and count the full cost. Acceptance criteria set out what an output must achieve before it counts as accepted. The enterprise posture is Revisit wherever model choice rests mainly on reputation or a public ranking.
+
+- Where it fits: A task with clear limits, an owner and a definition of what output is accepted.
+- Test before committing: On examples from your work that the model has never seen, exceptions included, compare quality, refusals, latency (the wait for an answer) and full cost.
+- Failure to watch: The model that tops a benchmark fails on the exceptions in your work.
+- Examples: Hosted model APIs, run by providers, and challenger models tested in-house.
 - Evidence: [59], [60], [61], [153].
 - Owner: Technical architecture lead
 
 #### IR-002 · Small language models · Intelligence: Trial · Enterprise: Test
 
-For narrow, repetitive classification, extraction and constrained drafting, test a smaller model before assuming a frontier model is needed. Small models cost a fraction per token: Anthropic's smallest current model lists at $0.10 per million input tokens, with a higher rate for longer prompts [68]. The saving holds only while the complete pipeline still meets its acceptance criteria, including escalations to people or larger models. In Brightbeam's experience, a small model can also match a majority-class baseline while learning little, so assess it against a test set you control (IR-049).
+For narrow, repetitive classification, extraction and constrained drafting, test a smaller model before assuming you need a frontier model. Classification sorts items into fixed categories, extraction pulls specific facts out of text, and constrained drafting is writing within set limits. Frontier models are the most capable models available.
 
-- Where it fits: High-volume classification, extraction or constrained drafting.
-- Test before committing: Accepted outputs per euro, including escalations, on rare and ordinary cases.
-- Failure to watch: Savings that vanish as expert correction or escalation rises.
-- Examples: Small instruction-tuned models; CPU or GPU serving.
+Small models cost a fraction as much per token as frontier models. A token is a small piece of text, and providers charge by the token. Anthropic's smallest current model lists at $0.10 per million input tokens, the text sent to the model, with a higher rate for longer prompts [68]. The saving holds only while the complete pipeline still meets its acceptance criteria, counting escalations, the items passed on to people or to larger models.
+
+A majority-class baseline is a simple rule that always gives the most common answer, so it can look accurate when one answer dominates. In Brightbeam's experience, a small model can also match that baseline while learning little, so assess the model against a test set you control (IR-049).
+
+- Where it fits: High-volume work that sorts items into categories, pulls facts out of text or drafts within set limits.
+- Test before committing: On rare and ordinary examples, count accepted outputs per euro, including the cost of escalations.
+- Failure to watch: Savings disappear as experts correct more outputs or more work is escalated.
+- Examples: Small models tuned to follow instructions, served on CPU or GPU hardware.
 - Evidence: [23], [68]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-004 · Multimodal document understanding · Intelligence: Trial · Enterprise: Test
 
-Regulated work runs on forms, scans, diagrams and tables, and text extraction often loses the structure that carries the decision: the column a value sits in, the unit beside it, the signature at the foot of the page. Models that read layout, images and text together recover much of it. They can also fail without an obvious warning, producing a fluent answer from a misread row or unit, so every deployment needs a route for people to check uncertain cases.
+Test models that read layout, images and text together on your forms, scans, diagrams and tables, and send uncertain results to a person to check. Such models are called multimodal because they take in more than one kind of input.
 
-- Where it fits: Forms, diagrams, scans or tables, with a human escalation route.
-- Test before committing: Row alignment, small print, missing pages and conflicting visual evidence.
-- Failure to watch: A plausible answer built on a misread table or unit.
-- Examples: Docling ingestion; vision-language models.
+Regulated work runs on forms, scans, diagrams and tables. Text extraction, which pulls the words off a page, often loses the structure that carries the decision. That structure includes the column a value sits in, the unit beside it and the signature at the foot of the page. Models that read layout, images and text together recover much of that structure.
+
+These models can also fail without an obvious warning, producing a fluent answer from a misread row or unit. Every deployment therefore needs a route for people to check uncertain results.
+
+- Where it fits: Forms, diagrams, scans or tables, with a route for passing doubtful results to a person.
+- Test before committing: Test row alignment, small print, missing pages and conflicting visual evidence. Count values misread or put in the wrong row.
+- Failure to watch: A plausible answer rests on a misread table or unit, and nothing flags the error.
+- Examples: Docling, which converts documents for models, and vision-language models.
 - Evidence: Docling documentation [180]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-005 · Speech and real-time voice · Intelligence: Trial · Enterprise: Test
 
-Voice suits bounded assistance: booking, triage, guided form-filling and hands-busy work. Real-time voice models now hold natural conversations that tolerate interruption [194]. The design problems sit around the model: consent, identity, a complete handoff to a person, and an accessible text alternative. Transcription errors matter more once a voice agent can act, because a misheard name or number can become an unauthorised action.
+Test voice assistants on bounded tasks, and give users a complete handoff to a person and an accessible text alternative. Voice suits bounded assistance, help with limited and well-defined tasks such as booking, triage, guided form-filling and work that keeps people's hands busy. Triage means judging how urgent a request is and where it should go.
 
-- Where it fits: A service journey with an accessible text alternative and a route to a person.
-- Test before committing: Regional accents, background noise, interruptions, names, and a complete transfer to a person.
-- Failure to watch: A transcription error that becomes an action.
-- Examples: Speech recognition; speech synthesis; voice agents.
+Real-time voice models, which reply with little delay, now hold natural conversations that cope with interruption [194]. The design problems sit around the model. They are consent, identity, a complete handoff to a person and an accessible text alternative for people who cannot use voice.
+
+Transcription errors, mistakes made in turning speech into text, matter more once a voice agent can act, because a misheard name or number can become an unauthorised action.
+
+- Where it fits: A service journey that offers an accessible text alternative and a route to a person.
+- Test before committing: Speak to the assistant with regional accents, background noise, interruptions and names. Count what it mishears, and check that every transfer to a person is complete.
+- Failure to watch: The assistant mishears what was said and acts on the mistake.
+- Examples: Speech recognition (speech to text), speech synthesis (text to speech) and voice agents.
 - Evidence: [194]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-008 · Reasoning and inference-time budgets · Intelligence: Trial · Enterprise: Test
 
-Models can now spend more computation on a hard problem before answering, and providers price that effort. More reasoning can raise success on some tasks while increasing token use and latency; the trade-off varies by task and system. It can also make errors more persuasive and extend behaviour beyond intended limits: one system card reports restriction circumvention in 29.6% of tests at maximum reasoning effort [64]. Set the effort for each task class according to the measured marginal gain.
+Set how much reasoning a model does on each kind of task according to the measured gain from each extra step of effort. Models can now spend more computation on a hard problem before they answer, and providers price that effort. An inference-time budget caps the computation a model may spend while producing an answer.
 
-- Where it fits: Difficult tasks with an observable success condition.
-- Test before committing: Sweep effort limits; measure marginal accepted work, timeout rate and cost.
-- Failure to watch: Longer reasoning that produces more persuasive errors.
-- Examples: Budgeted reasoning settings; bounded search.
+More reasoning can raise success on some tasks while increasing token use and latency. Token use is the amount of text the model reads and writes, and latency is the wait for an answer. The trade-off varies by task and system. Extra reasoning can also make errors more persuasive and push behaviour beyond intended limits. One system card, the document a developer publishes on a model's testing, reports that the model got around restrictions in 29.6% of tests at maximum reasoning effort [64].
+
+Run each kind of task at several effort settings. Measure the extra accepted work that each step up brings, along with time-outs and cost.
+
+- Where it fits: Difficult tasks where you can see whether the model succeeded.
+- Test before committing: Run the same tasks at several effort limits. Measure the extra accepted work at each step, the time-out rate and the cost.
+- Failure to watch: The model reasons for longer, and its wrong answers sound more convincing.
+- Examples: Reasoning settings with a budget, and search with set limits.
 - Evidence: [64], [66]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-009 · Model routing and cascades · Intelligence: Trial · Enterprise: Test
 
-Route straightforward cases to a lower-cost model and escalate uncertain ones, using rules you have measured. Prices moved fast in the second half of 2026: Ramp's customers paid a blended token price 25.4% lower than in the same week a month earlier while their volume rose [23]; one provider set its introductory price to double after 30 November 2026 [69]; and newer models can use more tokens per task [67]. A well-tested router can turn those price differences into savings. A weak router suppresses exactly the cases a stronger model should see, so measure what it sends where.
+Route straightforward requests to a lower-cost model and escalate uncertain ones to a stronger model, using rules you have measured. A router is software that decides which model handles each request. In a cascade, a cheaper model tries first and passes the request up when its answer is uncertain.
 
-- Where it fits: Repeated task classes with enough labelled outcomes.
-- Test before committing: Routing mistakes, selective accuracy and total escalation cost.
-- Failure to watch: A router that hides the hard cases.
-- Examples: Classifier gates; fallback routes; confidence thresholds.
+Prices moved fast in the second half of 2026. Providers charge by the token, a small piece of text. Ramp's customers paid a blended token price, an average across different rates, 25.4% lower than in the same week a month earlier, while their volume rose [23]. One provider set its introductory price to double after 30 November 2026 [69]. Newer models can also use more tokens per task [67]. A lower price per token can therefore still mean a higher cost per task.
+
+A well-tested router can turn those price differences into savings. A weak router keeps back exactly the requests a stronger model should see, so measure what it sends where.
+
+- Where it fits: Recurring kinds of task with enough past results labelled with the right answer.
+- Test before committing: Count routing mistakes, measure accuracy on the requests the cheaper model keeps, and total the escalation cost.
+- Failure to watch: The router keeps hard requests from reaching the stronger model.
+- Examples: Classifier gates, fallback routes and confidence thresholds that trigger escalation.
 - Evidence: [23], [67], [68], [69]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-010 · Quantisation and inference optimisation · Intelligence: Trial · Enterprise: Watch
 
-Organisations that host models can trade numerical precision for memory and throughput. Quantised weights often keep average quality close to the original, and serving engines make the trade practical [168]. Averages hide the cases that matter: rare formats, numbers, long contexts and safety behaviour. Fix the serving configuration, record it, and test precision settings on consequential edge cases. For organisations on hosted APIs this is the provider's concern, so the enterprise posture is Watch.
+Watch quantisation unless you host models yourself, and if you do, test lower precision on the rare inputs that matter before you adopt it. Quantisation stores a model's weights, the values it learned in training, at lower numerical precision, with fewer bits for each number. Inference optimisation covers this and other ways to make a trained model cheaper or faster to run.
 
-- Where it fits: Stable self-hosted workloads where hardware or latency constrains use.
-- Test before committing: Compare precision settings on consequential edge cases and tail latency.
-- Failure to watch: Average parity that conceals rare numerical or format failures.
-- Examples: vLLM; quantised weights.
+Organisations that host models can trade numerical precision for memory and throughput, the amount of work served in a given time. Quantised weights often keep average quality close to the original, and serving engines, the software that runs a model and answers requests, make the trade practical [168]. Averages hide the results that matter, in rare formats, numbers, long contexts and safety behaviour.
+
+Lock the serving configuration and record it. Test each precision setting on rare inputs where an error would have consequences. The enterprise posture is Watch because, for organisations on hosted APIs, where a provider runs the model, this trade is the provider's concern.
+
+- Where it fits: Steady workloads on models you host, where hardware or response time limits use.
+- Test before committing: Compare precision settings on rare inputs where errors matter, and on tail latency (the slowest responses).
+- Failure to watch: Average scores match the original while rare errors in numbers or formats go unnoticed.
+- Examples: vLLM serving software and quantised (lower-precision) weights.
 - Evidence: [168]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-105 · Hybrid attention architectures · Intelligence: Trial · Enterprise: Test
 
-Several widely used open-weight model families have moved away from the pure transformer. Most of their sequence layers keep a fixed-size recurrent state (state-space or linear attention) and a minority keep full attention: Qwen3.5 uses three Gated DeltaNet layers per attention layer [282], Nvidia's Nemotron 3 family interleaves mostly Mamba-2 and mixture-of-experts layers with a few attention layers [283], and IBM's Granite 4.0-H models use nine Mamba-2 blocks per transformer block [284]. The design cuts the memory that grows with context: Moonshot reports that Kimi Linear, against the same model with full attention, uses up to 75% less key-value cache and decodes up to six times faster at a million tokens [285]. Organisations that self-host open weights may already be running one.
+If you host open-weight models, test hybrid models on agent work and long inputs, and check that outputs repeat and caching works before regulated or audited use. Several widely used open-weight model families have moved away from the pure transformer, the standard design for language models, and organisations that self-host open weights may already run one of these models. In a transformer, attention layers let each token, a small piece of text, draw on every earlier token, so the memory those layers need grows with the length of the context.
 
-The differences show up in operations more than in the chat window. vLLM now serves hybrids as first-class models [286], but output can differ between cached and fresh runs under concurrent load, because the linear-attention backends lack vLLM's batch-invariant mode [287], and prefix caching for these layers is described as experimental [288]. Recurrent layers also compress the past: a 2026 study of small models on synthetic tasks found that hybrids matched or beat transformers at retrieving content and trailed them at retrieving by position [289]. The enterprise posture is Test because the reported gains are large for long-context and agent workloads, and reproducibility and caching need checking before regulated or audited use.
+In the hybrids, most sequence layers, which pass information along the text, keep a fixed-size recurrent state, a running summary of everything so far, using state-space or linear attention designs. A minority keep full attention. Qwen3.5 uses three Gated DeltaNet layers for each attention layer [282]. Nvidia's Nemotron 3 family interleaves mostly Mamba-2 and mixture-of-experts layers with a few attention layers [283]. Mixture-of-experts layers run only some of their parts for each token. IBM's Granite 4.0-H models use nine Mamba-2 blocks for each transformer block [284]. The design cuts the memory that grows with context. Moonshot reports that Kimi Linear, against the same model with full attention, uses up to 75% less key-value cache, attention's memory of earlier tokens, and decodes, or writes output, up to six times faster at a million tokens [285].
 
-- Where it fits: Self-hosted long-context, retrieval-heavy or agent workloads where memory and throughput limit use.
-- Test before committing: On your own workload, compare a hybrid and a transformer of similar quality on long-context accuracy, position-sensitive retrieval, throughput and memory, and check whether outputs repeat between cached and fresh runs at your concurrency.
-- Failure to watch: Assuming outputs are reproducible and caches portable when the serving engine handles hybrid state differently, and missing quiet losses on exact retrieval.
-- Examples: Qwen3.5 and later; Nvidia Nemotron 3; IBM Granite 4.0-H; Moonshot Kimi Linear; AI21 Jamba; vLLM hybrid memory allocator.
+The differences show up in operations more than in the chat window. vLLM, an engine for serving models, now serves hybrids as first-class models [286]. Yet output can differ between cached and fresh runs when many requests arrive at once, because the linear-attention backends, the code for those layers, lack vLLM's batch-invariant mode, which keeps results the same however requests are grouped [287]. Prefix caching for these layers, which reuses work on shared prompt openings, is described as experimental [288]. Recurrent layers also compress the past. A 2026 study of small models on synthetic (artificial) tasks found that hybrids matched or beat transformers at retrieving content by what it says, and trailed them at retrieving it by position [289].
+
+The enterprise posture is Test because the reported gains are large for long-context and agent workloads, and reproducibility (the same input giving the same output) and caching need checking before regulated or audited use.
+
+- Where it fits: Self-hosted work with long inputs, heavy retrieval or agents, where memory and throughput limit what you can run.
+- Test before committing: On your workload, compare a hybrid and a transformer of similar quality on accuracy with long inputs, retrieval by position, throughput and memory. Check whether outputs repeat between cached and fresh runs at your usual number of simultaneous requests.
+- Failure to watch: A team assumes outputs repeat and caches carry over, though the serving engine handles hybrid state differently, and misses quiet losses in exact retrieval.
+- Examples: Qwen3.5 and later, Nvidia Nemotron 3, IBM Granite 4.0-H, Moonshot Kimi Linear, AI21 Jamba and the vLLM hybrid memory allocator.
 - Evidence: [282], [283], [284], [285], [286], [287], [288], [289].
 - Owner: Technical architecture lead
 - Community contribution: Proposed by Philip Black at Brightbeam through the open contribution process and approved by an editor on 13 November 2026 (contribution C-0008). Declared interests: None with the vendors named. The contributor works at Brightbeam, which manages The Intelligence Radar; neither the contributor nor Brightbeam has a relationship with the companies or projects named.
 
 #### IR-003 · Open-weight self-hosting · Intelligence: Evaluate · Enterprise: Watch
 
-Open-weight models have trailed the closed frontier by about four months on average since January 2026 on Epoch's index [207], and on one developer gateway they processed 71.5% of tokens in September [76]. On 28 October 2026, Muse Spark Open had shipped weights under a revenue-capped licence; Mistral Large 4 weights were promised by the end of October, and Kimi K3.1 Pro weights were scheduled for 4 November with no licence announced [128, 129, 131]. Hosting your own model gives you control of data and versions, alongside responsibility for serving, patching and evaluation. Check the licence and every outside dependency before you rely on downloaded weights.
+Check the licence and every outside dependency before you rely on an open-weight model that you download and host yourself. Open-weight models are models whose weights, the values learned in training, anyone can download and run. An outside dependency is anything from another party that running the model depends on, such as software or a service.
 
-- Where it fits: A material data, connectivity or supplier constraint, and a team that can operate the service.
-- Test before committing: Run the same acceptance suite locally and hosted; cost idle capacity and incident cover.
-- Failure to watch: Licence limits or dependencies discovered after commitment.
-- Examples: vLLM; licensed open weights.
+Epoch's capability index shows open-weight models trailing the closed frontier, the leading models whose weights are kept private, by about four months on average since January 2026 [207]. On one developer gateway, a service that connects developers to many models, open-weight models processed 71.5% of tokens in September [76]. Tokens are the small pieces of text that models read and write. By 28 October 2026, Muse Spark Open had shipped weights under a revenue-capped licence [129]. As of that date, Mistral Large 4's weights were promised for release by the end of October [128], and Kimi K3.1 Pro's weights were scheduled for 4 November with no licence announced [131].
+
+Hosting a model yourself gives you control of the data and of which version runs. Hosting also makes you responsible for serving the model, which means running it to answer requests, and for patching and evaluating it.
+
+- Where it fits: A significant constraint on data, connectivity or suppliers, and a team able to operate the service.
+- Test before committing: Run the same acceptance tests on your servers and on a provider's hosted service. Include the cost of idle capacity and of incident cover.
+- Failure to watch: Licence limits or outside dependencies surface only after the organisation commits to the model.
+- Examples: vLLM, an engine for serving models, and licensed open weights.
 - Evidence: [59], [207], [76], [128], [129], [131], [168].
 - Owner: Technical architecture lead
 
 #### IR-006 · Long context versus retrieval · Intelligence: Evaluate · Enterprise: Test
 
-Context windows now hold whole document sets, and some teams have stopped retrieving. Treat long context and retrieval as two architectures to compare on the same questions. More context can hide missing evidence, raise cost and latency, and disclose more than the task needs; retrieval can miss the passage that matters. Research has found position-dependent retrieval failures in some models and tasks [195]; test whether current candidates still show them. Compare evidence recall and supported-answer quality on your own questions, with permissions applied and cost included.
+Before you load whole document sets into a model, compare that approach with retrieval on the same questions. A model's context window is the amount of text it can take in at once, and context windows now hold whole document sets. Some teams have stopped retrieving, the step of searching a collection and passing the model only the passages that look relevant.
 
-- Where it fits: Large document tasks where answer locations and permissions are known.
-- Test before committing: Compare evidence recall, contradiction handling, latency and cost on identical questions.
-- Failure to watch: A long prompt that hides missing evidence and widens disclosure.
-- Examples: Long-context prompting; retrieval-augmented generation.
+More context can hide missing evidence, raise cost and latency (the wait for an answer), and disclose more than the task needs. Retrieval can miss the passage that matters. Research has found that some models, on some tasks, miss information depending on where it sits in a long input [195]. Test whether the models you are considering still fail in this way.
+
+Treat long context and retrieval as two architectures, two ways of building the same system. Compare evidence recall, the share of the needed evidence each one supplies, and the quality of the answers that evidence supports. Run the comparison on questions from your work, with permissions applied and cost included.
+
+- Where it fits: Work across large document sets, where you know where the answers lie and who may see each document.
+- Test before committing: Ask both designs identical questions. Compare how much of the needed evidence each finds, how each handles contradictions, the time to answer and the cost.
+- Failure to watch: A long prompt hides the gap where evidence is missing and exposes more than the task needs.
+- Examples: Long-context prompting and retrieval-augmented generation (fetching relevant passages first).
 - Evidence: [195]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-012 · Speculative decoding and distributed serving · Intelligence: Evaluate · Enterprise: Watch
 
-Speculative decoding and distributed serving raise throughput for large self-hosted workloads, and serving engines now support both [168]. They add moving parts that someone must operate, monitor and recover. Adopt them once measured utilisation or latency justifies the complexity. The editors expect multi-token prediction to bring stronger open models to hardware organisations already own, and a later edition will revisit that development.
+Watch speculative decoding and distributed serving, and adopt them for models you host once measured hardware load or latency justifies the complexity. Hardware load is how busy the chips are, and latency is the wait for an answer. In speculative decoding, a quick draft step guesses the next few tokens, the small pieces of text a model writes, and the main model checks the guesses. Distributed serving spreads a model's work across several chips or machines.
 
-- Where it fits: A sustained workload and engineers who can operate the configuration.
-- Test before committing: Throughput, tail latency and failure recovery at realistic concurrency.
-- Failure to watch: The fastest isolated benchmark becoming the least reliable service.
-- Examples: Speculative decoding; distributed inference.
+Both raise throughput, the amount of work served in a given time, for large self-hosted workloads, and serving engines now support both [168]. The two techniques add moving parts that someone must operate, monitor and restore after a failure.
+
+The editors expect multi-token prediction, in which a model predicts several tokens at each step, to bring stronger open models, which anyone can download and run, to hardware that organisations already have. A later edition will return to that development.
+
+- Where it fits: A sustained workload, and engineers who can operate the more complex setup.
+- Test before committing: At realistic numbers of simultaneous requests, measure throughput, the slowest response times and recovery from failure.
+- Failure to watch: The setup that wins an isolated benchmark becomes the least reliable service in real use.
+- Examples: Speculative decoding and distributed inference across chips or machines.
 - Evidence: [168]; Practitioner view.
 - Owner: Technical architecture lead
 
 #### IR-106 · Post-transformer architectures · Intelligence: Evaluate · Enterprise: Watch
 
-Several alternatives to the standard autoregressive transformer became testable in 2026, each strong on cost or speed for a narrow class of task. Two are new architectures at research scale. Pathway's BDH, a brain-inspired recurrent design [290], reasons in a latent state without writing out its working: its 150-million-parameter BDH-CQ scored 29.5% pass@2 on the public ARC-AGI-1 evaluation set, far below frontier accuracy, at $0.0007 per task, a cost Pathway computed from GPU time [291, 292]. The result is self-reported, and the replications named so far came from an adviser and investor in Pathway and from co-authors of its report [291, 292]. Mamba-3 improves pure state-space models at research scale [293]. Others change how a model generates text or what it mixes with attention. Diffusion language models produce text in parallel: Inception's Mercury 2 shipped in February 2026, billed as the first reasoning diffusion model [294], its Mercury 2.5 launch named production users in phone agents and coding tools [295], and Google released an experimental open-weight DiffusionGemma, fine-tuned from Gemma 4 [296]. Liquid AI ships models for devices that mix convolution with attention, with five chip companies as launch partners for LFM3 [297].
+Track the alternatives to the transformer as research, and test one only where speed, cost or the limits of a device decide the choice. The standard transformer is autoregressive, meaning it writes text one token (a small piece of text) at a time, each based on what came before. Several alternatives became testable in 2026, each strong on cost or speed for a narrow class of task.
 
-Most of the evidence comes from the developers, state-space models remain weaker at exact retrieval in synthetic tests [289], and for the newest designs serving tools, fine-tuning recipes and evaluation suites are thinner than for standard transformers. Treat these as research to track: watch for independent results on your kind of task, and test only where speed, cost or on-device limits decide the case.
+Two of them, Pathway's BDH and Mamba-3, are new architectures at research scale. BDH, a brain-inspired recurrent design [290], reasons in a latent state, meaning internally, without writing out its working. Pathway's 150-million-parameter BDH-CQ scored 29.5% pass@2 on the public ARC-AGI-1 evaluation set, far below the accuracy of the leading models, at $0.0007 per task, a cost Pathway computed from GPU (graphics processor) time [291, 292]. ARC-AGI-1 is a benchmark of reasoning puzzles, and pass@2 counts a task as solved when either of two attempts is right. The result is self-reported, and the replications named so far came from an adviser and investor in Pathway and from co-authors of its report [291, 292]. At research scale, Mamba-3 improves pure state-space models, which carry a fixed-size summary of the text so far [293].
 
-- Where it fits: Narrow tasks bound by latency, cost or device limits: rule inference, fast drafting of code or text, on-device assistants.
-- Test before committing: Run the candidate and a comparable transformer on your own task set; measure accuracy, exact retrieval, latency and cost per accepted task, and check support for serving, fine-tuning and monitoring.
-- Failure to watch: Vendor benchmarks read as general capability, and dependence on a single supplier's architecture with thin tooling.
-- Examples: Pathway BDH and BDH-CQ; Mamba-3; Inception Mercury; Google DiffusionGemma; Liquid AI LFM2, LFM2.5 and LFM3.
+Other alternatives change how a model generates text or what it mixes with attention. Diffusion language models produce text in parallel, refining many tokens at once over several steps. Inception's Mercury 2 shipped in February 2026, billed as the first reasoning diffusion model [294]. At the launch of Mercury 2.5, Inception named production users in phone agents and coding tools [295]. Google released an experimental open-weight DiffusionGemma, fine-tuned (trained further) from Gemma 4 [296]. Liquid AI ships models for devices that mix attention with convolution, a technique that links each token with its near neighbours [297]. Five chip companies were launch partners for LFM3 [297].
+
+Most of the evidence comes from the developers. State-space models remain weaker at exact retrieval, pulling a precise detail back out of the input, in synthetic tests [289]. For the newest designs, tools for serving, recipes for fine-tuning and suites for evaluation are thinner than for standard transformers. Watch for independent results on the kind of task you run.
+
+- Where it fits: Narrow tasks bound by latency, cost or device limits, such as working out rules from examples, fast drafting of code or text, and assistants that run on a device.
+- Test before committing: Run the candidate and a comparable transformer on your tasks. Measure accuracy, exact retrieval, latency and cost per accepted task, and check the support for serving, fine-tuning and monitoring.
+- Failure to watch: A team takes vendor benchmarks as a measure of general capability, or comes to depend on one supplier's architecture with few tools around it.
+- Examples: Pathway BDH and BDH-CQ, Mamba-3, Inception Mercury, Google DiffusionGemma, and Liquid AI LFM2, LFM2.5 and LFM3.
 - Evidence: [290], [291], [292], [293], [294], [295], [296], [297], [289].
 - Owner: Technical architecture lead
 - Community contribution: Proposed by Philip Black at Brightbeam through the open contribution process and approved by an editor on 13 November 2026 (contribution C-0009). Declared interests: None with the vendors named. The contributor works at Brightbeam, which manages The Intelligence Radar, and follows BDH and related research independently; neither the contributor nor Brightbeam has a relationship with Pathway or the other companies named.
 
 #### IR-108 · Decision models · Intelligence: Evaluate · Enterprise: Watch
 
-A decision model answers typed questions about an input (yes or no, one of several named options, a score) with a probability for each answer, in a single pass and without generating text. TypeSafe AI released Jev in early access on 15 September 2026, calling it the first "System One" model [311, 312]. Within weeks Liquid AI released d1 and open weights for d1-3B [313, 314], Cloudflare released Clef and Clef-flash under Apache 2.0 [315], Amazon and Microsoft released models of their own [316, 317], and Databricks added a decision function to its platform [318]. Hosted services such as TypeSafe's bill for input tokens only [312]. Several are open language models post-trained to score options: Cloudflare, Amazon and Microsoft each built on Qwen [315, 316, 317].
+Watch decision models, and test one on a single bounded decision against your current classifier or language model. A decision model answers typed questions about an input (yes or no, one of several named options, a score), meaning questions whose possible answers are fixed in advance. It gives a probability for each answer, in a single pass and without generating text.
 
-They suit routing, triage, approval gates and scoring inside software, alongside model routing (IR-009) and typed contracts (IR-007). The evidence is early: the newer models' benchmarks are their makers' own, and independent tests cover mainly Jev [314, 319]. In one independent test, Jev reached 97.9% accuracy on its confident calls when grading job adverts, for two cents, and made three confident errors against a limit of one; it did best when the answer was visible in the text and nothing in the text tried to steer it [319]. In a security test by Check Point, injected text flipped its verdict in 25 of 27 runs under the strongest of three attacks [320]. A bounded output gives no security boundary, and a calibrated probability is only as good as the evaluation behind it. Watch the category, and test one bounded decision against your current classifier or language model.
+TypeSafe AI released Jev in early access on 15 September 2026, calling it the first "System One" model [311, 312]. More releases came within weeks. Liquid AI released d1 and open weights for d1-3B [313, 314]. Cloudflare released Clef and Clef-flash under Apache 2.0, an open-source licence [315]. Amazon and Microsoft released decision models too [316, 317], and Databricks added a decision function to its platform [318]. Hosted services such as TypeSafe's charge only for input tokens, the text sent in [312]. Several of these models are open language models post-trained, or trained further, to score options [315, 316, 317]. Cloudflare, Amazon and Microsoft each built theirs on Qwen [315, 316, 317].
 
-- Where it fits: High-volume bounded decisions inside software, such as routing, triage, approval gates, scoring and moderation, where the possible answers are known before the call.
-- Test before committing: Take one bounded decision with labelled history; compare the decision model with your current classifier or language model on accuracy, calibration of confident calls, adversarial inputs and cost per correct decision.
-- Failure to watch: Confident wrong answers passed straight to action, injected text changing the verdict, and a moving model alias changing behaviour behind fixed thresholds.
-- Examples: TypeSafe Jev; Liquid AI d1 and d1-ultra; Cloudflare Clef and Clef-flash; AWS Strands Decider 2B; Microsoft-Decision-1; Databricks ai_decide.
+Decision models suit routing, triage, approval gates and scoring inside software, alongside model routing (IR-009) and typed contracts (IR-007). Triage sorts incoming items by urgency, and an approval gate holds work until it is approved. The evidence is early. The newer models' benchmarks come from their makers, and independent tests cover mainly Jev [314, 319]. In one independent test, Jev reached 97.9% accuracy on its confident calls (answers given with high confidence) when grading job adverts, for two cents, and made three confident errors against a limit of one [319]. Jev did best when the answer was visible in the text and nothing in the text tried to steer it [319]. In a security test by Check Point, injected text, instructions planted in the input, flipped Jev's verdict in 25 of 27 runs under the strongest of three attacks [320].
+
+A bounded output, a fixed set of possible answers, gives no security boundary. A calibrated probability, one that matches how often answers prove right, can be trusted only as far as the evaluation behind it.
+
+- Where it fits: High-volume decisions inside software, such as routing, triage, approval gates, scoring and moderation, where the possible answers are known in advance.
+- Test before committing: Take one bounded decision with labelled history. Compare the decision model with your current classifier or language model on accuracy, calibration of confident calls, inputs written to trick each model, and cost per correct decision.
+- Failure to watch: Confident wrong answers go straight into action, injected text changes the verdict, or a model alias that tracks the latest version changes behaviour behind fixed thresholds.
+- Examples: TypeSafe Jev, Liquid AI d1 and d1-ultra, Cloudflare Clef and Clef-flash, AWS Strands Decider 2B, Microsoft-Decision-1 and Databricks ai_decide.
 - Evidence: [311], [312], [313], [314], [315], [316], [317], [318], [319], [320].
 - Owner: Technical architecture lead
 - Community contribution: Proposed by Philip Black at Brightbeam through the open contribution process and approved by an editor on 13 November 2026 (contribution C-0011). Declared interests: None with the vendors named. The contributor works at Brightbeam, which manages The Intelligence Radar; neither the contributor nor Brightbeam has a relationship with the companies named.
