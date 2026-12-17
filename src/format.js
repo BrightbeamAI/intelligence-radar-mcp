@@ -31,8 +31,10 @@ export function entryMarkdown(e) {
     `**Test first:** ${e.test}`, '',
     `**Watch for:** ${e.failure}`, '',
     `**Examples:** ${e.examples}`, '',
-    `**Owner:** ${e.owner}`, '',
   ];
+  if (e.ideas?.length) o.push('**Ideas to try:**', ...e.ideas.map((x) => `- ${x}`), '');
+  if (e.move) o.push(`**What would move it:** ${e.move}`, '');
+  o.push(`**Owner:** ${e.owner}`, '');
   if (e.judgements.length) {
     o.push('**Enterprise judgements that draw on it:** ' + e.judgements.map((n) => `${n}. ${judgementByNumber.get(n).title}`).join('; '), '');
   }
@@ -48,7 +50,8 @@ export function entryMarkdown(e) {
 }
 
 export function dimensionMarkdown(d) {
-  const o = [`# ${d.number} ${d.name}`, '', `**${d.question}**`, '', d.description, '', d.intro, '', '## What the placements imply', '',
+  const together = d.together?.length ? ['## What the entries say together', '', ...d.together.flatMap((t) => [`**${t.lead}** ${t.text}`, ''])] : [];
+  const o = [`# ${d.number} ${d.name}`, '', `**${d.question}**`, '', d.description, '', d.intro, '', ...together, '## What the placements imply', '',
     ...d.implications.map((s) => `- ${s}`), '', '## Entries by ring', ''];
   for (const t of TECH) {
     const ids = d.by_ring[t];
