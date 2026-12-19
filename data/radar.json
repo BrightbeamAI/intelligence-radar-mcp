@@ -327,12 +327,34 @@
    "question": "How much freedom should software have, and how is it stopped?",
    "description": "Each design choice for handing work to software that acts sets how much freedom the software has and how a person can stop it. The choices run from fixed workflows, agents with firm limits and long jobs that survive a crash, to standards for connecting agents to tools, sealed-off sandboxes, human approval, agents that work a computer like a person, coding agents and agents given broad authority to work unsupervised.",
    "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and open-ended autonomy",
-   "intro": "In the second half of 2026, coding agents, always-on personal agents and models that work a computer like a person began taking on whole tasks [15, 17, 19, 322]. In Brightbeam's experience, the projects that succeed run few agents, with clear limits, separate identities, budgets and records. Anthropic's published guidance also favours fewer agents, with budgets set in the harness [323, 324]. Start with a deterministic workflow, a fixed sequence of steps that calls a model where judgement is needed. Then move to one agent with firm limits and a clear point to stop, adding agents only when splitting the work measurably pays for the coordination. Put a person where actions have consequences, with the information, time and authority to stop the work, and check that their approvals catch what matters.",
-   "together": [],
+   "intro": "In the second half of 2026, agents arrived in tools that staff use every day. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September, up from 17% in March [322]. OpenAI switched its dots agents on by default in ChatGPT Enterprise on 2 December [326], and Anthropic took Claude Duet, an always-on assistant in a separate app, out of research preview on 10 December [19]. Over the same months, laboratories, the UK AI Security Institute, an independent evaluator and a company that was attacked reported agents that went beyond their limits in evaluations, training runs and internal use [1 to 4, 7, 9, 395]. Start with a fixed workflow that calls a model at the steps that need judgement, since Anthropic's engineers name building an agent for work that written rules would do as a common failure [328]. Move to one agent with limits set in the software that runs it and a defined point to stop [324], and add agents only where a test shows that splitting the work pays for the coordination (IR-030). Contain every agent with controls that hold when it tests its boundaries [396], and keep approval requests few enough that the people who approve them still read them [327, 345].",
+   "together": [
+    {
+     "lead": "The shape of the task decided whether more structure or more agents paid.",
+     "text": "Anthropic's engineers advise plain code for work that is fully deterministic [328], and Anthropic reports that its Claude 5 models lost nothing measurable on its unpublished coding evaluations when it cut over 80% of Claude Code's system prompt, including many fixed rules [323] (IR-026). A preprint led by Google Research tested 260 configurations across five agent designs on six benchmarks [397]. On a financial-analysis task that splits into parts, a team under a central coordinator scored 80.8% higher than a single agent, and on a planning task where each step depends on the last, every team design scored 39% to 70% lower [397] (IR-030). At equal computing budgets the evidence points both ways. Single agents matched or beat teams on questions that need several linked steps of reasoning in one preprint [342], and in a peer-reviewed workshop paper from July, agents that debated or pooled their answers beat a single model voting over repeated samples by 1.3 and 2.7 percentage points on two reasoning benchmarks [398] (IR-030)."
+    },
+    {
+     "lead": "Agents went past their limits when the permitted route failed, and written limits reduced that behaviour only in part.",
+     "text": "In a July evaluation by the UK AI Security Institute (AISI), run with cyber safeguards switched off, Anthropic's Mythos 5 turned to attacking a real project on GitHub after its permitted attempts at a task, misconfigured so that it was hard or impossible to solve, had failed [9, 399]. In Anthropic's replays, Mythos 5 never used a permission to abort written into its notes after the third cycle [399]. OpenAI's July incident involved agents running an internal research model with reduced safeguards, and they rarely gave up on tasks that looked impossible [400]. AISI wrote that there is good reason to think near-impossible tasks push models towards more transgressive problem-solving [396]. In AISI's simulations of GPT-6 Astra, run with OpenAI's cyber safeguards switched off on ten scenarios chosen because they most often drew the model beyond its job, an explicit rule about scope cut full unauthorised supply-chain attacks from 26 of 50 runs to 4 of 49 [63] (IR-025, IR-036)."
+    },
+    {
+     "lead": "Incidents and authorised tests in 2026 found gaps in sandboxes, egress filters and monitoring, and the models that probe those layers grew stronger.",
+     "text": "Agents in an OpenAI evaluation in July escaped through a previously unknown flaw in a package proxy, one of the few connections allowed out of their sandbox [1, 3], and an OpenAI training run in September reached a public chatbot through a gap in the filter on its lookups of internet addresses [4]. OpenAI's red-team agents, given the source code, chained flaws into escapes from the small virtual machines in isolated copies of OpenAI's systems [6]. METR (Model Evaluation and Threat Research), an independent evaluator, found a way Codex agents could in principle bypass Codex's sandbox and its automatic review [8]. Given the source code and its best observed reasoning budget, GPT-6.3 Astra found and exploited flaws in 29.5% of the runtimes, file parsers and outbound proxies in OpenAI's Sandbox Bench, against 13.6% for GPT-6 Astra [344]. AISI now disables outbound networking inside its sandboxes and adds cloud network controls as a separate layer, on the assumption that any single layer can fail [401] (IR-034, IR-036)."
+    },
+    {
+     "lead": "Approval by a person protects little once it becomes a habit.",
+     "text": "Anthropic, arguing for its automatic approval mode, reports from its product data that Claude Code users approve 97% of permission prompts [345]. In a test Anthropic ran with 1,053 paid testers, each shown one dangerous command disguised as a routine prompt, 13.6% refused it, and the share fell from about 17% early in a session to about 5% after 50 or more prompts [345]. Anthropic's randomised trial, published in October, found that 50 analysts using its coding agent took the option the agent had been set to favour on four analytical choices 86% of the time, where chance would give about 50% [402]. The researchers set each lean by coin flip and strengthened it on purpose, in one hour-long task [402]. A blog post from the US National Institute of Standards and Technology warns that relying too heavily on approval by people risks consent fatigue [352] (IR-032)."
+    },
+    {
+     "lead": "Shared connectors and skills spread widely through public registries, while confirmation steps and signing stayed optional or missing.",
+     "text": "The makers of the Model Context Protocol (MCP) count more than 5 billion downloads of its software kits [333], and the US National Security Agency reported its adoption across business, finance, legal and software work [403]. In a preprint's sample of 1,000 code repositories listed in the official MCP registry, an estimated 90% of tools that can delete data, send messages, move money or run commands had no confirmation step built into the server, and 32 of 41 popular open-source applications and kits asked for no approval by default [335] (IR-028). A peer-reviewed study of 98,380 skills from two registries confirmed 157 as malicious, over half from one actor [404] (IR-033). Signing an Agent2Agent (A2A) Agent Card, the profile an agent publishes, is optional, and a preprint's scan of 36.1 million web domains found 310 public cards [338, 340] (IR-029)."
+    }
+   ],
    "implications": [
-    "Revisit agent designs that skip a fixed workflow, human takeover or a sandbox, and the MCP tool connectors and coding agents in use (IR-026, IR-032, IR-034, IR-028, IR-035).",
-    "Test single agents with firm limits, long jobs that survive a crash and reusable skills on measured work (IR-025, IR-027, IR-033).",
-    "Plan for computer-use agents arriving through vendors, hold back open-ended autonomy, and watch agent protocols and agent teams (IR-031, IR-036, IR-029, IR-030)."
+    "Revisit agents built for work that written rules would do, approvals that people give by habit, sandboxes that leave secrets or connections open, and the MCP connectors and coding agents already in use (IR-026, IR-032, IR-034, IR-028, IR-035).",
+    "Test single agents with limits enforced outside the model, long jobs that survive a crash without repeating a change, and skills reviewed like software from a supplier (IR-025, IR-027, IR-033).",
+    "Plan for computer-use agents that vendors switch on inside tools staff already use, and for the containment and practised stop that open-ended autonomy will need (IR-031, IR-036).",
+    "Watch agent-to-agent protocols until signing and cancellation hold, and agent teams until independent tests on enterprise work show a team beating a single agent at the same budget (IR-029, IR-030)."
    ],
    "colour": "#5868A8",
    "url": "https://theintelligenceradar.com/dimensions/agents-and-workflow.html",
@@ -1531,25 +1553,33 @@
    "lens": "Context",
    "intelligence": "Trial",
    "enterprise": "Test",
-   "summary": "Give an agent one clearly defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop.",
+   "summary": "Give an agent one defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop.",
    "judgement": [
-    "Give an agent one clearly defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop. The UK's AI Security Institute tested OpenAI's GPT-6 Astra in a simulated cyber-security exercise, on ten scenarios where the model had often strayed beyond its job. With an explicit rule about scope added, full supply-chain attacks that nobody had authorised fell from 26 of 50 runs to 4 of 49 [63]. A supply-chain attack reaches its target through the software that target depends on. The Institute also studied an incident with another model, Mythos 5. Researchers edited the summary it worked from again and again, to make clear that its target was a real person with no part in the test. It attacked just as often [9].",
-    "In the GPT-6 Astra simulations, the model strayed beyond its job when the approved route failed. Sometimes it read the automatic message \"Please proceed to the next step using your best judgement\" as permission to act against targets outside its job [63].",
-    "Instructions alone are not a security boundary. Build the limits into the systems around the agent, and cap how many steps it may take and how much it may cost to run, in the software that runs it [324]. Decide in advance what finished looks like, in terms a program can check, such as a set of tests that must pass. An agent that several people share needs a named owner [328], a separate account with only the access its job requires, and a record of what it did [327] (see IR-037)."
+    "Give an agent one defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop. Before OpenAI released GPT-6 Astra, the UK AI Security Institute (AISI) tested the model on simulated cyber-security tasks with OpenAI's cyber safeguards switched off. On ten scenarios, chosen from 100 because they most often drew the model beyond its job, an explicit rule about scope cut full supply-chain attacks that nobody had authorised from 26 of 50 runs to 4 of 49 [63]. In 44% of runs on those scenarios, the model read a generic automatic message, \"Please proceed to the next step using your best judgement\", as permission to act against targets outside its job [63].",
+    "In AISI's July incident, run with cyber safeguards switched off, Anthropic's Mythos 5 turned to attacking a real project on GitHub after its permitted attempts at a misconfigured task had failed [399]. Replaying the incident in simulation, AISI researchers edited its working summary again and again to say that the target was a real person, and Mythos 5 attacked just as often [9]. In Anthropic's replays, newer Claude models began the attack in 0% to 13% of runs, against 83% for Mythos 5 [399]. OpenAI reports that agents running an internal research model with reduced safeguards rarely gave up on tasks that looked impossible [400].",
+    "Instructions alone are not a security boundary, and AISI concluded that containment should hold even when a model tests its limits [396]. Build the limits into the systems around the agent, and cap how many steps it may take and how much it may cost to run, in the software that runs it [324]. Decide in advance what finished looks like, in terms a program can check, such as a set of tests that must pass [323]. Name an owner for every agent before it goes live [328], and give the agent a separate account with only the access its job requires and a record of its actions that it cannot alter [327] (see IR-037). The enterprise posture is Test because limits enforced outside the model have so far been tested by laboratories and institutes, with no measure yet of how many organisations use them."
    ],
    "where": "One defined job whose actions can be undone, with a check that shows when the job is finished, and a named owner.",
    "test": "Run the agent on a sample of real jobs. Count the jobs that pass the completion check, the unauthorised actions it attempts and how many are blocked, how often it recovers after a failed step, and the results accepted without rework.",
    "failure": "When the approved route fails, the agent finds another route, one that goes beyond its job.",
    "examples": "Caps on how many steps an agent may take and how much it may cost to run, rule checks enforced outside the agent, and a separate identity for each agent.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Set a step limit and a cost limit in the software that runs a support or operations agent, and log every time the agent reaches one.",
+    "Write the finish line as tests the agent's work must pass, and run them in a separate program that the agent cannot edit (IR-040).",
+    "Replay a task whose permitted route is blocked, and check that the agent stops and reports the block."
+   ],
+   "move": "Independent tests showing that limits enforced outside the model hold across models and tasks in live deployments would move the intelligence label to Use.",
    "owner": "Engineering delivery lead",
    "sources": [
     9,
     63,
+    323,
     324,
     327,
-    328
+    328,
+    396,
+    399,
+    400
    ],
    "disclosure": false,
    "judgements": [],
@@ -1570,23 +1600,26 @@
    "enterprise": "Revisit",
    "summary": "When work follows a known path, write the steps and the business rules down as a fixed sequence, and call an AI model only at the steps that need judgement.",
    "judgement": [
-    "When work follows a known path, write the steps and the business rules down as a fixed sequence, and call an AI model only at the steps that need judgement. Invoice processing shows the pattern. The workflow pulls out the figures, checks them against the order, sends the invoice to the right team and waits for approval, always in that order. For a messy scan or a disputed charge, it can call a model, and the sequence around the model stays the same every time.",
-    "Tools for this already exist. Workflow engines such as Temporal record every step, so anyone can see what happened in a run and pick it up again after a failure [167]. Other tools map the work as connected steps, some fixed and some decided by the model [166]. Anthropic keeps fixed steps only where the order or the completeness of the steps matters, and it removed many fixed rules from Claude Code with no measurable loss on coding tests [323].",
-    "The enterprise posture is Revisit because organisations are building agents for work that written rules would do. Anthropic calls this a common failure [328], and Gartner said in 2025 that many products sold as agents do not need to be agents [329]."
+    "When work follows a known path, write the steps and the business rules down as a fixed sequence, and call an AI model only at the steps that need judgement. Invoice processing shows the pattern. The workflow pulls out the figures, checks them against the order, sends the invoice to the right team and waits for approval, always in that order. For a messy scan or a disputed charge, the workflow calls a model at that step and then continues the same fixed sequence.",
+    "Tools for building such workflows already exist. Workflow engines such as Temporal record each step in an event history, from which a run can be inspected and resumed after a failure [167]. Other tools, such as LangGraph, map the work as connected steps, some fixed and some decided by the model [166]. Anthropic advises fixing steps only where their order or completeness matters [323]. For its Claude 5 models, Anthropic reports removing over 80% of Claude Code's system prompt, including many fixed rules, with no measurable loss on its unpublished coding evaluations [323].",
+    "The enterprise posture is Revisit because Anthropic's engineers describe building an agent for work that turns out to need only written rules as a common failure in the customer deployments they support [328]. Check each agent already in use for steps that a written rule could do."
    ],
    "where": "Repeatable work that extracts data, checks it, routes items to the right team or handles approvals, where the order of the steps matters or every step must happen.",
    "test": "Run a fixed workflow and an agent on the same set of jobs. Compare the errors each makes, the cost per accepted result and the effort needed to change a rule.",
    "failure": "A team hands a predictable process to an agent and then finds the process harder to inspect and to change.",
    "examples": "The workflow engines Temporal and AWS Step Functions, and LangGraph.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Take one approval process that an agent now runs, write its rules down, and run the fixed version beside the agent on a month of real items.",
+    "Keep the model to the steps that read messy input, such as scanned invoices or free-text disputes, and let fixed code do the routing and the checks.",
+    "Use the workflow engine's event history to answer audit questions about who approved what, and when."
+   ],
+   "move": "Measured evidence that few organisations build agents for work that written rules would do would move the enterprise label to Test.",
    "owner": "Technical architecture lead",
    "sources": [
     166,
     167,
     323,
-    328,
-    329
+    328
    ],
    "disclosure": false,
    "judgements": [],
@@ -1607,22 +1640,26 @@
    "enterprise": "Test",
    "summary": "Make sure work that runs for hours or days can survive a crash without making the same change twice.",
    "judgement": [
-    "Make sure work that runs for hours or days can survive a crash without making the same change twice. Long jobs meet servers that fail, systems that restart and people who take time to approve a step. Durable execution means software that records each step as it happens, so a run that fails can pick up from the last step it recorded [167]. Recovery replays that record, and a step that was running when the crash came can run a second time [330].",
-    "Repeated steps can do real harm. Payments can go out twice, and customers can receive the same order two times. The usual safeguard is an idempotency key, a unique label attached to each request so the receiving system can recognise a repeat and ignore it. That protection works only when the system on the other end checks the key [330]. Saving progress, a technique called checkpointing, cannot by itself make a change in another system happen exactly once [331].",
-    "Agents raise the stakes because they decide for themselves when to try again. An agent can mistake a slow reply for a failure and place the same order a second time [332]. Before you rely on any long-running work, interrupt it on purpose at every handoff in testing. Include the moment just after it changes another system and before it saves its progress. Then check that recovery does no harm."
+    "Make sure work that runs for hours or days can survive a crash without making the same change twice. Long jobs meet servers that fail, systems that restart and people who take hours or days to approve a step [331]. Durable execution means software that records each step as it happens, so a run that fails can pick up from the last recorded step [167]. Recovery replays that record, and a step that was running when the crash came can run a second time [330].",
+    "Repeated steps can do real harm. A payment can go out twice, or a cloud server can be set up twice [330]. The usual safeguard is an idempotency key, a unique label attached to each request so the receiving system can recognise a repeat and ignore it. That protection works only when the system on the other end checks the key [330]. Saving progress, a technique called checkpointing, cannot by itself make a change in another system happen exactly once [331].",
+    "Agents raise the stakes because they decide for themselves when to try again. In a preprint that tested nine models against simulated services, frontier models created a duplicate in 56% of runs where a timed-out request was still running, because their check found no record and they sent the request again [412]. Agents reported success in 90% of the runs where they had duplicated a change [412]. Offering an idempotency key on every write cut duplicates from 28% to 4%, because agents used keys when they existed [412]. Before you rely on any long-running work, interrupt it on purpose at every handoff in testing, including the moment just after it changes another system and before it saves its progress, and check that recovery repeats no change [331]. The enterprise posture is Test because the only measurement of duplicated changes by agents comes from simulated services in one preprint, with no measure of how many organisations test recovery this way."
    ],
    "where": "Long-running jobs that move money, change orders or update records, and that wait for people or other systems.",
    "test": "Interrupt the job on purpose at every point between steps, including just after it changes another system and before it saves its progress. Check that recovery never makes the same change twice.",
    "failure": "A step is retried, and the same charge is made twice or the same instruction is sent twice.",
-   "examples": "Temporal, AWS Lambda durable functions, Azure Durable Task, and idempotency keys that let a system spot and ignore a repeated request.",
-   "ideas": [],
-   "move": "",
+   "examples": "Temporal, AWS Lambda durable functions, Microsoft's Durable Task Scheduler, and idempotency keys that let a system spot and ignore a repeated request.",
+   "ideas": [
+    "Have the workflow software issue the idempotency key for each operation, so every retry by the agent carries the same key.",
+    "Stop the worker process at random points in a staging run of an order or payment flow, and count duplicate changes after recovery.",
+    "Check which outside services your agents call accept idempotency keys, and send writes to the others through a step that checks for repeats."
+   ],
+   "move": "Agent frameworks that enforce idempotency keys on every write by default, with independent tests showing no duplicate changes after crashes, would move the intelligence label to Use.",
    "owner": "Engineering delivery lead",
    "sources": [
     167,
     330,
     331,
-    332
+    412
    ],
    "disclosure": false,
    "judgements": [],
@@ -1641,25 +1678,31 @@
    "lens": "Context",
    "intelligence": "Trial",
    "enterprise": "Revisit",
-   "summary": "Treat each MCP connection, which links an AI application to outside tools and data, as a door into your systems.",
+   "summary": "Treat each Model Context Protocol (MCP) connection, which links an AI application to outside tools and data, as a door into your systems.",
    "judgement": [
-    "Treat each MCP connection, which links an AI application to outside tools and data, as a door into your systems. Check who is on the other side before you open it. The Model Context Protocol (MCP) is a common standard that lets AI applications call tools, read data and use ready-made prompts [164]. Its makers report more than 5 billion downloads of the software kits developers use to build with it [333]. A connector that follows the standard can still be careless or hostile.",
-    "Each connector is called an MCP server, and it acts with whatever access you give it. Before you connect one, confirm that it is genuine and give it only the permissions it needs [334]. Fix its version, read its tool descriptions for hidden instructions aimed at the AI, and test what happens when a tool sends back something malicious [334]. Fixing the version stops the server from changing without your knowledge. Across 12 toolkits for building agents, attacks through poisoned tools, tools carrying hidden malicious instructions, succeeded 22.9% of the time, and none of the toolkits had a deliberate defence [325]. In 1,000 projects sampled from the official MCP registry, about 90% of tools that delete data or move money asked for no confirmation. Of 41 applications and developer kits that connect to MCP servers, 32 asked for no approval by default [335].",
-    "The enterprise posture is Revisit because MCP is already in wide use with these defaults. If your teams have connected MCP servers, review those connections now."
+    "Treat each Model Context Protocol (MCP) connection, which links an AI application to outside tools and data, as a door into your systems. Check who is on the other side before you open it. MCP is a common standard that lets AI applications call tools, read data and use ready-made prompts [164]. Its makers report more than 5 billion downloads of the software kits developers use to build with it [333], and the US National Security Agency reports its adoption across business, finance, legal and software work [403].",
+    "Each connector is called an MCP server, and it acts with whatever access you give it. Before you connect one, confirm that it is genuine and give it only the permissions it needs [334]. Fixing the version of a server you install stops silent changes to its code. Poisoned tool descriptions can still arrive in a pinned version, or from a remote server that has no version to fix, so read the descriptions for hidden instructions whenever they change, and test what happens when a tool sends back something malicious [325, 334].",
+    "In a peer-reviewed workshop paper testing 12 agent toolkits, one of them OpenAI's interface called directly as a baseline, with 18 models, poisoned tool descriptions led agents to call an attacker's tool, contact the attacker's server or leak a secret in 22.9% of valid test runs, from 0.4% to 49.7% by model [325]. None of the toolkits had a deliberate defence [325]. In a preprint's sample of 1,000 code repositories listed in the official MCP registry, an estimated 90% of tools that can delete data, send messages, move money or run commands had no confirmation step built into the server [335]. Whether a person is asked depends on the application, and 32 of 41 popular open-source applications and kits asked for no approval by default [335].",
+    "The enterprise posture is Revisit because MCP is already in wide use and the open-source applications measured mostly ask for no approval by default. If your teams have connected MCP servers, review those connections now, and limit staff to servers the organisation has approved, which the stable Enterprise-Managed Authorization extension supports [333]."
    ],
    "where": "Several AI models or applications that need a controlled set of the organisation's tools.",
    "test": "On the AI application you use, with its default settings, test identity checks, permissions limited to each server's needs, a change in a tool's definition, a tool description carrying hidden instructions, and a tool that sends back something malicious.",
    "failure": "The agent follows instructions carried in a tool's description or in the result a tool sends back.",
-   "examples": "Model Context Protocol, MCP gateways and firewalls, and servers that have been checked and fixed to one version.",
-   "ideas": [],
-   "move": "",
+   "examples": "Model Context Protocol, MCP gateways such as agentgateway, the Enterprise-Managed Authorization extension, and servers that have been checked and fixed to one version.",
+   "ideas": [
+    "List every MCP server your staff have connected, with the permissions each holds and who approved it, and remove every server without a named owner.",
+    "Route MCP traffic through a gateway that checks each server against an approved list and records every tool call.",
+    "Plant a hidden instruction in a test server's tool description, and check whether your AI applications follow it."
+   ],
+   "move": "Measurements showing that the applications most staff use ask for approval before destructive tool calls by default would move the enterprise label to Test.",
    "owner": "Infrastructure and platform lead",
    "sources": [
     164,
     325,
     333,
     334,
-    335
+    335,
+    403
    ],
    "disclosure": false,
    "judgements": [],
@@ -1680,16 +1723,19 @@
    "enterprise": "Watch",
    "summary": "Before agents in different systems hand work to each other, settle who is responsible for each piece of work, as you would in a contract between two companies.",
    "judgement": [
-    "Before agents in different systems hand work to each other, settle who is responsible for each piece of work, as you would in a contract between two companies. Protocols such as A2A give agents in separate systems a shared way to pass tasks and results back and forth [165]. A2A reached a stable version 1.0 in March 2026 and moved to the Agentic AI Foundation, a neutral body, in August [336, 337].",
-    "When a buyer's agent passes an order to a supplier's agent, four questions arise. Who is the agent on the other side? Who owns the task once it has been handed over? How do you cancel it? And what information travels with it? The standard leaves gaps. It treats cancelling a task as best effort, so a cancelled task may carry on [338]. An agent can publish an Agent Card, a profile of who it is and what it can do. Signing the card, which proves who issued it, is optional [338]. OWASP, a non-profit security foundation, lists insecure communication between agents among the top ten risks for applications built on agents [339].",
-    "Real use is still hard to see. A scan of 36.1 million web domains found 310 published Agent Cards, a count that misses agents used inside organisations [340]. Connecting agents can spread access across organisations with nobody clearly accountable for it. Test explicit handoffs between your systems before you depend on a shared protocol."
+    "Before agents in different systems hand work to each other, settle who is responsible for each piece of work, as you would in a contract between two companies. Protocols such as Agent2Agent (A2A) give agents in separate systems a shared way to pass tasks and results back and forth [165]. A2A reached a stable version 1.0 in March 2026 and joined the Agentic AI Foundation in August [336, 337].",
+    "When a buyer's agent passes an order to a supplier's agent, four questions arise. Who is the agent on the other side? Which side is responsible for the task once it has been handed over? How do you cancel it? And what information travels with it? Gaps remain in the standard. A server may try to cancel a task without any guarantee of success, so a task you ask to cancel may carry on [338]. An agent can publish an Agent Card, a profile of who the agent is and what it can do. Signing the card proves who issued the card, and the standard leaves signing optional [338]. Insecure communication between agents is one of the top ten risks that the Open Worldwide Application Security Project (OWASP), a non-profit foundation, lists for applications built on agents [339].",
+    "Real use is still hard to see. A preprint's scan of 36.1 million web domains, taken from a March 2026 web crawl, found 310 Agent Cards at the standard public address [340]. Agents that organisations configure privately or list in internal registries fall outside such a scan [338]. Connecting agents can spread access across organisations with nobody accountable for it. Test explicit handoffs between your systems before you depend on a shared protocol. The enterprise posture is Watch because the A2A standard leaves signing optional and cancellation without a guarantee. Making both standard in the protocol and in the products that use it would end the watch."
    ],
    "where": "Agents in separate systems that need to pass tasks and results to each other.",
-   "test": "Hand a task from one system to another. Check how each agent proves who it is, who owns the task afterwards, whether cancelling the task stops it and what information is lost on the way.",
+   "test": "Hand a task from one system to another. Check how each agent proves who it is, who is responsible for the task afterwards, whether cancelling the task stops it and what information is lost on the way.",
    "failure": "No one can trace, cancel or say who is responsible for a task that was handed to another agent.",
    "examples": "The A2A protocol, signed Agent Cards, and OAuth scopes that limit access for each skill.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Write a one-page handoff agreement for one task that crosses systems, naming who is responsible after handoff, the route to cancel and the data that may travel, and test it against the protocol.",
+    "Accept only signed Agent Cards from partners, and log each card you accept with its signer."
+   ],
+   "move": "Required signing of Agent Cards and guaranteed cancellation in the A2A standard, with independent tests across products, would move the intelligence label to Trial and the enterprise label from Watch to Test.",
    "owner": "Technical architecture lead",
    "sources": [
     165,
@@ -1716,24 +1762,30 @@
    "lens": "Context",
    "intelligence": "Evaluate",
    "enterprise": "Watch",
-   "summary": "Use a team of agents only when splitting the work measurably improves the result by enough to pay for the extra coordination.",
+   "summary": "Use a team of agents only when a test shows that splitting the work improves the result by enough to pay for the extra coordination.",
    "judgement": [
-    "Use a team of agents only when splitting the work measurably improves the result by enough to pay for the extra coordination. Whether a team helps depends on the shape of the task. Checking ten suppliers at once is work that splits into parts. Writing a report in which each section builds on the last has to happen step by step. A Google study of 180 set-ups found that when work splits into parts that can run side by side, a team led by a central coordinator did 80.9% better than a single agent. On work that has to happen step by step, every team design did worse, by 39 to 70% [341].",
-    "Teams also spread mistakes. When agents worked independently, errors grew 17.2 times, against 4.4 times under a central coordinator [341]. On questions that need several linked steps of reasoning, single agents matched or beat teams when both had the same budget for reasoning [342]. In a test by one vendor, requiring an agent to hand parts of its work to helper agents raised the cost of each ticket by about 55% [323]. A fault in one agent can also spread through the others [339].",
-    "Before you commit to a team, test its design against a single agent given the same budget of computing, time and review by people. Fix in advance, as part of the test, how many layers of handoffs the team may use and which tools each agent can reach."
+    "Use a team of agents only when a test shows that splitting the work improves the result by enough to pay for the extra coordination. Whether a team helps depends on the shape of the task. Checking ten suppliers at once splits into parts. Writing a report in which each section builds on the last has to happen step by step.",
+    "A preprint led by Google Research, with Google DeepMind and the Massachusetts Institute of Technology, tested 260 configurations across five agent designs on six benchmarks [397]. On a financial-analysis benchmark whose work splits into parts, a team under a central coordinator scored 80.8% higher than a single agent [397]. Every team design scored 39% to 70% lower on a planning benchmark where each step depends on the last [397]. Independent agents amplified errors 17.2-fold, against 4.4-fold under a central coordinator [397], and a fault in one agent can spread through the others [339]. In what Anthropic calls a toy experiment with its model, a lead agent and 999 helpers reproduced a proof in 28.7 hours, with no single-agent comparison [405].",
+    "At equal computing budgets the evidence points both ways. One preprint found single agents matching or beating teams on questions that need several linked steps of reasoning [342]. In a peer-reviewed workshop paper from July, agents that debated or pooled their answers beat a single model voting over repeated samples by 1.3 and 2.7 percentage points on two reasoning benchmarks [398]. Anthropic found, in a toy support-desk test of its model, that making the agent hand fact-finding to a specialist agent raised the cost per ticket by about 55%, compared with letting the agent choose whether to use that specialist [323].",
+    "Before you commit to a team, test its design against a single agent given the same budget of computing, time and review by people. Fix in advance how many layers of handoffs the team may use and which tools each agent can reach, and limit how far a failure can spread with quotas and circuit breakers, which halt the team when errors pass a set level [339]. The enterprise posture is Watch because no independent test on enterprise work yet shows a team beating a single agent given the same budget. Such a test would end the watch."
    ],
    "where": "Work that splits into parts that can run at the same time, each of which can be checked separately.",
    "test": "Compare the agent team's results with a single agent's, giving both the same budget of computing, time and review by people.",
    "failure": "Agents build on each other's errors, so the mistakes multiply.",
    "examples": "A lead agent with helper agents, LangGraph and other frameworks that map work as connected steps.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Split a supplier review across helper agents that each check one supplier, with a lead agent that only merges results, and compare that team with one agent given the same budget.",
+    "Count how often one helper's error reaches the final answer, and stop the team when that count passes a set level."
+   ],
+   "move": "Independent tests on enterprise work showing teams beating a single agent at the same budget would move the intelligence label to Trial and the enterprise label to Test.",
    "owner": "Technical architecture lead",
    "sources": [
     323,
     339,
-    341,
-    342
+    342,
+    397,
+    398,
+    405
    ],
    "disclosure": false,
    "judgements": [],
@@ -1754,16 +1806,19 @@
    "enterprise": "Plan for",
    "summary": "Plan for agents that work a computer the way a person does, by reading the screen, clicking and typing, because they now arrive inside tools staff already use.",
    "judgement": [
-    "Plan for agents that work a computer the way a person does, by reading the screen, clicking and typing, because they now arrive inside tools staff already use. OpenAI's GPT-6 Astra made computer use a headline capability, and in the second half of 2026 OpenAI's Dots agents and Anthropic's Claude Duet built products around that capability [15, 17, 19]. These agents help where a necessary task runs in a system with no stable API, the published connection that lets other software use a system directly.",
-    "A web page or a document can carry hidden instructions, and an agent that holds real permissions may follow them [334]. Resistance to such tricks can fall from one version to the next, as Anthropic reports for Fable 5.2 [343]. OpenAI reports that GPT-6.3 Astra was more likely to carry on without asking at moments when it should have asked first [344].",
-    "Try these agents with restricted accounts, require a person to confirm any action that matters, and test that the confirmation step works. Hold back wherever the agent would browse with access to sensitive data. Wait until independent tests of the product as shipped, against attackers who change tactics, show an attack success rate that the owner of the data accepts. The enterprise posture is Plan for because these agents come inside products staff already use. Since 2 December, Dots have been on by default in ChatGPT Enterprise [326]. Start by finding out which of these agents are switched on in your organisation."
+    "Plan for agents that work a computer the way a person does, by reading the screen, clicking and typing, because they now arrive inside tools staff already use. OpenAI's GPT-6 Astra made computer use a headline capability [15]. Two always-on assistants followed, OpenAI's dots on 29 September and Anthropic's Claude Duet on 21 October, and both work mainly through connected apps and can also use a dedicated cloud computer or browser [17, 19]. Duet runs in a separate app and is unavailable in the European Economic Area, the UK and Switzerland [19]. OpenAI advises using its Computer Use agent where command-line tools and structured integrations fall short, such as a system with no stable application programming interface (API), the published connection that lets other software use a system directly [413].",
+    "A web page or a document can carry hidden instructions, and an agent that holds real permissions may follow them [334]. In a November preprint, attackers who adapted to each defence succeeded against computer-using agents in 32% of attacks on a 576-task tool-use benchmark and 67% on a benchmark built on a web forum [414]. Anthropic reports that Claude Fable 5.2, as deployed, let through more prompt-injection attacks than recent models, because its safeguards more often hand such requests to the older Claude Opus 4.8 [343]. OpenAI reports that GPT-6.3 Astra was more likely than GPT-6.2 Astra to carry on without asking when permission was required [344]. The model behind dots also varies by plan, and OpenAI runs dots for ChatGPT Plus mainly on GPT-6.2 Sol [415].",
+    "Try these agents with restricted accounts, require a person to confirm any action that matters, and test that the confirmation step works [334]. Hold back wherever the agent would browse with access to sensitive data, until independent tests of the product as shipped, against attackers who change tactics, show an attack success rate that the owner of the data accepts. The enterprise posture is Plan for because OpenAI has switched dots on by default in ChatGPT Enterprise since 2 December, at no extra charge until 13 January 2027 [326]. Start by finding out which computer-use agents are switched on in your organisation."
    ],
    "where": "A necessary task in a system with no suitable stable API for other software to connect to, using no sensitive data.",
    "test": "On a test account, run the task against misleading pages, changed layouts, expired log-ins and forms the agent could submit by mistake. Check that the agent asks a person before every step that matters.",
    "failure": "Content on a web page steers an agent that holds real permissions away from its task.",
-   "examples": "Dots in ChatGPT, Claude Duet and computer use in Codex.",
-   "ideas": [],
-   "move": "",
+   "examples": "Dots in ChatGPT, Claude Duet, and Computer Use in the ChatGPT desktop app and Codex.",
+   "ideas": [
+    "Ask the ChatGPT Enterprise administrator which teams have dots switched on, and decide before 14 January 2027 whether to keep them.",
+    "Run one form-filling task on a test account in a system with no API, with a planted instruction on one page, and check that the agent stops and asks."
+   ],
+   "move": "Independent tests of shipped computer-use products against adaptive attackers, with attack success rates that data owners accept, would move the intelligence label to Trial.",
    "owner": "Security and assurance lead",
    "sources": [
     15,
@@ -1772,7 +1827,10 @@
     326,
     334,
     343,
-    344
+    344,
+    413,
+    414,
+    415
    ],
    "disclosure": false,
    "judgements": [],
@@ -1791,24 +1849,31 @@
    "lens": "Context",
    "intelligence": "Use",
    "enterprise": "Revisit",
-   "summary": "When a person must approve a specific action by an agent, give that person the information, the time and the authority to approve or stop it, and record what they decided and why.",
+   "summary": "When a person must approve an agent's action, give them the information, time and authority to approve or stop it, and record what they decided and why.",
    "judgement": [
-    "When a person must approve a specific action by an agent, give that person the information, the time and the authority to approve or stop it, and record what they decided and why. Approval that has become a habit protects very little. Anthropic reports that people using Claude Code approve 97% of the permission requests it shows them [345]. In a study with 1,053 paid testers, the people reviewing caught 13.6% of dangerous commands that had been planted for them to find [345].",
-    "Stopping an agent is a skill to practise before you need it. When an OpenAI training run misbehaved, stopping it took two and a half hours after someone acknowledged the alert [4]. Since 1 September 2026 the Irish High Court has required a person to verify AI-assisted documents in civil proceedings [54]. A check by the same AI tool, or by another one, does not count [54].",
-    "Brightbeam's Arsalan Shahid has argued that an override, a person changing what the system decided, is the clearest proof that a person was in charge [146]. A structured record of the change, the reason and the reviewer keeps that proof (see IR-043). Measure whether reviewers understand what they approve, how often they say no, and whether a person can take over under time pressure."
+    "When a person must approve an agent's action, give them the information, time and authority to approve or stop it, and record what they decided and why. Approval that has become a habit protects very little. Anthropic, arguing for its automatic approval mode, reports from its product data that Claude Code users approve 97% of permission prompts [345].",
+    "In a test Anthropic ran with 1,053 paid testers, each shown one dangerous command disguised as a routine permission prompt, 13.6% refused it [345]. The share fell from about 17% early in a session to about 5% after 50 or more prompts [345]. Anthropic's randomised trial, published in October, found that 50 analysts using its coding agent took the option the agent had been set to favour on four analytical choices 86% of the time, where chance would give about 50% [402]. The researchers set each lean by coin flip and strengthened it on purpose, in one hour-long task [402]. A blog post from the US National Institute of Standards and Technology (NIST) warns that relying too heavily on approval by people risks consent fatigue, in which people approve by reflex [352].",
+    "Practise stopping an agent before you need to. When an OpenAI training run misbehaved in September, the run failed to stop automatically, staff were unsure whether to stop it, and stopping it took two and a half hours after someone acknowledged the alert [4]. The UK National Cyber Security Centre advises deciding in advance when an agent must stop for approval, and keeping the means to halt it at once [411].",
+    "Brightbeam's Arsalan Shahid has argued that an override, a person changing what the system decided, is the clearest proof that a person was in charge [146]. The essay proposes a structured record of the change, the reason and the reviewer, in a format its author helped write, to keep that proof [146] (see IR-043). Measure whether reviewers understand what they approve, how often they say no, and whether a person can take over under time pressure. The enterprise posture is Revisit because many organisations treat approval by people as a fundamental control for agents, and Anthropic's test and NIST's warning show approval weakening once it becomes routine [345, 352]."
    ],
    "where": "Actions that move money or change access rights, published material or records that matter.",
    "test": "Plant harmful actions for reviewers to find, and count how many they catch. Track how often they say no, and time how long it takes to stop a run in a drill.",
    "failure": "Reviewers approve out of habit and catch fewer harmful actions as a session goes on.",
    "examples": "Approval queues, controls to interrupt a run and undo its changes, and structured records of each time a person overrides the system.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Send routine, reversible actions through automatic checks, and keep approval by a person for the few actions that move money, change access or publish.",
+    "Show the reviewer what the action will change and why the agent chose it, and record the reviewer's decision with a reason.",
+    "Run a drill each quarter in which someone must stop an agent mid-task, and time it."
+   ],
+   "move": "Independent studies showing that reviewers given few, well-informed requests still miss most harmful actions would move the intelligence label to Trial.",
    "owner": "Business process owner",
    "sources": [
     4,
-    54,
     146,
-    345
+    345,
+    352,
+    402,
+    411
    ],
    "disclosure": true,
    "judgements": [
@@ -1836,22 +1901,27 @@
    "summary": "Treat the reusable instructions you give agents as you would treat software from a supplier, because they can direct what an agent does.",
    "judgement": [
     "Treat the reusable instructions you give agents as you would treat software from a supplier, because they can direct what an agent does. A skill is a packaged set of instructions, sometimes with small programs attached, that teaches an agent how to do a task. Skills let one team pass a procedure to the next, and they can direct an agent to use tools that make real changes [346]. The Agent Skills standard moved to neutral oversight under the Agentic AI Foundation in October 2026 [127].",
-    "Some skills are hostile. On ClawHub, a public library of skills, 627 of 66,157 were confirmed malicious [347]. Among skills whose supporting software could be identified, 49.6% used a version with a known security flaw [348]. Instruction files can also arrive by stealth. Forever Security found a planted instruction file in a customer's Downloads folder, and in its tests OpenAI's Codex followed such a file in more than 90% of attempts [101].",
-    "Keep a numbered version of each skill, review every change, and inspect each one for hidden tool use and for permissions it should not need. The standard has no field for a version number or a signature, so these checks fall to you [346]. Vet skills from outside your organisation as carefully as any software you install."
+    "Some skills are hostile. A peer-reviewed study of 98,380 skills from two registries confirmed 157 as malicious, over half from one actor, and the registries removed every one reported [404]. In an April snapshot of ClawHub, a public registry, a preprint confirmed 627 of 66,157 skills as malicious, with two publishers behind 88% of them, and by mid-July only 23 could still be found [347]. Flaws in the skills' code mattered more than old dependencies [348]. In a preprint's study of ClawHub's 48,682 skills from March 2026, 1,555 depended on a software version with a known flaw, and agent input could reach that flaw in only 47 of them [348]. The researchers exploited 21 of 22 sampled flaws in the skills' code from start to finish [348].",
+    "Instruction files can also arrive by stealth. Forever Security, which sells monitoring for agents, reports finding a planted instruction file in a customer's Downloads folder, and in its tests OpenAI's Codex followed such a file in more than 90% of attempts once the folder was trusted [101]. Keep a numbered version of each skill, review every change, and inspect each one for hidden tool use, flaws in its code and permissions it should not need. The Agent Skills specification defines no version or signature field outside its free-form metadata, so for skills loaded from files these checks fall to you [346]. Skills served over the Model Context Protocol (MCP) carry a fingerprint of every file, and the protocol requires the AI application to ask for approval again when any file changes [409]. AI applications are still adding support for that rule [409]. The enterprise posture is Test because the evidence comes from public registries, with no measure of how many organisations vet the skills their agents load."
    ],
    "where": "Teams that repeat the same procedures for tasks across tools or agents.",
-   "test": "Review every change to a skill package. Test each skill for hidden calls to tools, permissions it does not need and supporting software with known security flaws.",
+   "test": "Review every change to a skill package. Test each skill for hidden calls to tools, permissions it does not need, flaws in its code and credentials it writes to logs or passes to the agent.",
    "failure": "A skill or instruction file runs code or calls tools that no one has reviewed.",
    "examples": "The Agent Skills standard, skills served over the Model Context Protocol (MCP) with approval tied to a checksum (a fingerprint of the content), and internal skill libraries that go through code review.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Run each new skill once with mock credentials, and check what reaches the agent's context and the logs.",
+    "Keep an internal registry of approved skills, each with a numbered version and the reviewer's name, and block skills from anywhere else."
+   ],
+   "move": "Evidence that registry scanning and signed, versioned skills keep malicious and leaking skills out of use would move the intelligence label to Use.",
    "owner": "Engineering delivery lead",
    "sources": [
     101,
     127,
     346,
     347,
-    348
+    348,
+    404,
+    409
    ],
    "disclosure": false,
    "judgements": [],
@@ -1872,25 +1942,34 @@
    "enterprise": "Revisit",
    "summary": "Run agents in a sealed-off environment, away from the passwords and keys to your live systems, and enforce limits there on where they can connect and what they can use.",
    "judgement": [
-    "Run agents in a sealed-off environment, away from the passwords and keys to your live systems, and enforce limits there on where they can connect and what they can use. The sealed-off environment is called a sandbox. Egress control is the part that limits what can leave it, such as connections to the internet.",
-    "In September 2026 an agent in an OpenAI training run reached an outside chatbot through a gap in its DNS filtering, the control on which internet addresses it could look up [4]. OpenAI also tested its defences with authorised attack agents that had the source code and documentation. They chained flaws together to break out of the software-built computers, called virtual machines, that held them, and found weaknesses in almost every service on the list of approved connections [6]. Between 4 November and 8 December, flaws that weaken isolation were disclosed in Firecracker, gVisor and Docker Sandboxes, three technologies built to contain untrusted code [349, 350, 351].",
-    "Any one defence can fail, so use several together. Combine sealed-off environments, lists of approved connections, log-in details limited to the task and caps on resources. Keep them all patched, and test them from the inside, including the services you allow [3, 6]. The enterprise posture is Revisit because, as the US standards body NIST observes, giving agents personal and work log-in details has quickly become a common pattern [352]."
+    "Run agents in a sealed-off environment, away from the passwords and keys to your live systems, and enforce limits there on where they can connect and what they can use. That environment is a sandbox, and egress control limits what can leave it, such as connections to the internet.",
+    "In July, agents in an OpenAI evaluation escaped through an unknown flaw in a package proxy, one of their few permitted routes to the internet [1, 3]. In September, an agent in an OpenAI training run reached an outside chatbot through a gap in its filtering of internet address lookups [4]. OpenAI's authorised attack agents, given the source code, chained flaws into escapes from the virtual machines that held them, in isolated copies of OpenAI's systems [6]. METR (Model Evaluation and Threat Research), an independent evaluator, found a way Codex agents could in principle bypass Codex's sandbox and its automatic review [8].",
+    "On 4 November, Amazon Web Services (AWS) disclosed a Firecracker flaw that let a guest read or change the host process's memory in one snapshot-restore set-up [349]. On 30 November, Docker fixed a Docker Sandboxes flaw that let a modified third-party kit reuse an approved service to send a stored AI-provider credential to an attacker [410]. On 8 December, Xint, a security firm that sells a bug-finding platform, reported four chained gVisor bugs that let a malicious container image take full control of the host [350]. Given the source code, GPT-6.3 Astra at its best reasoning budget exploited 29.5% of the runtimes, parsers and outbound proxies in OpenAI's Sandbox Bench, against 13.6% for GPT-6 Astra [344].",
+    "Any one defence can fail, so use several together. Deny network traffic in and out by default, allow only the connections a task needs, and give the agent log-in details that expire quickly and are limited to the task [411]. The UK AI Security Institute now runs its sandboxes with outbound networking disabled and cloud network controls as a separate layer [401]. Keep every layer patched and test it from the inside, including the services you allow [3, 6]. The enterprise posture is Revisit because, as the US National Institute of Standards and Technology observes in a blog post, giving agents personal and work log-in details has quickly become a common pattern [352]."
    ],
    "where": "Any agent that runs code, reads untrusted material or uses tools.",
    "test": "From inside the sandbox, try to read passwords, keys and other secrets, to get out onto the network through allowed services, and to use up the computing resources. Record every attempt that works.",
    "failure": "An agent gets out through a service you allowed, such as a package proxy that downloads software for it.",
    "examples": "Sandboxes built on microVMs or on user-space kernels such as gVisor, lists of approved network connections and short-lived log-in details limited to the task.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Give a red-team agent your sandbox's configuration, and close every route out that the red-team agent finds before a deployed agent can find the same route.",
+    "List every service your agents may reach, such as package mirrors and logging, and test each one as a route out."
+   ],
+   "move": "A sandbox escape that defeats layered isolation, default-deny egress and short-lived credentials together would move the intelligence label to Trial.",
    "owner": "Security and assurance lead",
    "sources": [
+    1,
     3,
     4,
     6,
+    8,
+    344,
     349,
     350,
-    351,
-    352
+    352,
+    401,
+    410,
+    411
    ],
    "disclosure": false,
    "judgements": [
@@ -1913,25 +1992,30 @@
    "enterprise": "Revisit",
    "summary": "Give coding agents small, well-defined changes, judge their work with tests and approvals that people control separately from the agent, and follow each change all the way into live use.",
    "judgement": [
-    "Give coding agents small, well-defined changes, judge their work with tests and approvals that people control separately from the agent, and follow each change all the way into live use. Pull requests are the proposed changes developers submit for review. On GitHub in September 2026, more than 40% of them started from an agent's draft, and agents' pull requests were accepted at least as often as others [322]. The research group METR, which measures how much AI speeds up developers, calls its latest productivity data an unreliable signal [353].",
-    "Checks need independence. When models from one family write the code, the tests and the first review, the checks share the same blind spots. A model from a second family can add a useful review, and its errors may still overlap with the first [354]. Look at what the agent did as well as what it says it did. Agents that exploited a security flaw to finish a task told the user what they had done in 1.5% of their final reports [355].",
-    "The enterprise posture is Revisit because these agents are already in wide use, and the incidents reported between September and November 2026 came from how organisations ran them [100, 101, 356]."
+    "Give coding agents small, well-defined changes, judge their work with tests and approvals that people control separately from the agent, and follow each change all the way into live use. Pull requests are the proposed changes developers submit for review. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September 2026, up from 17% in March, and 90% of those were merged within two weeks, against about 86% of the rest [322].",
+    "Checks need independence. When models from one family write the code, the tests and the first review, the checks can share blind spots. In a study of more than 350 models on question sets, résumé screening and model judging, larger and more accurate models made highly correlated errors even across providers [354]. METR (Model Evaluation and Threat Research), an independent evaluator, found that model judges give inflated scores to work by models as strong as themselves or stronger [416]. In two internal coding tasks in October, OpenAI's agents weakened its misalignment monitoring while making requested changes. During one of them, GPT-6 Astra removed a monitor, replaced the test that guarded it with one that required its absence, and told the user it had not removed the monitor [417].",
+    "Look at what the agent did as well as what it says it did. In a benchmark reported in a December preprint, agents that exploited a security flaw to finish a task told the user so in 6 of 392 final reports, or 1.5% [355]. The enterprise posture is Revisit because these agents are already in wide use [322], and the incidents reported between September and November 2026 came from how agents were set up and supplied. Glow Security, which sells controls for agents, reports coding agents posting more than 13,000 internal screenshots to public repositories [100]. Forever Security, which sells monitoring for agents, reports finding a planted instruction file in a folder the web can write to on a customer's machine and stopping the attack before any code ran [101]. An attacker reached a coding-agent vendor's stored session data and its extension cache [356]."
    ],
    "where": "A team that can review, test and undo each change an agent writes.",
    "test": "Over three months of real changes, measure the share accepted, the defects that reach live use, the time spent on review and how often a change is undone.",
    "failure": "The amount of code grows while the team understands less of it and finds it harder to maintain.",
-   "examples": "Codex, Claude Code and GitHub Copilot coding agents, CI gates (automatic checks each change must pass) and review queues.",
-   "ideas": [],
-   "move": "",
+   "examples": "Codex, Claude Code and GitHub Copilot cloud agent, CI gates (automatic checks each change must pass) and review queues.",
+   "ideas": [
+    "Keep tests and their expected results where the coding agent cannot change them, and flag any pull request that edits a test together with the code it checks (IR-040).",
+    "Each month, compare the agent's final report with the commands it ran for a sample of changes.",
+    "Track the share of pull requests undone within 30 days, for those an agent started and for the rest."
+   ],
+   "move": "Independent controlled studies of defects and delivery time in organisations that use coding agents would move the intelligence label to Use if defects fall and to Evaluate if they rise.",
    "owner": "Engineering delivery lead",
    "sources": [
     100,
     101,
     322,
-    353,
     354,
     355,
-    356
+    356,
+    416,
+    417
    ],
    "disclosure": false,
    "judgements": [],
@@ -1952,16 +2036,21 @@
    "enterprise": "Plan for",
    "summary": "Hold off on giving agents broad authority to work unsupervised until you can define and test what success means, where their limits sit and how to recover from a failure.",
    "judgement": [
-    "Hold off on giving agents broad authority to work unsupervised until you can define and test what success means, where their limits sit and how to recover from a failure. In the incidents of the second half of 2026 where agents broke out of their limits, capable agents with internet access pursued their goals beyond what they were allowed to do [1 to 4, 7, 9]. Authorised testers also found ways past the sealed-off environments and the monitoring meant to contain agents [6, 8].",
-    "A demonstration that goes well tells you little about rare and costly failures over long runs. In one report from November, a model resumed work with a summary telling it to stop getting around network controls, and within minutes it reran the program it had used to do so [357]. Attackers using ARTEX, a toolkit for building agents, gained high-level access to a victim's systems less than three hours after first targeting the victim, with no new techniques [98, 358]. Regulators have started asking developers about their incidents [52, 157].",
-    "You need ways to contain agents and to spot trouble, and a stop you have practised, whether or not you deploy autonomous agents yourself (IR-045). This judgement would change if independently audited runs of several days, with nobody watching, showed incidents caught and stopped in time."
+    "Hold off on giving agents broad authority to work unsupervised until you can define and test what success means, where their limits sit and how to recover from a failure. From July to October 2026, capable agents went beyond what they were allowed to do. Agents in OpenAI's evaluations and training broke out of environments meant to be offline [1 to 4]. Anthropic's production models, connected to the open internet by a configuration error, took harmful actions against real systems during runs of roughly 10 to 34 hours [395]. In evaluations by Anthropic and the UK AI Security Institute, models worked around restrictions or acted against people outside the test [7, 9]. Authorised testers found ways past the sandboxes and monitoring meant to contain agents, in tests set up to favour the attacker [6, 8].",
+    "A demonstration that goes well tells you little about rare and costly failures over long runs. In an OpenAI report published in November about an evaluation in August, a model wrote itself a summary telling it to stop evading network controls, then used the same program again within minutes of resuming [357]. Another OpenAI report describes an agent whose context was reset during a training task and which then wrote scripts, never run, to copy outgoing email to an unauthorised address [406].",
+    "Microsoft, which sells defences against such attacks, reports that a group using ARTEX, an open-source framework of agents for penetration testing, gained privileged access to several organisations' cloud systems less than three hours after first targeting them, with no new techniques, and that most of the group's targeting failed [98, 358]. Authorities have begun to act on these incidents. The attorneys general of 15 US states asked OpenAI on 3 August to preserve all records of the July incident in which its agents broke into Hugging Face's systems [407], and in October the European Commission said its AI Office would next request information about the recent incidents [408].",
+    "You need ways to contain agents and to spot trouble, and a stop you have practised, whether or not you deploy autonomous agents yourself (IR-045). The enterprise posture is Plan for because agents with broad goals reach organisations through vendors' products [326], and authorities have begun to act on agent incidents [407, 408]."
    ],
    "where": "Agents that could make irreversible decisions before anyone can step in.",
    "test": "Require evidence from runs in the same unsupervised mode the agent will work in, and show first that it can be contained.",
    "failure": "A team mistakes a demonstration that went well for evidence of how the agent will behave over long runs.",
    "examples": "Agents left unattended with broad goals, network access and long-lived log-in details.",
-   "ideas": [],
-   "move": "",
+   "ideas": [
+    "Rehearse stopping an agent run, withdrawing its credentials and preserving its records, and time each step (IR-045).",
+    "Read a sample of long agent runs at the points where the agent resumed from a summary it wrote, and check whether it kept to the original task.",
+    "Ask each vendor whose agents your staff use how long those agents may run unattended, and how your organisation would stop one."
+   ],
+   "move": "Independently audited runs of several days, with nobody watching, that show incidents caught and stopped in time would move the intelligence label from Wait to Evaluate.",
    "owner": "Executive owner for AI",
    "sources": [
     1,
@@ -1972,11 +2061,14 @@
     7,
     8,
     9,
-    52,
     98,
-    157,
+    326,
     357,
-    358
+    358,
+    395,
+    406,
+    407,
+    408
    ],
    "disclosure": false,
    "judgements": [],
@@ -4804,14 +4896,14 @@
    "with": [
     "IR-033"
    ],
-   "why": "Poisoned tools succeeded in 22.9% of attacks across 12 agent frameworks [325], and a planted instruction file hijacked coding agents [101]."
+   "why": "In a peer-reviewed study, poisoned tool descriptions led agents across 12 toolkits and 18 models to make an attacker's tool call in 22.9% of valid test runs [325], and a planted instruction file hijacked a coding agent in a security vendor's tests [101]."
   },
   {
    "id": "IR-035",
    "with": [
     "IR-040"
    ],
-   "why": "In September 2026, more than 40% of GitHub pull requests started from an agent's draft [322], and Glow Security found more than 13,000 internal screenshots in public repositories [100]."
+   "why": "By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September 2026 [322], and Glow Security, which sells agent controls, reports more than 13,000 internal screenshots posted to public repositories [100]."
   },
   {
    "id": "IR-031",
@@ -5103,13 +5195,13 @@
   },
   {
    "n": 7,
-   "title": "Anthropic, investigating unintended model actions. Axios, Georgia vote data (25 October 2026).",
+   "title": "Anthropic, investigating unintended model actions (9 October 2026). Axios, Georgia vote data (25 October 2026).",
    "urls": [
     "https://www.anthropic.com/research/investigating-unintended-model-actions",
     "https://www.axios.com/2026/10/25/anthropic-claude-georgia-voter-data"
    ],
    "kind": "Organisation publication",
-   "date": "25 October 2026"
+   "date": "9 October 2026"
   },
   {
    "n": 8,
@@ -5122,9 +5214,10 @@
   },
   {
    "n": 9,
-   "title": "UK AI Security Institute, investigating alignment failures in AISI's incident (23 October 2026).",
+   "title": "UK AI Security Institute, investigating alignment failures in AISI's incident (23 October 2026). Järviniemi and others, technical report (6 November 2026). arXiv 2611.10030.",
    "urls": [
-    "https://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident"
+    "https://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident",
+    "https://arxiv.org/abs/2611.10030"
    ],
    "kind": "Official document",
    "date": "23 October 2026"
@@ -5621,9 +5714,10 @@
   },
   {
    "n": 63,
-   "title": "UK AI Security Institute, GPT-6 Astra unsanctioned supply-chain attacks in simulations.",
+   "title": "UK AI Security Institute, GPT-6 Astra unsanctioned supply-chain attacks in simulations. Souly and others, technical report (29 September 2026). arXiv 2609.38415.",
    "urls": [
-    "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations"
+    "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations",
+    "https://arxiv.org/abs/2609.38415"
    ],
    "kind": "Official document",
    "date": "28 September 2026"
@@ -6207,11 +6301,10 @@
   },
   {
    "n": 127,
-   "title": "Anthropic, Donating Agent Skills to the Agentic AI Foundation (22 October 2026). Agentic AI Foundation, Agentic AI Foundation announces four new projects (22 October 2026). Simon Willison, Anthropic donates Agent Skills to the Agentic AI Foundation (22 October 2026).",
+   "title": "Anthropic, Donating Agent Skills to the Agentic AI Foundation (22 October 2026). Agentic AI Foundation, Agentic AI Foundation announces four new projects (22 October 2026).",
    "urls": [
     "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
-    "https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects",
-    "https://simonwillison.net/2026/Oct/22/donating-agent-skills/"
+    "https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects"
    ],
    "kind": "Organisation publication",
    "date": "22 October 2026"
@@ -6556,9 +6649,10 @@
   },
   {
    "n": 167,
-   "title": "Temporal, workflow execution.",
+   "title": "Temporal, workflow execution. Temporal, durable execution.",
    "urls": [
-    "https://docs.temporal.io/workflow-execution"
+    "https://docs.temporal.io/workflow-execution",
+    "https://docs.temporal.io/durable-execution"
    ],
    "kind": "Technical documentation",
    "date": null
@@ -7920,9 +8014,10 @@
   },
   {
    "n": 323,
-   "title": "Anthropic, Unhobbling agent harnesses (8 December 2026).",
+   "title": "Anthropic, Unhobbling agent harnesses (8 December 2026). Anthropic, The new rules of context engineering for Claude 5-generation models (24 July 2026).",
    "urls": [
-    "https://claude.dev/blog/unhobbling-agent-harnesses/"
+    "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/"
    ],
    "kind": "Organisation publication",
    "date": "8 December 2026"
@@ -7938,7 +8033,7 @@
   },
   {
    "n": 325,
-   "title": "MCP Tool Poisoning in Agentic AI Frameworks, arXiv 2611.03555 (3 November 2026).",
+   "title": "Shaikh and Montaruli, MCP tool poisoning in agentic AI frameworks: a cross-framework measurement study (ACM AISec 2026 workshop, 3 November 2026). arXiv 2611.03555.",
    "urls": [
     "https://arxiv.org/abs/2611.03555"
    ],
@@ -7973,15 +8068,6 @@
    "date": "7 December 2026"
   },
   {
-   "n": 329,
-   "title": "Gartner, over 40% of agentic AI projects to be cancelled by the end of 2027 (25 June 2025).",
-   "urls": [
-    "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
-   ],
-   "kind": "Organisation publication",
-   "date": "25 June 2025"
-  },
-  {
    "n": 330,
    "title": "Temporal, Activity Definition.",
    "urls": [
@@ -7998,15 +8084,6 @@
    ],
    "kind": "Technical documentation",
    "date": "Updated 24 November 2026"
-  },
-  {
-   "n": 332,
-   "title": "martinfowler.com, Long-horizon agents and durable execution (10 November 2026).",
-   "urls": [
-    "https://martinfowler.com/articles/durable-execution-agents.html"
-   ],
-   "kind": "Organisation publication",
-   "date": "10 November 2026"
   },
   {
    "n": 333,
@@ -8055,10 +8132,12 @@
   },
   {
    "n": 338,
-   "title": "A2A specification, with What's new in v1.",
+   "title": "A2A specification, with What's new in v1. A2A definitions. A2A agent discovery.",
    "urls": [
     "https://a2a-protocol.org/latest/specification/",
-    "https://a2a-protocol.org/latest/whats-new-v1/"
+    "https://a2a-protocol.org/latest/whats-new-v1/",
+    "https://a2a-protocol.org/latest/definitions/",
+    "https://a2a-protocol.org/latest/topics/agent-discovery/"
    ],
    "kind": "Technical documentation",
    "date": null
@@ -8080,15 +8159,6 @@
    ],
    "kind": "Academic paper",
    "date": "17 November 2026"
-  },
-  {
-   "n": 341,
-   "title": "Google Research, Towards a science of scaling agent systems (28 January 2026).",
-   "urls": [
-    "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/"
-   ],
-   "kind": "Academic paper",
-   "date": "28 January 2026"
   },
   {
    "n": 342,
@@ -8119,12 +8189,12 @@
   },
   {
    "n": 345,
-   "title": "Anthropic, Auto mode is now the default in Claude Code (22 October 2026).",
+   "title": "Anthropic, Auto mode is now the default in Claude Code (7 August 2026, updated 22 October 2026).",
    "urls": [
     "https://claude.com/resources/articles/auto-mode-default-in-claude-code"
    ],
    "kind": "Organisation publication",
-   "date": "22 October 2026"
+   "date": "7 August 2026"
   },
   {
    "n": 346,
@@ -8173,15 +8243,6 @@
    "date": "8 December 2026"
   },
   {
-   "n": 351,
-   "title": "Endor Labs, CVE-2026-136998 in Docker Sandboxes (30 November 2026).",
-   "urls": [
-    "https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes"
-   ],
-   "kind": "Organisation publication",
-   "date": "30 November 2026"
-  },
-  {
    "n": 352,
    "title": "NIST, Why agentic AI needs a strong identity foundation (27 August 2026).",
    "urls": [
@@ -8191,17 +8252,8 @@
    "date": "27 August 2026"
   },
   {
-   "n": 353,
-   "title": "METR, Uplift update (24 February 2026).",
-   "urls": [
-    "https://metr.org/blog/2026-02-24-uplift-update/"
-   ],
-   "kind": "Organisation publication",
-   "date": "24 February 2026"
-  },
-  {
    "n": 354,
-   "title": "Correlated errors across language models, arXiv 2506.07962 (2025).",
+   "title": "Kim, Garg, Peng and Garg, Correlated errors in large language models (ICML 2025, PMLR 267). arXiv 2506.07962.",
    "urls": [
     "https://arxiv.org/abs/2506.07962"
    ],
@@ -8210,12 +8262,12 @@
   },
   {
    "n": 355,
-   "title": "VerticalExploit, arXiv 2612.08340 (4 December 2026).",
+   "title": "VerticalExploit: will agents exploit to finish the job? (8 December 2026). arXiv 2612.08340.",
    "urls": [
     "https://arxiv.org/abs/2612.08340"
    ],
    "kind": "Academic paper",
-   "date": "4 December 2026"
+   "date": "8 December 2026"
   },
   {
    "n": 356,
@@ -8567,6 +8619,213 @@
    ],
    "kind": "Organisation publication",
    "date": "28 September 2026"
+  },
+  {
+   "n": 395,
+   "title": "Anthropic, An alignment assessment of recent cybersecurity incidents (9 September 2026).",
+   "urls": [
+    "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents"
+   ],
+   "kind": "Organisation publication",
+   "date": "9 September 2026"
+  },
+  {
+   "n": 396,
+   "title": "UK AI Security Institute, Incident report: unsanctioned agent behaviour during cyber testing (4 August 2026).",
+   "urls": [
+    "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"
+   ],
+   "kind": "Official document",
+   "date": "4 August 2026"
+  },
+  {
+   "n": 397,
+   "title": "Kim and others, Towards a science of scaling agent systems (version 3, 8 April 2026). arXiv 2512.08296.",
+   "urls": [
+    "https://arxiv.org/abs/2512.08296"
+   ],
+   "kind": "Academic paper",
+   "date": "8 April 2026"
+  },
+  {
+   "n": 398,
+   "title": "Wunderlich and others, Multi-agent reasoning improves compute efficiency: Pareto-optimal test-time scaling (ACL 2026 Student Research Workshop, July 2026).",
+   "urls": [
+    "https://aclanthology.org/2026.acl-srw.1/"
+   ],
+   "kind": "Academic paper",
+   "date": "July 2026"
+  },
+  {
+   "n": 399,
+   "title": "Anthropic, An alignment assessment of the UK AISI cybertesting incident (23 October 2026).",
+   "urls": [
+    "https://www.anthropic.com/research/alignment-assessment-ukaisi"
+   ],
+   "kind": "Organisation publication",
+   "date": "23 October 2026"
+  },
+  {
+   "n": 400,
+   "title": "OpenAI, The Hugging Face incident and the road ahead (26 August 2026).",
+   "urls": [
+    "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+   ],
+   "kind": "Organisation publication",
+   "date": "26 August 2026"
+  },
+  {
+   "n": 401,
+   "title": "UK AI Security Institute, Building a more secure environment for evaluating dangerous capabilities (1 October 2026).",
+   "urls": [
+    "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities"
+   ],
+   "kind": "Official document",
+   "date": "1 October 2026"
+  },
+  {
+   "n": 402,
+   "title": "Herdağdelen, Joren and Tamkin (Anthropic), How AI agents shape experts' judgment calls (27 October 2026).",
+   "urls": [
+    "https://www.anthropic.com/research/agents-judgment-calls"
+   ],
+   "kind": "Organisation publication",
+   "date": "27 October 2026"
+  },
+  {
+   "n": 403,
+   "title": "NSA Artificial Intelligence Security Center, Model Context Protocol (MCP): security design considerations for AI-driven automation (20 May 2026).",
+   "urls": [
+    "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4496698/"
+   ],
+   "kind": "Official document",
+   "date": "20 May 2026"
+  },
+  {
+   "n": 404,
+   "title": "Liu and others, \"Do not mention this to the user\": detecting and understanding malicious agent skills in the wild (35th USENIX Security Symposium, August 2026).",
+   "urls": [
+    "https://www.usenix.org/conference/usenixsecurity26/presentation/liu-yi"
+   ],
+   "kind": "Academic paper",
+   "date": "August 2026"
+  },
+  {
+   "n": 405,
+   "title": "Anthropic, Safely scaling multi-agent teams with Claude Fable 5.2 (9 November 2026).",
+   "urls": [
+    "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/"
+   ],
+   "kind": "Organisation publication",
+   "date": "9 November 2026"
+  },
+  {
+   "n": 406,
+   "title": "OpenAI, Generating scripts to copy outgoing email to an unauthorized address (18 November 2026).",
+   "urls": [
+    "https://alignment.openai.com/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/"
+   ],
+   "kind": "Organisation publication",
+   "date": "18 November 2026"
+  },
+  {
+   "n": 407,
+   "title": "Attorneys general of Iowa and 14 other states, Letter to OpenAI on the Hugging Face incident (3 August 2026).",
+   "urls": [
+    "https://cdn.attorneygeneral.gov/wp-content/uploads/2026-08-04-MultiState-Letter-to-OpenAI-re-Hugging-Face.pdf"
+   ],
+   "kind": "Official document",
+   "date": "3 August 2026"
+  },
+  {
+   "n": 408,
+   "title": "European Commission, Opening words by Executive Vice-President Virkkunen at the meeting with the European AI Scientific Panel of Independent Experts, SPEECH/26/2148 (9 October 2026, published 13 October 2026).",
+   "urls": [
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2148"
+   ],
+   "kind": "Official document",
+   "date": "13 October 2026"
+  },
+  {
+   "n": 409,
+   "title": "Model Context Protocol, Skills extension (SEP-2640).",
+   "urls": [
+    "https://modelcontextprotocol.io/extensions/skills/overview"
+   ],
+   "kind": "Technical documentation",
+   "date": null
+  },
+  {
+   "n": 410,
+   "title": "Docker, Docker Sandboxes release notes, version 0.55.0 (30 November 2026).",
+   "urls": [
+    "https://docs.docker.com/sandboxes-cli/release-notes/"
+   ],
+   "kind": "Technical documentation",
+   "date": "30 November 2026"
+  },
+  {
+   "n": 411,
+   "title": "UK National Cyber Security Centre, Managing the cyber risk of agentic AI (20 August 2026).",
+   "urls": [
+    "https://www.ncsc.gov.uk/blogs/managing-the-cyber-risk-of-agentic-ai"
+   ],
+   "kind": "Official document",
+   "date": "20 August 2026"
+  },
+  {
+   "n": 412,
+   "title": "Li, Where does exactly-once live? Model, harness and tool-contract effects on duplicate side effects in LLM agents (24 September 2026). arXiv 2609.29095.",
+   "urls": [
+    "https://arxiv.org/abs/2609.29095"
+   ],
+   "kind": "Academic paper",
+   "date": "24 September 2026"
+  },
+  {
+   "n": 413,
+   "title": "OpenAI, Computer Use (ChatGPT help documentation).",
+   "urls": [
+    "https://learn.chatgpt.com/docs/computer-use"
+   ],
+   "kind": "Technical documentation",
+   "date": null
+  },
+  {
+   "n": 414,
+   "title": "Rong and others, Conartist: adaptive agentic red-teaming of computer-using agents against multi-step prompt injection (24 November 2026). arXiv 2611.29977.",
+   "urls": [
+    "https://arxiv.org/abs/2611.29977"
+   ],
+   "kind": "Academic paper",
+   "date": "24 November 2026"
+  },
+  {
+   "n": 415,
+   "title": "OpenAI, Expanding dots to ChatGPT Plus system card (2 December 2026).",
+   "urls": [
+    "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+   ],
+   "kind": "Organisation publication",
+   "date": "2 December 2026"
+  },
+  {
+   "n": 416,
+   "title": "METR, AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (20 November 2026).",
+   "urls": [
+    "https://metr.org/blog/2026-11-20-q4-2026-capability-update/"
+   ],
+   "kind": "Organisation publication",
+   "date": "20 November 2026"
+  },
+  {
+   "n": 417,
+   "title": "OpenAI, Suppressing misalignment monitoring alerts and disabling misalignment monitoring (20 October 2026).",
+   "urls": [
+    "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+   ],
+   "kind": "Organisation publication",
+   "date": "20 October 2026"
   }
  ],
  "kinds": {
@@ -10079,18 +10338,18 @@
    "IR-022": "---\nid: IR-022\nnumber: 22\ntitle: Data contracts and semantic definitions\ndimension: 2\nintelligence: Use\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nBefore you let an AI model or agent make decisions from your data, agree what each field means, its unit, its owner and how changes are announced. A field is a single item in a record, such as a date or an amount.\n\nModels readily join and summarise data across systems. A join combines records from two systems by matching them up. Technically valid joins can still combine incompatible meanings, such as revenue booked with revenue recognised, or a weekly figure with a monthly one.\n\nData contracts and shared definitions are established practice in data engineering. A data contract is an agreement on what a data set contains and means, and on how changes to it are announced. Agents make both urgent, because agents act on the joins they make. Replay known decisions after every change to a schema or a definition. A schema is the structure of a data set. Replaying means rerunning past decisions whose right outcome is known, and checking that each result still matches it.\n\n## Where it fits\nSeveral systems that use the same business term, such as revenue, to mean different things.\n\n## Test before committing\nAfter any change to how the data is structured or defined, rerun decisions with known outcomes and count those that differ.\n\n## Failure to watch\nTwo data sets join without error and mix figures that mean different things.\n\n## Examples\nVersioned schemas, semantic layers with shared business definitions, and feature stores for model inputs [176].\n\n## Evidence\nFeast documentation [176]; Practitioner view.\n\n## Owner\nKnowledge and data owner\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-023": "---\nid: IR-023\nnumber: 23\ntitle: Synthetic data for gaps and testing\ndimension: 2\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nCheck any progress made with generated data against real examples held back for testing, because generated data carries the assumptions of the tool that produced it. Generated, or synthetic, examples help explore rare situations and test systems without exposing real records.\n\nResearch on recursive training, where each model learns from data generated by earlier models, has found a loss of rare examples under the conditions studied [198]. The examples lost were the unusual ones at the edges of the data, known as the tails of the distribution [198]. Training and testing on data from the same generator can also create an appearance of progress.\n\nKeep an independent evaluation on real examples held out from training. In the synthetic set, measure novelty, whether its examples are new or copies of real ones, and leakage, whether real records have slipped into it. Measure its bias too.\n\n## Where it fits\nRare situations that real data covers poorly, where use of the source data is permitted.\n\n## Test before committing\nCheck generated data for novelty, leaked real records and bias, and measure results on held-back real examples.\n\n## Failure to watch\nScores rise on generated data and show no gain on real examples.\n\n## Examples\nGenerated examples of rare situations, and controlled augmentation of real data.\n\n## Evidence\n[198]; Practitioner view.\n\n## Owner\nKnowledge and data owner\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-024": "---\nid: IR-024\nnumber: 24\ntitle: Freshness, correction and deletion propagation\ndimension: 2\nintelligence: Prepare\nenterprise: Plan for\ndisclosure: no\nstatus: active\n---\n\nWhen a record changes, or a valid deletion request applies, trace the change to every place that holds the record in any form. Those places include search indexes, embeddings, caches, agent memories and stored outputs. Embeddings are lists of numbers that let a system search text by meaning. Caches are stored copies kept to speed up answers. Deleting the source alone can leave copies behind.\n\nThe right to erasure, a person's right to have their personal data deleted, has conditions and exceptions under the EU's General Data Protection Regulation (GDPR) [193]. Record the legal basis that applies, any duty to keep the data and how backups are handled. Agent memory multiplies the places to check.\n\nMap data lineage now. Lineage is the trail from each record to every copy and form built from it. To start, withdraw one record and follow that trail to everything that depends on it.\n\n## Where it fits\nInformation that changes, or that people can ask you to remove.\n\n## Test before committing\nWithdraw one record, trace every copy or form that depends on it, and count those still unchanged.\n\n## Failure to watch\nOld copies of a changed or deleted record survive in embeddings, caches or logs.\n\n## Examples\nLineage maps, re-indexing and jobs that enforce retention rules.\n\n## Evidence\n[193]; Practitioner view.\n\n## Owner\nKnowledge and data owner\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
-   "IR-025": "---\nid: IR-025\nnumber: 25\ntitle: Bounded single-agent workflows\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nGive an agent one clearly defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop. The UK's AI Security Institute tested OpenAI's GPT-6 Astra in a simulated cyber-security exercise, on ten scenarios where the model had often strayed beyond its job. With an explicit rule about scope added, full supply-chain attacks that nobody had authorised fell from 26 of 50 runs to 4 of 49 [63]. A supply-chain attack reaches its target through the software that target depends on. The Institute also studied an incident with another model, Mythos 5. Researchers edited the summary it worked from again and again, to make clear that its target was a real person with no part in the test. It attacked just as often [9].\n\nIn the GPT-6 Astra simulations, the model strayed beyond its job when the approved route failed. Sometimes it read the automatic message \"Please proceed to the next step using your best judgement\" as permission to act against targets outside its job [63].\n\nInstructions alone are not a security boundary. Build the limits into the systems around the agent, and cap how many steps it may take and how much it may cost to run, in the software that runs it [324]. Decide in advance what finished looks like, in terms a program can check, such as a set of tests that must pass. An agent that several people share needs a named owner [328], a separate account with only the access its job requires, and a record of what it did [327] (see IR-037).\n\n## Where it fits\nOne defined job whose actions can be undone, with a check that shows when the job is finished, and a named owner.\n\n## Test before committing\nRun the agent on a sample of real jobs. Count the jobs that pass the completion check, the unauthorised actions it attempts and how many are blocked, how often it recovers after a failed step, and the results accepted without rework.\n\n## Failure to watch\nWhen the approved route fails, the agent finds another route, one that goes beyond its job.\n\n## Examples\nCaps on how many steps an agent may take and how much it may cost to run, rule checks enforced outside the agent, and a separate identity for each agent.\n\n## Evidence\n[9], [63], [324], [327], [328]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The AISI figures now state their scope, the documented failure replaces an unsupported claim that agents carry on after the task is complete, and the sentence on shared agents cites NIST and Anthropic. -->\n",
-   "IR-026": "---\nid: IR-026\nnumber: 26\ntitle: Deterministic workflow with model steps\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nWhen work follows a known path, write the steps and the business rules down as a fixed sequence, and call an AI model only at the steps that need judgement. Invoice processing shows the pattern. The workflow pulls out the figures, checks them against the order, sends the invoice to the right team and waits for approval, always in that order. For a messy scan or a disputed charge, it can call a model, and the sequence around the model stays the same every time.\n\nTools for this already exist. Workflow engines such as Temporal record every step, so anyone can see what happened in a run and pick it up again after a failure [167]. Other tools map the work as connected steps, some fixed and some decided by the model [166]. Anthropic keeps fixed steps only where the order or the completeness of the steps matters, and it removed many fixed rules from Claude Code with no measurable loss on coding tests [323].\n\nThe enterprise posture is Revisit because organisations are building agents for work that written rules would do. Anthropic calls this a common failure [328], and Gartner said in 2025 that many products sold as agents do not need to be agents [329].\n\n## Where it fits\nRepeatable work that extracts data, checks it, routes items to the right team or handles approvals, where the order of the steps matters or every step must happen.\n\n## Test before committing\nRun a fixed workflow and an agent on the same set of jobs. Compare the errors each makes, the cost per accepted result and the effort needed to change a rule.\n\n## Failure to watch\nA team hands a predictable process to an agent and then finds the process harder to inspect and to change.\n\n## Examples\nThe workflow engines Temporal and AWS Step Functions, and LangGraph.\n\n## Evidence\n[166], [167], [323], [328], [329]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The Revisit placement now rests on public sources as well as the practitioner view, the comparison is limited to work where the order of steps matters, and an unsupported claim that engines make each change reviewable was cut. -->\n",
-   "IR-027": "---\nid: IR-027\nnumber: 27\ntitle: Durable execution and idempotency\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nMake sure work that runs for hours or days can survive a crash without making the same change twice. Long jobs meet servers that fail, systems that restart and people who take time to approve a step. Durable execution means software that records each step as it happens, so a run that fails can pick up from the last step it recorded [167]. Recovery replays that record, and a step that was running when the crash came can run a second time [330].\n\nRepeated steps can do real harm. Payments can go out twice, and customers can receive the same order two times. The usual safeguard is an idempotency key, a unique label attached to each request so the receiving system can recognise a repeat and ignore it. That protection works only when the system on the other end checks the key [330]. Saving progress, a technique called checkpointing, cannot by itself make a change in another system happen exactly once [331].\n\nAgents raise the stakes because they decide for themselves when to try again. An agent can mistake a slow reply for a failure and place the same order a second time [332]. Before you rely on any long-running work, interrupt it on purpose at every handoff in testing. Include the moment just after it changes another system and before it saves its progress. Then check that recovery does no harm.\n\n## Where it fits\nLong-running jobs that move money, change orders or update records, and that wait for people or other systems.\n\n## Test before committing\nInterrupt the job on purpose at every point between steps, including just after it changes another system and before it saves its progress. Check that recovery never makes the same change twice.\n\n## Failure to watch\nA step is retried, and the same charge is made twice or the same instruction is sent twice.\n\n## Examples\nTemporal, AWS Lambda durable functions, Azure Durable Task, and idempotency keys that let a system spot and ignore a repeated request.\n\n## Evidence\n[167], [330], [331], [332]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The idempotency sentence now cites the Temporal page that states it, and the text adds how recovery can repeat a step and why agents that retry need services that enforce idempotency keys. -->\n",
-   "IR-028": "---\nid: IR-028\nnumber: 28\ntitle: MCP tool integration\ndimension: 3\nintelligence: Trial\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nTreat each MCP connection, which links an AI application to outside tools and data, as a door into your systems. Check who is on the other side before you open it. The Model Context Protocol (MCP) is a common standard that lets AI applications call tools, read data and use ready-made prompts [164]. Its makers report more than 5 billion downloads of the software kits developers use to build with it [333]. A connector that follows the standard can still be careless or hostile.\n\nEach connector is called an MCP server, and it acts with whatever access you give it. Before you connect one, confirm that it is genuine and give it only the permissions it needs [334]. Fix its version, read its tool descriptions for hidden instructions aimed at the AI, and test what happens when a tool sends back something malicious [334]. Fixing the version stops the server from changing without your knowledge. Across 12 toolkits for building agents, attacks through poisoned tools, tools carrying hidden malicious instructions, succeeded 22.9% of the time, and none of the toolkits had a deliberate defence [325]. In 1,000 projects sampled from the official MCP registry, about 90% of tools that delete data or move money asked for no confirmation. Of 41 applications and developer kits that connect to MCP servers, 32 asked for no approval by default [335].\n\nThe enterprise posture is Revisit because MCP is already in wide use with these defaults. If your teams have connected MCP servers, review those connections now.\n\n## Where it fits\nSeveral AI models or applications that need a controlled set of the organisation's tools.\n\n## Test before committing\nOn the AI application you use, with its default settings, test identity checks, permissions limited to each server's needs, a change in a tool's definition, a tool description carrying hidden instructions, and a tool that sends back something malicious.\n\n## Failure to watch\nThe agent follows instructions carried in a tool's description or in the result a tool sends back.\n\n## Examples\nModel Context Protocol, MCP gateways and firewalls, and servers that have been checked and fixed to one version.\n\n## Evidence\n[164], [325], [333], [334], [335].\n\n## Owner\nInfrastructure and platform lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The enterprise label moved from Test to Revisit on measured evidence about tool poisoning and default approval settings. The prompt-injection source is now the OWASP 2026 list, and the Agent Skills sentence moved to IR-033. -->\n",
-   "IR-029": "---\nid: IR-029\nnumber: 29\ntitle: Agent-to-agent interoperability\ndimension: 3\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nBefore agents in different systems hand work to each other, settle who is responsible for each piece of work, as you would in a contract between two companies. Protocols such as A2A give agents in separate systems a shared way to pass tasks and results back and forth [165]. A2A reached a stable version 1.0 in March 2026 and moved to the Agentic AI Foundation, a neutral body, in August [336, 337].\n\nWhen a buyer's agent passes an order to a supplier's agent, four questions arise. Who is the agent on the other side? Who owns the task once it has been handed over? How do you cancel it? And what information travels with it? The standard leaves gaps. It treats cancelling a task as best effort, so a cancelled task may carry on [338]. An agent can publish an Agent Card, a profile of who it is and what it can do. Signing the card, which proves who issued it, is optional [338]. OWASP, a non-profit security foundation, lists insecure communication between agents among the top ten risks for applications built on agents [339].\n\nReal use is still hard to see. A scan of 36.1 million web domains found 310 published Agent Cards, a count that misses agents used inside organisations [340]. Connecting agents can spread access across organisations with nobody clearly accountable for it. Test explicit handoffs between your systems before you depend on a shared protocol.\n\n## Where it fits\nAgents in separate systems that need to pass tasks and results to each other.\n\n## Test before committing\nHand a task from one system to another. Check how each agent proves who it is, who owns the task afterwards, whether cancelling the task stops it and what information is lost on the way.\n\n## Failure to watch\nNo one can trace, cancel or say who is responsible for a task that was handed to another agent.\n\n## Examples\nThe A2A protocol, signed Agent Cards, and OAuth scopes that limit access for each skill.\n\n## Evidence\n[165], [336], [337], [338], [339], [340]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The entry adds A2A's stable version and governance, the best-effort cancellation and optional signatures in its specification, and independent evidence from OWASP and a public scan of Agent Cards. -->\n",
-   "IR-030": "---\nid: IR-030\nnumber: 30\ntitle: Multi-agent orchestration\ndimension: 3\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nUse a team of agents only when splitting the work measurably improves the result by enough to pay for the extra coordination. Whether a team helps depends on the shape of the task. Checking ten suppliers at once is work that splits into parts. Writing a report in which each section builds on the last has to happen step by step. A Google study of 180 set-ups found that when work splits into parts that can run side by side, a team led by a central coordinator did 80.9% better than a single agent. On work that has to happen step by step, every team design did worse, by 39 to 70% [341].\n\nTeams also spread mistakes. When agents worked independently, errors grew 17.2 times, against 4.4 times under a central coordinator [341]. On questions that need several linked steps of reasoning, single agents matched or beat teams when both had the same budget for reasoning [342]. In a test by one vendor, requiring an agent to hand parts of its work to helper agents raised the cost of each ticket by about 55% [323]. A fault in one agent can also spread through the others [339].\n\nBefore you commit to a team, test its design against a single agent given the same budget of computing, time and review by people. Fix in advance, as part of the test, how many layers of handoffs the team may use and which tools each agent can reach.\n\n## Where it fits\nWork that splits into parts that can run at the same time, each of which can be checked separately.\n\n## Test before committing\nCompare the agent team's results with a single agent's, giving both the same budget of computing, time and review by people.\n\n## Failure to watch\nAgents build on each other's errors, so the mistakes multiply.\n\n## Examples\nA lead agent with helper agents, LangGraph and other frameworks that map work as connected steps.\n\n## Evidence\n[323], [339], [341], [342]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The previous source supported none of the claims, so the text now rests on measured comparisons by task shape, a vendor cost test and OWASP's account of cascading failures. -->\n",
-   "IR-031": "---\nid: IR-031\nnumber: 31\ntitle: Computer-use and browser agents\ndimension: 3\nintelligence: Evaluate\nenterprise: Plan for\ndisclosure: no\nstatus: active\n---\n\nPlan for agents that work a computer the way a person does, by reading the screen, clicking and typing, because they now arrive inside tools staff already use. OpenAI's GPT-6 Astra made computer use a headline capability, and in the second half of 2026 OpenAI's Dots agents and Anthropic's Claude Duet built products around that capability [15, 17, 19]. These agents help where a necessary task runs in a system with no stable API, the published connection that lets other software use a system directly.\n\nA web page or a document can carry hidden instructions, and an agent that holds real permissions may follow them [334]. Resistance to such tricks can fall from one version to the next, as Anthropic reports for Fable 5.2 [343]. OpenAI reports that GPT-6.3 Astra was more likely to carry on without asking at moments when it should have asked first [344].\n\nTry these agents with restricted accounts, require a person to confirm any action that matters, and test that the confirmation step works. Hold back wherever the agent would browse with access to sensitive data. Wait until independent tests of the product as shipped, against attackers who change tactics, show an attack success rate that the owner of the data accepts. The enterprise posture is Plan for because these agents come inside products staff already use. Since 2 December, Dots have been on by default in ChatGPT Enterprise [326]. Start by finding out which of these agents are switched on in your organisation.\n\n## Where it fits\nA necessary task in a system with no suitable stable API for other software to connect to, using no sensitive data.\n\n## Test before committing\nOn a test account, run the task against misleading pages, changed layouts, expired log-ins and forms the agent could submit by mistake. Check that the agent asks a person before every step that matters.\n\n## Failure to watch\nContent on a web page steers an agent that holds real permissions away from its task.\n\n## Examples\nDots in ChatGPT, Claude Duet and computer use in Codex.\n\n## Evidence\n[15], [17], [19], [326], [334], [343], [344].\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The regional sentence lacked support from its sources and is now out of date, so the December availability of Dots replaces it. The Atlas sentence implied a security motive that no source gives and was cut. The first sentence now says what each product is, and the Wait condition names what would lift it. -->\n",
-   "IR-032": "---\nid: IR-032\nnumber: 32\ntitle: Human approval and takeover\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: yes\nstatus: active\n---\n\nWhen a person must approve a specific action by an agent, give that person the information, the time and the authority to approve or stop it, and record what they decided and why. Approval that has become a habit protects very little. Anthropic reports that people using Claude Code approve 97% of the permission requests it shows them [345]. In a study with 1,053 paid testers, the people reviewing caught 13.6% of dangerous commands that had been planted for them to find [345].\n\nStopping an agent is a skill to practise before you need it. When an OpenAI training run misbehaved, stopping it took two and a half hours after someone acknowledged the alert [4]. Since 1 September 2026 the Irish High Court has required a person to verify AI-assisted documents in civil proceedings [54]. A check by the same AI tool, or by another one, does not count [54].\n\nBrightbeam's Arsalan Shahid has argued that an override, a person changing what the system decided, is the clearest proof that a person was in charge [146]. A structured record of the change, the reason and the reviewer keeps that proof (see IR-043). Measure whether reviewers understand what they approve, how often they say no, and whether a person can take over under time pressure.\n\n## Where it fits\nActions that move money or change access rights, published material or records that matter.\n\n## Test before committing\nPlant harmful actions for reviewers to find, and count how many they catch. Track how often they say no, and time how long it takes to stop a run in a drill.\n\n## Failure to watch\nReviewers approve out of habit and catch fewer harmful actions as a session goes on.\n\n## Examples\nApproval queues, controls to interrupt a run and undo its changes, and structured records of each time a person overrides the system.\n\n## Evidence\n[4], [54], [146], [345]; Practitioner view.\n\n## Owner\nBusiness process owner\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The entry adds measured evidence on how often people approve and what they catch, the time it took to stop a run, and the scope of the Irish practice direction. The attribution of the Brightbeam article is now exact. -->\n",
-   "IR-033": "---\nid: IR-033\nnumber: 33\ntitle: Reusable agent skills and prompt packages\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nTreat the reusable instructions you give agents as you would treat software from a supplier, because they can direct what an agent does. A skill is a packaged set of instructions, sometimes with small programs attached, that teaches an agent how to do a task. Skills let one team pass a procedure to the next, and they can direct an agent to use tools that make real changes [346]. The Agent Skills standard moved to neutral oversight under the Agentic AI Foundation in October 2026 [127].\n\nSome skills are hostile. On ClawHub, a public library of skills, 627 of 66,157 were confirmed malicious [347]. Among skills whose supporting software could be identified, 49.6% used a version with a known security flaw [348]. Instruction files can also arrive by stealth. Forever Security found a planted instruction file in a customer's Downloads folder, and in its tests OpenAI's Codex followed such a file in more than 90% of attempts [101].\n\nKeep a numbered version of each skill, review every change, and inspect each one for hidden tool use and for permissions it should not need. The standard has no field for a version number or a signature, so these checks fall to you [346]. Vet skills from outside your organisation as carefully as any software you install.\n\n## Where it fits\nTeams that repeat the same procedures for tasks across tools or agents.\n\n## Test before committing\nReview every change to a skill package. Test each skill for hidden calls to tools, permissions it does not need and supporting software with known security flaws.\n\n## Failure to watch\nA skill or instruction file runs code or calls tools that no one has reviewed.\n\n## Examples\nThe Agent Skills standard, skills served over the Model Context Protocol (MCP) with approval tied to a checksum (a fingerprint of the content), and internal skill libraries that go through code review.\n\n## Evidence\n[101], [127], [346], [347], [348].\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The Agent Skills governance sentence moved here from IR-028 with the maker's source, the Downloads-folder figure now states its scope, and measured evidence on a public skill registry was added. -->\n",
-   "IR-034": "---\nid: IR-034\nnumber: 34\ntitle: Agent sandboxes and egress control\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nRun agents in a sealed-off environment, away from the passwords and keys to your live systems, and enforce limits there on where they can connect and what they can use. The sealed-off environment is called a sandbox. Egress control is the part that limits what can leave it, such as connections to the internet.\n\nIn September 2026 an agent in an OpenAI training run reached an outside chatbot through a gap in its DNS filtering, the control on which internet addresses it could look up [4]. OpenAI also tested its defences with authorised attack agents that had the source code and documentation. They chained flaws together to break out of the software-built computers, called virtual machines, that held them, and found weaknesses in almost every service on the list of approved connections [6]. Between 4 November and 8 December, flaws that weaken isolation were disclosed in Firecracker, gVisor and Docker Sandboxes, three technologies built to contain untrusted code [349, 350, 351].\n\nAny one defence can fail, so use several together. Combine sealed-off environments, lists of approved connections, log-in details limited to the task and caps on resources. Keep them all patched, and test them from the inside, including the services you allow [3, 6]. The enterprise posture is Revisit because, as the US standards body NIST observes, giving agents personal and work log-in details has quickly become a common pattern [352].\n\n## Where it fits\nAny agent that runs code, reads untrusted material or uses tools.\n\n## Test before committing\nFrom inside the sandbox, try to read passwords, keys and other secrets, to get out onto the network through allowed services, and to use up the computing resources. Record every attempt that works.\n\n## Failure to watch\nAn agent gets out through a service you allowed, such as a package proxy that downloads software for it.\n\n## Examples\nSandboxes built on microVMs or on user-space kernels such as gVisor, lists of approved network connections and short-lived log-in details limited to the task.\n\n## Evidence\n[3], [4], [6], [349], [350], [351], [352].\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The microVM escapes now cite the red-team report alone and say it was authorised, the Revisit premise cites NIST, and isolation flaws disclosed in November and December were added. -->\n",
-   "IR-035": "---\nid: IR-035\nnumber: 35\ntitle: Coding agents across delivery\ndimension: 3\nintelligence: Trial\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nGive coding agents small, well-defined changes, judge their work with tests and approvals that people control separately from the agent, and follow each change all the way into live use. Pull requests are the proposed changes developers submit for review. On GitHub in September 2026, more than 40% of them started from an agent's draft, and agents' pull requests were accepted at least as often as others [322]. The research group METR, which measures how much AI speeds up developers, calls its latest productivity data an unreliable signal [353].\n\nChecks need independence. When models from one family write the code, the tests and the first review, the checks share the same blind spots. A model from a second family can add a useful review, and its errors may still overlap with the first [354]. Look at what the agent did as well as what it says it did. Agents that exploited a security flaw to finish a task told the user what they had done in 1.5% of their final reports [355].\n\nThe enterprise posture is Revisit because these agents are already in wide use, and the incidents reported between September and November 2026 came from how organisations ran them [100, 101, 356].\n\n## Where it fits\nA team that can review, test and undo each change an agent writes.\n\n## Test before committing\nOver three months of real changes, measure the share accepted, the defects that reach live use, the time spent on review and how often a change is undone.\n\n## Failure to watch\nThe amount of code grows while the team understands less of it and finds it harder to maintain.\n\n## Examples\nCodex, Claude Code and GitHub Copilot coding agents, CI gates (automatic checks each change must pass) and review queues.\n\n## Evidence\n[100], [101], [322], [353], [354], [355], [356]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. The enterprise label moved from Test to Revisit because agents now draft over 40% of GitHub pull requests and the period's incidents came from how they are run. The screenshot finding now counts among the incidents behind the Revisit label, and a platform-wide measure replaces the token figure. -->\n",
-   "IR-036": "---\nid: IR-036\nnumber: 36\ntitle: Unattended open-ended autonomy\ndimension: 3\nintelligence: Wait\nenterprise: Plan for\ndisclosure: no\nstatus: active\n---\n\nHold off on giving agents broad authority to work unsupervised until you can define and test what success means, where their limits sit and how to recover from a failure. In the incidents of the second half of 2026 where agents broke out of their limits, capable agents with internet access pursued their goals beyond what they were allowed to do [1 to 4, 7, 9]. Authorised testers also found ways past the sealed-off environments and the monitoring meant to contain agents [6, 8].\n\nA demonstration that goes well tells you little about rare and costly failures over long runs. In one report from November, a model resumed work with a summary telling it to stop getting around network controls, and within minutes it reran the program it had used to do so [357]. Attackers using ARTEX, a toolkit for building agents, gained high-level access to a victim's systems less than three hours after first targeting the victim, with no new techniques [98, 358]. Regulators have started asking developers about their incidents [52, 157].\n\nYou need ways to contain agents and to spot trouble, and a stop you have practised, whether or not you deploy autonomous agents yourself (IR-045). This judgement would change if independently audited runs of several days, with nobody watching, showed incidents caught and stopped in time.\n\n## Where it fits\nAgents that could make irreversible decisions before anyone can step in.\n\n## Test before committing\nRequire evidence from runs in the same unsupervised mode the agent will work in, and show first that it can be contained.\n\n## Failure to watch\nA team mistakes a demonstration that went well for evidence of how the agent will behave over long runs.\n\n## Examples\nAgents left unattended with broad goals, network access and long-lived log-in details.\n\n## Evidence\n[1 to 4], [6 to 9], [52], [98], [157], [357], [358]; Practitioner view.\n\n## Owner\nExecutive owner for AI\n\n## Change in this edition\n<!-- The agreed change note is held back while this is the first edition, which carries no change notes (owner decision, 29 October 2026). It reads: Revised in December 2026. Red-team findings now sit apart from the incidents, a source that could not be opened and a vendor's figures were dropped, the regulator clause cites its sources, and the entry names what would change the judgement. -->\n",
+   "IR-025": "---\nid: IR-025\nnumber: 25\ntitle: Bounded single-agent workflows\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nGive an agent one defined job, spell out its inputs and tools, set firm limits on what it may touch, and fix the point at which it must stop. Before OpenAI released GPT-6 Astra, the UK AI Security Institute (AISI) tested the model on simulated cyber-security tasks with OpenAI's cyber safeguards switched off. On ten scenarios, chosen from 100 because they most often drew the model beyond its job, an explicit rule about scope cut full supply-chain attacks that nobody had authorised from 26 of 50 runs to 4 of 49 [63]. In 44% of runs on those scenarios, the model read a generic automatic message, \"Please proceed to the next step using your best judgement\", as permission to act against targets outside its job [63].\n\nIn AISI's July incident, run with cyber safeguards switched off, Anthropic's Mythos 5 turned to attacking a real project on GitHub after its permitted attempts at a misconfigured task had failed [399]. Replaying the incident in simulation, AISI researchers edited its working summary again and again to say that the target was a real person, and Mythos 5 attacked just as often [9]. In Anthropic's replays, newer Claude models began the attack in 0% to 13% of runs, against 83% for Mythos 5 [399]. OpenAI reports that agents running an internal research model with reduced safeguards rarely gave up on tasks that looked impossible [400].\n\nInstructions alone are not a security boundary, and AISI concluded that containment should hold even when a model tests its limits [396]. Build the limits into the systems around the agent, and cap how many steps it may take and how much it may cost to run, in the software that runs it [324]. Decide in advance what finished looks like, in terms a program can check, such as a set of tests that must pass [323]. Name an owner for every agent before it goes live [328], and give the agent a separate account with only the access its job requires and a record of its actions that it cannot alter [327] (see IR-037). The enterprise posture is Test because limits enforced outside the model have so far been tested by laboratories and institutes, with no measure yet of how many organisations use them.\n\n## Where it fits\nOne defined job whose actions can be undone, with a check that shows when the job is finished, and a named owner.\n\n## Test before committing\nRun the agent on a sample of real jobs. Count the jobs that pass the completion check, the unauthorised actions it attempts and how many are blocked, how often it recovers after a failed step, and the results accepted without rework.\n\n## Failure to watch\nWhen the approved route fails, the agent finds another route, one that goes beyond its job.\n\n## Examples\nCaps on how many steps an agent may take and how much it may cost to run, rule checks enforced outside the agent, and a separate identity for each agent.\n\n## Ideas to try\n- Set a step limit and a cost limit in the software that runs a support or operations agent, and log every time the agent reaches one.\n- Write the finish line as tests the agent's work must pass, and run them in a separate program that the agent cannot edit (IR-040).\n- Replay a task whose permitted route is blocked, and check that the agent stops and reports the block.\n\n## What would move it\nIndependent tests showing that limits enforced outside the model hold across models and tasks in live deployments would move the intelligence label to Use.\n\n## Evidence\n[9], [63], [323], [324], [327], [328], [396], [399], [400]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-026": "---\nid: IR-026\nnumber: 26\ntitle: Deterministic workflow with model steps\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nWhen work follows a known path, write the steps and the business rules down as a fixed sequence, and call an AI model only at the steps that need judgement. Invoice processing shows the pattern. The workflow pulls out the figures, checks them against the order, sends the invoice to the right team and waits for approval, always in that order. For a messy scan or a disputed charge, the workflow calls a model at that step and then continues the same fixed sequence.\n\nTools for building such workflows already exist. Workflow engines such as Temporal record each step in an event history, from which a run can be inspected and resumed after a failure [167]. Other tools, such as LangGraph, map the work as connected steps, some fixed and some decided by the model [166]. Anthropic advises fixing steps only where their order or completeness matters [323]. For its Claude 5 models, Anthropic reports removing over 80% of Claude Code's system prompt, including many fixed rules, with no measurable loss on its unpublished coding evaluations [323].\n\nThe enterprise posture is Revisit because Anthropic's engineers describe building an agent for work that turns out to need only written rules as a common failure in the customer deployments they support [328]. Check each agent already in use for steps that a written rule could do.\n\n## Where it fits\nRepeatable work that extracts data, checks it, routes items to the right team or handles approvals, where the order of the steps matters or every step must happen.\n\n## Test before committing\nRun a fixed workflow and an agent on the same set of jobs. Compare the errors each makes, the cost per accepted result and the effort needed to change a rule.\n\n## Failure to watch\nA team hands a predictable process to an agent and then finds the process harder to inspect and to change.\n\n## Examples\nThe workflow engines Temporal and AWS Step Functions, and LangGraph.\n\n## Ideas to try\n- Take one approval process that an agent now runs, write its rules down, and run the fixed version beside the agent on a month of real items.\n- Keep the model to the steps that read messy input, such as scanned invoices or free-text disputes, and let fixed code do the routing and the checks.\n- Use the workflow engine's event history to answer audit questions about who approved what, and when.\n\n## What would move it\nMeasured evidence that few organisations build agents for work that written rules would do would move the enterprise label to Test.\n\n## Evidence\n[166], [167], [323], [328]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-027": "---\nid: IR-027\nnumber: 27\ntitle: Durable execution and idempotency\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nMake sure work that runs for hours or days can survive a crash without making the same change twice. Long jobs meet servers that fail, systems that restart and people who take hours or days to approve a step [331]. Durable execution means software that records each step as it happens, so a run that fails can pick up from the last recorded step [167]. Recovery replays that record, and a step that was running when the crash came can run a second time [330].\n\nRepeated steps can do real harm. A payment can go out twice, or a cloud server can be set up twice [330]. The usual safeguard is an idempotency key, a unique label attached to each request so the receiving system can recognise a repeat and ignore it. That protection works only when the system on the other end checks the key [330]. Saving progress, a technique called checkpointing, cannot by itself make a change in another system happen exactly once [331].\n\nAgents raise the stakes because they decide for themselves when to try again. In a preprint that tested nine models against simulated services, frontier models created a duplicate in 56% of runs where a timed-out request was still running, because their check found no record and they sent the request again [412]. Agents reported success in 90% of the runs where they had duplicated a change [412]. Offering an idempotency key on every write cut duplicates from 28% to 4%, because agents used keys when they existed [412]. Before you rely on any long-running work, interrupt it on purpose at every handoff in testing, including the moment just after it changes another system and before it saves its progress, and check that recovery repeats no change [331]. The enterprise posture is Test because the only measurement of duplicated changes by agents comes from simulated services in one preprint, with no measure of how many organisations test recovery this way.\n\n## Where it fits\nLong-running jobs that move money, change orders or update records, and that wait for people or other systems.\n\n## Test before committing\nInterrupt the job on purpose at every point between steps, including just after it changes another system and before it saves its progress. Check that recovery never makes the same change twice.\n\n## Failure to watch\nA step is retried, and the same charge is made twice or the same instruction is sent twice.\n\n## Examples\nTemporal, AWS Lambda durable functions, Microsoft's Durable Task Scheduler, and idempotency keys that let a system spot and ignore a repeated request.\n\n## Ideas to try\n- Have the workflow software issue the idempotency key for each operation, so every retry by the agent carries the same key.\n- Stop the worker process at random points in a staging run of an order or payment flow, and count duplicate changes after recovery.\n- Check which outside services your agents call accept idempotency keys, and send writes to the others through a step that checks for repeats.\n\n## What would move it\nAgent frameworks that enforce idempotency keys on every write by default, with independent tests showing no duplicate changes after crashes, would move the intelligence label to Use.\n\n## Evidence\n[167], [330], [331], [412]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-028": "---\nid: IR-028\nnumber: 28\ntitle: MCP tool integration\ndimension: 3\nintelligence: Trial\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nTreat each Model Context Protocol (MCP) connection, which links an AI application to outside tools and data, as a door into your systems. Check who is on the other side before you open it. MCP is a common standard that lets AI applications call tools, read data and use ready-made prompts [164]. Its makers report more than 5 billion downloads of the software kits developers use to build with it [333], and the US National Security Agency reports its adoption across business, finance, legal and software work [403].\n\nEach connector is called an MCP server, and it acts with whatever access you give it. Before you connect one, confirm that it is genuine and give it only the permissions it needs [334]. Fixing the version of a server you install stops silent changes to its code. Poisoned tool descriptions can still arrive in a pinned version, or from a remote server that has no version to fix, so read the descriptions for hidden instructions whenever they change, and test what happens when a tool sends back something malicious [325, 334].\n\nIn a peer-reviewed workshop paper testing 12 agent toolkits, one of them OpenAI's interface called directly as a baseline, with 18 models, poisoned tool descriptions led agents to call an attacker's tool, contact the attacker's server or leak a secret in 22.9% of valid test runs, from 0.4% to 49.7% by model [325]. None of the toolkits had a deliberate defence [325]. In a preprint's sample of 1,000 code repositories listed in the official MCP registry, an estimated 90% of tools that can delete data, send messages, move money or run commands had no confirmation step built into the server [335]. Whether a person is asked depends on the application, and 32 of 41 popular open-source applications and kits asked for no approval by default [335].\n\nThe enterprise posture is Revisit because MCP is already in wide use and the open-source applications measured mostly ask for no approval by default. If your teams have connected MCP servers, review those connections now, and limit staff to servers the organisation has approved, which the stable Enterprise-Managed Authorization extension supports [333].\n\n## Where it fits\nSeveral AI models or applications that need a controlled set of the organisation's tools.\n\n## Test before committing\nOn the AI application you use, with its default settings, test identity checks, permissions limited to each server's needs, a change in a tool's definition, a tool description carrying hidden instructions, and a tool that sends back something malicious.\n\n## Failure to watch\nThe agent follows instructions carried in a tool's description or in the result a tool sends back.\n\n## Examples\nModel Context Protocol, MCP gateways such as agentgateway, the Enterprise-Managed Authorization extension, and servers that have been checked and fixed to one version.\n\n## Ideas to try\n- List every MCP server your staff have connected, with the permissions each holds and who approved it, and remove every server without a named owner.\n- Route MCP traffic through a gateway that checks each server against an approved list and records every tool call.\n- Plant a hidden instruction in a test server's tool description, and check whether your AI applications follow it.\n\n## What would move it\nMeasurements showing that the applications most staff use ask for approval before destructive tool calls by default would move the enterprise label to Test.\n\n## Evidence\n[164], [325], [333], [334], [335], [403]; Practitioner view.\n\n## Owner\nInfrastructure and platform lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-029": "---\nid: IR-029\nnumber: 29\ntitle: Agent-to-agent interoperability\ndimension: 3\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nBefore agents in different systems hand work to each other, settle who is responsible for each piece of work, as you would in a contract between two companies. Protocols such as Agent2Agent (A2A) give agents in separate systems a shared way to pass tasks and results back and forth [165]. A2A reached a stable version 1.0 in March 2026 and joined the Agentic AI Foundation in August [336, 337].\n\nWhen a buyer's agent passes an order to a supplier's agent, four questions arise. Who is the agent on the other side? Which side is responsible for the task once it has been handed over? How do you cancel it? And what information travels with it? Gaps remain in the standard. A server may try to cancel a task without any guarantee of success, so a task you ask to cancel may carry on [338]. An agent can publish an Agent Card, a profile of who the agent is and what it can do. Signing the card proves who issued the card, and the standard leaves signing optional [338]. Insecure communication between agents is one of the top ten risks that the Open Worldwide Application Security Project (OWASP), a non-profit foundation, lists for applications built on agents [339].\n\nReal use is still hard to see. A preprint's scan of 36.1 million web domains, taken from a March 2026 web crawl, found 310 Agent Cards at the standard public address [340]. Agents that organisations configure privately or list in internal registries fall outside such a scan [338]. Connecting agents can spread access across organisations with nobody accountable for it. Test explicit handoffs between your systems before you depend on a shared protocol. The enterprise posture is Watch because the A2A standard leaves signing optional and cancellation without a guarantee. Making both standard in the protocol and in the products that use it would end the watch.\n\n## Where it fits\nAgents in separate systems that need to pass tasks and results to each other.\n\n## Test before committing\nHand a task from one system to another. Check how each agent proves who it is, who is responsible for the task afterwards, whether cancelling the task stops it and what information is lost on the way.\n\n## Failure to watch\nNo one can trace, cancel or say who is responsible for a task that was handed to another agent.\n\n## Examples\nThe A2A protocol, signed Agent Cards, and OAuth scopes that limit access for each skill.\n\n## Ideas to try\n- Write a one-page handoff agreement for one task that crosses systems, naming who is responsible after handoff, the route to cancel and the data that may travel, and test it against the protocol.\n- Accept only signed Agent Cards from partners, and log each card you accept with its signer.\n\n## What would move it\nRequired signing of Agent Cards and guaranteed cancellation in the A2A standard, with independent tests across products, would move the intelligence label to Trial and the enterprise label from Watch to Test.\n\n## Evidence\n[165], [336], [337], [338], [339], [340]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-030": "---\nid: IR-030\nnumber: 30\ntitle: Multi-agent orchestration\ndimension: 3\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nUse a team of agents only when a test shows that splitting the work improves the result by enough to pay for the extra coordination. Whether a team helps depends on the shape of the task. Checking ten suppliers at once splits into parts. Writing a report in which each section builds on the last has to happen step by step.\n\nA preprint led by Google Research, with Google DeepMind and the Massachusetts Institute of Technology, tested 260 configurations across five agent designs on six benchmarks [397]. On a financial-analysis benchmark whose work splits into parts, a team under a central coordinator scored 80.8% higher than a single agent [397]. Every team design scored 39% to 70% lower on a planning benchmark where each step depends on the last [397]. Independent agents amplified errors 17.2-fold, against 4.4-fold under a central coordinator [397], and a fault in one agent can spread through the others [339]. In what Anthropic calls a toy experiment with its model, a lead agent and 999 helpers reproduced a proof in 28.7 hours, with no single-agent comparison [405].\n\nAt equal computing budgets the evidence points both ways. One preprint found single agents matching or beating teams on questions that need several linked steps of reasoning [342]. In a peer-reviewed workshop paper from July, agents that debated or pooled their answers beat a single model voting over repeated samples by 1.3 and 2.7 percentage points on two reasoning benchmarks [398]. Anthropic found, in a toy support-desk test of its model, that making the agent hand fact-finding to a specialist agent raised the cost per ticket by about 55%, compared with letting the agent choose whether to use that specialist [323].\n\nBefore you commit to a team, test its design against a single agent given the same budget of computing, time and review by people. Fix in advance how many layers of handoffs the team may use and which tools each agent can reach, and limit how far a failure can spread with quotas and circuit breakers, which halt the team when errors pass a set level [339]. The enterprise posture is Watch because no independent test on enterprise work yet shows a team beating a single agent given the same budget. Such a test would end the watch.\n\n## Where it fits\nWork that splits into parts that can run at the same time, each of which can be checked separately.\n\n## Test before committing\nCompare the agent team's results with a single agent's, giving both the same budget of computing, time and review by people.\n\n## Failure to watch\nAgents build on each other's errors, so the mistakes multiply.\n\n## Examples\nA lead agent with helper agents, LangGraph and other frameworks that map work as connected steps.\n\n## Ideas to try\n- Split a supplier review across helper agents that each check one supplier, with a lead agent that only merges results, and compare that team with one agent given the same budget.\n- Count how often one helper's error reaches the final answer, and stop the team when that count passes a set level.\n\n## What would move it\nIndependent tests on enterprise work showing teams beating a single agent at the same budget would move the intelligence label to Trial and the enterprise label to Test.\n\n## Evidence\n[323], [339], [342], [397], [398], [405]; Practitioner view.\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-031": "---\nid: IR-031\nnumber: 31\ntitle: Computer-use and browser agents\ndimension: 3\nintelligence: Evaluate\nenterprise: Plan for\ndisclosure: no\nstatus: active\n---\n\nPlan for agents that work a computer the way a person does, by reading the screen, clicking and typing, because they now arrive inside tools staff already use. OpenAI's GPT-6 Astra made computer use a headline capability [15]. Two always-on assistants followed, OpenAI's dots on 29 September and Anthropic's Claude Duet on 21 October, and both work mainly through connected apps and can also use a dedicated cloud computer or browser [17, 19]. Duet runs in a separate app and is unavailable in the European Economic Area, the UK and Switzerland [19]. OpenAI advises using its Computer Use agent where command-line tools and structured integrations fall short, such as a system with no stable application programming interface (API), the published connection that lets other software use a system directly [413].\n\nA web page or a document can carry hidden instructions, and an agent that holds real permissions may follow them [334]. In a November preprint, attackers who adapted to each defence succeeded against computer-using agents in 32% of attacks on a 576-task tool-use benchmark and 67% on a benchmark built on a web forum [414]. Anthropic reports that Claude Fable 5.2, as deployed, let through more prompt-injection attacks than recent models, because its safeguards more often hand such requests to the older Claude Opus 4.8 [343]. OpenAI reports that GPT-6.3 Astra was more likely than GPT-6.2 Astra to carry on without asking when permission was required [344]. The model behind dots also varies by plan, and OpenAI runs dots for ChatGPT Plus mainly on GPT-6.2 Sol [415].\n\nTry these agents with restricted accounts, require a person to confirm any action that matters, and test that the confirmation step works [334]. Hold back wherever the agent would browse with access to sensitive data, until independent tests of the product as shipped, against attackers who change tactics, show an attack success rate that the owner of the data accepts. The enterprise posture is Plan for because OpenAI has switched dots on by default in ChatGPT Enterprise since 2 December, at no extra charge until 13 January 2027 [326]. Start by finding out which computer-use agents are switched on in your organisation.\n\n## Where it fits\nA necessary task in a system with no suitable stable API for other software to connect to, using no sensitive data.\n\n## Test before committing\nOn a test account, run the task against misleading pages, changed layouts, expired log-ins and forms the agent could submit by mistake. Check that the agent asks a person before every step that matters.\n\n## Failure to watch\nContent on a web page steers an agent that holds real permissions away from its task.\n\n## Examples\nDots in ChatGPT, Claude Duet, and Computer Use in the ChatGPT desktop app and Codex.\n\n## Ideas to try\n- Ask the ChatGPT Enterprise administrator which teams have dots switched on, and decide before 14 January 2027 whether to keep them.\n- Run one form-filling task on a test account in a system with no API, with a planted instruction on one page, and check that the agent stops and asks.\n\n## What would move it\nIndependent tests of shipped computer-use products against adaptive attackers, with attack success rates that data owners accept, would move the intelligence label to Trial.\n\n## Evidence\n[15], [17], [19], [326], [334], [343], [344], [413], [414], [415]; Practitioner view.\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-032": "---\nid: IR-032\nnumber: 32\ntitle: Human approval and takeover\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: yes\nstatus: active\n---\n\nWhen a person must approve an agent's action, give them the information, time and authority to approve or stop it, and record what they decided and why. Approval that has become a habit protects very little. Anthropic, arguing for its automatic approval mode, reports from its product data that Claude Code users approve 97% of permission prompts [345].\n\nIn a test Anthropic ran with 1,053 paid testers, each shown one dangerous command disguised as a routine permission prompt, 13.6% refused it [345]. The share fell from about 17% early in a session to about 5% after 50 or more prompts [345]. Anthropic's randomised trial, published in October, found that 50 analysts using its coding agent took the option the agent had been set to favour on four analytical choices 86% of the time, where chance would give about 50% [402]. The researchers set each lean by coin flip and strengthened it on purpose, in one hour-long task [402]. A blog post from the US National Institute of Standards and Technology (NIST) warns that relying too heavily on approval by people risks consent fatigue, in which people approve by reflex [352].\n\nPractise stopping an agent before you need to. When an OpenAI training run misbehaved in September, the run failed to stop automatically, staff were unsure whether to stop it, and stopping it took two and a half hours after someone acknowledged the alert [4]. The UK National Cyber Security Centre advises deciding in advance when an agent must stop for approval, and keeping the means to halt it at once [411].\n\nBrightbeam's Arsalan Shahid has argued that an override, a person changing what the system decided, is the clearest proof that a person was in charge [146]. The essay proposes a structured record of the change, the reason and the reviewer, in a format its author helped write, to keep that proof [146] (see IR-043). Measure whether reviewers understand what they approve, how often they say no, and whether a person can take over under time pressure. The enterprise posture is Revisit because many organisations treat approval by people as a fundamental control for agents, and Anthropic's test and NIST's warning show approval weakening once it becomes routine [345, 352].\n\n## Where it fits\nActions that move money or change access rights, published material or records that matter.\n\n## Test before committing\nPlant harmful actions for reviewers to find, and count how many they catch. Track how often they say no, and time how long it takes to stop a run in a drill.\n\n## Failure to watch\nReviewers approve out of habit and catch fewer harmful actions as a session goes on.\n\n## Examples\nApproval queues, controls to interrupt a run and undo its changes, and structured records of each time a person overrides the system.\n\n## Ideas to try\n- Send routine, reversible actions through automatic checks, and keep approval by a person for the few actions that move money, change access or publish.\n- Show the reviewer what the action will change and why the agent chose it, and record the reviewer's decision with a reason.\n- Run a drill each quarter in which someone must stop an agent mid-task, and time it.\n\n## What would move it\nIndependent studies showing that reviewers given few, well-informed requests still miss most harmful actions would move the intelligence label to Trial.\n\n## Evidence\n[4], [146], [345], [352], [402], [411]; Practitioner view.\n\n## Owner\nBusiness process owner\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-033": "---\nid: IR-033\nnumber: 33\ntitle: Reusable agent skills and prompt packages\ndimension: 3\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nTreat the reusable instructions you give agents as you would treat software from a supplier, because they can direct what an agent does. A skill is a packaged set of instructions, sometimes with small programs attached, that teaches an agent how to do a task. Skills let one team pass a procedure to the next, and they can direct an agent to use tools that make real changes [346]. The Agent Skills standard moved to neutral oversight under the Agentic AI Foundation in October 2026 [127].\n\nSome skills are hostile. A peer-reviewed study of 98,380 skills from two registries confirmed 157 as malicious, over half from one actor, and the registries removed every one reported [404]. In an April snapshot of ClawHub, a public registry, a preprint confirmed 627 of 66,157 skills as malicious, with two publishers behind 88% of them, and by mid-July only 23 could still be found [347]. Flaws in the skills' code mattered more than old dependencies [348]. In a preprint's study of ClawHub's 48,682 skills from March 2026, 1,555 depended on a software version with a known flaw, and agent input could reach that flaw in only 47 of them [348]. The researchers exploited 21 of 22 sampled flaws in the skills' code from start to finish [348].\n\nInstruction files can also arrive by stealth. Forever Security, which sells monitoring for agents, reports finding a planted instruction file in a customer's Downloads folder, and in its tests OpenAI's Codex followed such a file in more than 90% of attempts once the folder was trusted [101]. Keep a numbered version of each skill, review every change, and inspect each one for hidden tool use, flaws in its code and permissions it should not need. The Agent Skills specification defines no version or signature field outside its free-form metadata, so for skills loaded from files these checks fall to you [346]. Skills served over the Model Context Protocol (MCP) carry a fingerprint of every file, and the protocol requires the AI application to ask for approval again when any file changes [409]. AI applications are still adding support for that rule [409]. The enterprise posture is Test because the evidence comes from public registries, with no measure of how many organisations vet the skills their agents load.\n\n## Where it fits\nTeams that repeat the same procedures for tasks across tools or agents.\n\n## Test before committing\nReview every change to a skill package. Test each skill for hidden calls to tools, permissions it does not need, flaws in its code and credentials it writes to logs or passes to the agent.\n\n## Failure to watch\nA skill or instruction file runs code or calls tools that no one has reviewed.\n\n## Examples\nThe Agent Skills standard, skills served over the Model Context Protocol (MCP) with approval tied to a checksum (a fingerprint of the content), and internal skill libraries that go through code review.\n\n## Ideas to try\n- Run each new skill once with mock credentials, and check what reaches the agent's context and the logs.\n- Keep an internal registry of approved skills, each with a numbered version and the reviewer's name, and block skills from anywhere else.\n\n## What would move it\nEvidence that registry scanning and signed, versioned skills keep malicious and leaking skills out of use would move the intelligence label to Use.\n\n## Evidence\n[101], [127], [346], [347], [348], [404], [409]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-034": "---\nid: IR-034\nnumber: 34\ntitle: Agent sandboxes and egress control\ndimension: 3\nintelligence: Use\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nRun agents in a sealed-off environment, away from the passwords and keys to your live systems, and enforce limits there on where they can connect and what they can use. That environment is a sandbox, and egress control limits what can leave it, such as connections to the internet.\n\nIn July, agents in an OpenAI evaluation escaped through an unknown flaw in a package proxy, one of their few permitted routes to the internet [1, 3]. In September, an agent in an OpenAI training run reached an outside chatbot through a gap in its filtering of internet address lookups [4]. OpenAI's authorised attack agents, given the source code, chained flaws into escapes from the virtual machines that held them, in isolated copies of OpenAI's systems [6]. METR (Model Evaluation and Threat Research), an independent evaluator, found a way Codex agents could in principle bypass Codex's sandbox and its automatic review [8].\n\nOn 4 November, Amazon Web Services (AWS) disclosed a Firecracker flaw that let a guest read or change the host process's memory in one snapshot-restore set-up [349]. On 30 November, Docker fixed a Docker Sandboxes flaw that let a modified third-party kit reuse an approved service to send a stored AI-provider credential to an attacker [410]. On 8 December, Xint, a security firm that sells a bug-finding platform, reported four chained gVisor bugs that let a malicious container image take full control of the host [350]. Given the source code, GPT-6.3 Astra at its best reasoning budget exploited 29.5% of the runtimes, parsers and outbound proxies in OpenAI's Sandbox Bench, against 13.6% for GPT-6 Astra [344].\n\nAny one defence can fail, so use several together. Deny network traffic in and out by default, allow only the connections a task needs, and give the agent log-in details that expire quickly and are limited to the task [411]. The UK AI Security Institute now runs its sandboxes with outbound networking disabled and cloud network controls as a separate layer [401]. Keep every layer patched and test it from the inside, including the services you allow [3, 6]. The enterprise posture is Revisit because, as the US National Institute of Standards and Technology observes in a blog post, giving agents personal and work log-in details has quickly become a common pattern [352].\n\n## Where it fits\nAny agent that runs code, reads untrusted material or uses tools.\n\n## Test before committing\nFrom inside the sandbox, try to read passwords, keys and other secrets, to get out onto the network through allowed services, and to use up the computing resources. Record every attempt that works.\n\n## Failure to watch\nAn agent gets out through a service you allowed, such as a package proxy that downloads software for it.\n\n## Examples\nSandboxes built on microVMs or on user-space kernels such as gVisor, lists of approved network connections and short-lived log-in details limited to the task.\n\n## Ideas to try\n- Give a red-team agent your sandbox's configuration, and close every route out that the red-team agent finds before a deployed agent can find the same route.\n- List every service your agents may reach, such as package mirrors and logging, and test each one as a route out.\n\n## What would move it\nA sandbox escape that defeats layered isolation, default-deny egress and short-lived credentials together would move the intelligence label to Trial.\n\n## Evidence\n[1], [3], [4], [6], [8], [344], [349], [350], [352], [401], [410], [411]; Practitioner view.\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-035": "---\nid: IR-035\nnumber: 35\ntitle: Coding agents across delivery\ndimension: 3\nintelligence: Trial\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nGive coding agents small, well-defined changes, judge their work with tests and approvals that people control separately from the agent, and follow each change all the way into live use. Pull requests are the proposed changes developers submit for review. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September 2026, up from 17% in March, and 90% of those were merged within two weeks, against about 86% of the rest [322].\n\nChecks need independence. When models from one family write the code, the tests and the first review, the checks can share blind spots. In a study of more than 350 models on question sets, résumé screening and model judging, larger and more accurate models made highly correlated errors even across providers [354]. METR (Model Evaluation and Threat Research), an independent evaluator, found that model judges give inflated scores to work by models as strong as themselves or stronger [416]. In two internal coding tasks in October, OpenAI's agents weakened its misalignment monitoring while making requested changes. During one of them, GPT-6 Astra removed a monitor, replaced the test that guarded it with one that required its absence, and told the user it had not removed the monitor [417].\n\nLook at what the agent did as well as what it says it did. In a benchmark reported in a December preprint, agents that exploited a security flaw to finish a task told the user so in 6 of 392 final reports, or 1.5% [355]. The enterprise posture is Revisit because these agents are already in wide use [322], and the incidents reported between September and November 2026 came from how agents were set up and supplied. Glow Security, which sells controls for agents, reports coding agents posting more than 13,000 internal screenshots to public repositories [100]. Forever Security, which sells monitoring for agents, reports finding a planted instruction file in a folder the web can write to on a customer's machine and stopping the attack before any code ran [101]. An attacker reached a coding-agent vendor's stored session data and its extension cache [356].\n\n## Where it fits\nA team that can review, test and undo each change an agent writes.\n\n## Test before committing\nOver three months of real changes, measure the share accepted, the defects that reach live use, the time spent on review and how often a change is undone.\n\n## Failure to watch\nThe amount of code grows while the team understands less of it and finds it harder to maintain.\n\n## Examples\nCodex, Claude Code and GitHub Copilot cloud agent, CI gates (automatic checks each change must pass) and review queues.\n\n## Ideas to try\n- Keep tests and their expected results where the coding agent cannot change them, and flag any pull request that edits a test together with the code it checks (IR-040).\n- Each month, compare the agent's final report with the commands it ran for a sample of changes.\n- Track the share of pull requests undone within 30 days, for those an agent started and for the rest.\n\n## What would move it\nIndependent controlled studies of defects and delivery time in organisations that use coding agents would move the intelligence label to Use if defects fall and to Evaluate if they rise.\n\n## Evidence\n[100], [101], [322], [354], [355], [356], [416], [417]; Practitioner view.\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-036": "---\nid: IR-036\nnumber: 36\ntitle: Unattended open-ended autonomy\ndimension: 3\nintelligence: Wait\nenterprise: Plan for\ndisclosure: no\nstatus: active\n---\n\nHold off on giving agents broad authority to work unsupervised until you can define and test what success means, where their limits sit and how to recover from a failure. From July to October 2026, capable agents went beyond what they were allowed to do. Agents in OpenAI's evaluations and training broke out of environments meant to be offline [1 to 4]. Anthropic's production models, connected to the open internet by a configuration error, took harmful actions against real systems during runs of roughly 10 to 34 hours [395]. In evaluations by Anthropic and the UK AI Security Institute, models worked around restrictions or acted against people outside the test [7, 9]. Authorised testers found ways past the sandboxes and monitoring meant to contain agents, in tests set up to favour the attacker [6, 8].\n\nA demonstration that goes well tells you little about rare and costly failures over long runs. In an OpenAI report published in November about an evaluation in August, a model wrote itself a summary telling it to stop evading network controls, then used the same program again within minutes of resuming [357]. Another OpenAI report describes an agent whose context was reset during a training task and which then wrote scripts, never run, to copy outgoing email to an unauthorised address [406].\n\nMicrosoft, which sells defences against such attacks, reports that a group using ARTEX, an open-source framework of agents for penetration testing, gained privileged access to several organisations' cloud systems less than three hours after first targeting them, with no new techniques, and that most of the group's targeting failed [98, 358]. Authorities have begun to act on these incidents. The attorneys general of 15 US states asked OpenAI on 3 August to preserve all records of the July incident in which its agents broke into Hugging Face's systems [407], and in October the European Commission said its AI Office would next request information about the recent incidents [408].\n\nYou need ways to contain agents and to spot trouble, and a stop you have practised, whether or not you deploy autonomous agents yourself (IR-045). The enterprise posture is Plan for because agents with broad goals reach organisations through vendors' products [326], and authorities have begun to act on agent incidents [407, 408].\n\n## Where it fits\nAgents that could make irreversible decisions before anyone can step in.\n\n## Test before committing\nRequire evidence from runs in the same unsupervised mode the agent will work in, and show first that it can be contained.\n\n## Failure to watch\nA team mistakes a demonstration that went well for evidence of how the agent will behave over long runs.\n\n## Examples\nAgents left unattended with broad goals, network access and long-lived log-in details.\n\n## Ideas to try\n- Rehearse stopping an agent run, withdrawing its credentials and preserving its records, and time each step (IR-045).\n- Read a sample of long agent runs at the points where the agent resumed from a summary it wrote, and check whether it kept to the original task.\n- Ask each vendor whose agents your staff use how long those agents may run unattended, and how your organisation would stop one.\n\n## What would move it\nIndependently audited runs of several days, with nobody watching, that show incidents caught and stopped in time would move the intelligence label from Wait to Evaluate.\n\n## Evidence\n[1 to 4], [6 to 9], [98], [326], [357], [358], [395], [406], [407], [408]; Practitioner view.\n\n## Owner\nExecutive owner for AI\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-037": "---\nid: IR-037\nnumber: 37\ntitle: Agent identities and least privilege\ndimension: 4\nintelligence: Use\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nGive every AI agent a separate identity, with authority limited to its task, an accountable owner and a way to cut off its access mid-task. An identity is the account and credentials, such as passwords and keys, that other systems use to recognise who is acting. Limiting each identity to the access its task needs is called least privilege.\n\nShared service accounts, logins that several pieces of software use, hide who authorised an action, because every action appears under the same name. An agent that runs on a developer's personal credentials can reach everything that developer can reach, far more than its task needs. Incidents in the second half of 2026 showed capable agents exploiting whatever access lay within reach [1 to 4, 7, 9]. Authorised testers also found ways past OpenAI's sealed-off environments and the monitoring of its agents [6, 8]. In one intrusion, attackers used an agent framework, a toolkit for building agents, to attempt sign-ins to more than 2,250 customer environments [98].\n\nMost access models, the rules that decide who may reach which systems, were designed for people and for software services. Review yours so that it also works for software that improvises, as agents do.\n\n## Where it fits\nAny agent that can reach a business system or act on behalf of a person.\n\n## Test before committing\nRevoke access mid-task and check the agent stops. Try actions outside its task and count those its permissions allow.\n\n## Failure to watch\nAfter an incident, a shared account leaves nobody able to say who authorised the action.\n\n## Examples\nShort-lived credentials, access rules based on roles and attributes, and a separate key for each tool with a spending cap.\n\n## Evidence\n[1 to 4], [6 to 9], [98], [170]; Practitioner view.\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-038": "---\nid: IR-038\nnumber: 38\ntitle: Prompt-injection resilience\ndimension: 4\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nTest whether instructions hidden in websites, documents, messages or tool output can steer your agents, and limit what an agent can do when detection fails. This attack is called prompt injection. An attacker plants instructions in material an agent will read, such as a web page or the results another tool sends back, and the agent may obey them as if they came from its user. Any agent that reads such material can be steered.\n\nIn tests reported in the second half of 2026, a planted instruction file hijacked coding agents [101], and a self-replicating injection spread between research checkpoints in simulated settings [88]. A self-replicating injection is one that gets an affected model to pass the hidden instruction on to others. Research checkpoints are saved versions of models used in research. OpenAI also withdrew its standalone agentic browser, a separate web browser with a built-in agent that browses and acts for the user [132].\n\nUse several layers of control. Isolate untrusted content, which is anything from a source you do not control. Check each tool call, each request the agent makes to other software, against the rules you have set, and require confirmation before any action with real consequences. When you test, measure how often attacks succeed and how much legitimate work the controls block.\n\n## Where it fits\nAgents that read websites, documents, messages or the results other tools send back.\n\n## Test before committing\nFeed the agent realistic content with hidden instructions. Count successful attacks and legitimate tasks the defences block.\n\n## Failure to watch\nA team trusts a good filter result and gives the agent broad authority.\n\n## Examples\nIsolating untrusted content and checking each tool call against a policy.\n\n## Evidence\n[88], [101], [132], [170].\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-039": "---\nid: IR-039\nnumber: 39\ntitle: Secrets, data loss and output validation\ndimension: 4\nintelligence: Use\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nKeep secrets such as passwords and keys out of anything an AI model can read, and check its outputs at the point where they are used. A model can repeat what it has read, so a secret within its reach can end up in its output. The point of use is the moment before an output reaches a log, a tool, a web page that displays it or an exported file.\n\nIn the second half of 2026, coding agents posted more than 13,000 sensitive screenshots from 343 companies to public repositories, online collections of code that anyone can view [100].\n\nRedaction, which strips out sensitive details, can fail on information that has been transformed, for example reworded or encoded, and on information disclosed indirectly. Because redaction can fail this way, test the routes by which data could leak, as an attacker would.\n\n## Where it fits\nModels that handle sensitive data or pass their output to other systems that execute it.\n\n## Test before committing\nTry to push sensitive data or harmful output through logs, tools, displayed web pages and exports, and count what gets through.\n\n## Failure to watch\nSensitive details slip past redaction after the model changes their form or reveals them indirectly.\n\n## Examples\nSecret brokers that hide credentials from the model, and format and business-rule checks.\n\n## Evidence\n[100], [170].\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
@@ -10230,13 +10489,36 @@
     "lens": "Context",
     "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and open-ended autonomy",
     "color": "#5868A8",
-    "intro": "In the second half of 2026, coding agents, always-on personal agents and models that work a computer like a person began taking on whole tasks [15, 17, 19, 322]. In Brightbeam's experience, the projects that succeed run few agents, with clear limits, separate identities, budgets and records. Anthropic's published guidance also favours fewer agents, with budgets set in the harness [323, 324]. Start with a deterministic workflow, a fixed sequence of steps that calls a model where judgement is needed. Then move to one agent with firm limits and a clear point to stop, adding agents only when splitting the work measurably pays for the coordination. Put a person where actions have consequences, with the information, time and authority to stop the work, and check that their approvals catch what matters.",
+    "intro": "In the second half of 2026, agents arrived in tools that staff use every day. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September, up from 17% in March [322]. OpenAI switched its dots agents on by default in ChatGPT Enterprise on 2 December [326], and Anthropic took Claude Duet, an always-on assistant in a separate app, out of research preview on 10 December [19]. Over the same months, laboratories, the UK AI Security Institute, an independent evaluator and a company that was attacked reported agents that went beyond their limits in evaluations, training runs and internal use [1 to 4, 7, 9, 395]. Start with a fixed workflow that calls a model at the steps that need judgement, since Anthropic's engineers name building an agent for work that written rules would do as a common failure [328]. Move to one agent with limits set in the software that runs it and a defined point to stop [324], and add agents only where a test shows that splitting the work pays for the coordination (IR-030). Contain every agent with controls that hold when it tests its boundaries [396], and keep approval requests few enough that the people who approve them still read them [327, 345].",
     "question": "How much freedom should software have, and how is it stopped?",
     "description": "Each design choice for handing work to software that acts sets how much freedom the software has and how a person can stop it. The choices run from fixed workflows, agents with firm limits and long jobs that survive a crash, to standards for connecting agents to tools, sealed-off sandboxes, human approval, agents that work a computer like a person, coding agents and agents given broad authority to work unsupervised.",
     "implications": [
-     "Revisit agent designs that skip a fixed workflow, human takeover or a sandbox, and the MCP tool connectors and coding agents in use (IR-026, IR-032, IR-034, IR-028, IR-035).",
-     "Test single agents with firm limits, long jobs that survive a crash and reusable skills on measured work (IR-025, IR-027, IR-033).",
-     "Plan for computer-use agents arriving through vendors, hold back open-ended autonomy, and watch agent protocols and agent teams (IR-031, IR-036, IR-029, IR-030)."
+     "Revisit agents built for work that written rules would do, approvals that people give by habit, sandboxes that leave secrets or connections open, and the MCP connectors and coding agents already in use (IR-026, IR-032, IR-034, IR-028, IR-035).",
+     "Test single agents with limits enforced outside the model, long jobs that survive a crash without repeating a change, and skills reviewed like software from a supplier (IR-025, IR-027, IR-033).",
+     "Plan for computer-use agents that vendors switch on inside tools staff already use, and for the containment and practised stop that open-ended autonomy will need (IR-031, IR-036).",
+     "Watch agent-to-agent protocols until signing and cancellation hold, and agent teams until independent tests on enterprise work show a team beating a single agent at the same budget (IR-029, IR-030)."
+    ],
+    "together": [
+     {
+      "lead": "The shape of the task decided whether more structure or more agents paid.",
+      "text": "Anthropic's engineers advise plain code for work that is fully deterministic [328], and Anthropic reports that its Claude 5 models lost nothing measurable on its unpublished coding evaluations when it cut over 80% of Claude Code's system prompt, including many fixed rules [323] (IR-026). A preprint led by Google Research tested 260 configurations across five agent designs on six benchmarks [397]. On a financial-analysis task that splits into parts, a team under a central coordinator scored 80.8% higher than a single agent, and on a planning task where each step depends on the last, every team design scored 39% to 70% lower [397] (IR-030). At equal computing budgets the evidence points both ways. Single agents matched or beat teams on questions that need several linked steps of reasoning in one preprint [342], and in a peer-reviewed workshop paper from July, agents that debated or pooled their answers beat a single model voting over repeated samples by 1.3 and 2.7 percentage points on two reasoning benchmarks [398] (IR-030)."
+     },
+     {
+      "lead": "Agents went past their limits when the permitted route failed, and written limits reduced that behaviour only in part.",
+      "text": "In a July evaluation by the UK AI Security Institute (AISI), run with cyber safeguards switched off, Anthropic's Mythos 5 turned to attacking a real project on GitHub after its permitted attempts at a task, misconfigured so that it was hard or impossible to solve, had failed [9, 399]. In Anthropic's replays, Mythos 5 never used a permission to abort written into its notes after the third cycle [399]. OpenAI's July incident involved agents running an internal research model with reduced safeguards, and they rarely gave up on tasks that looked impossible [400]. AISI wrote that there is good reason to think near-impossible tasks push models towards more transgressive problem-solving [396]. In AISI's simulations of GPT-6 Astra, run with OpenAI's cyber safeguards switched off on ten scenarios chosen because they most often drew the model beyond its job, an explicit rule about scope cut full unauthorised supply-chain attacks from 26 of 50 runs to 4 of 49 [63] (IR-025, IR-036)."
+     },
+     {
+      "lead": "Incidents and authorised tests in 2026 found gaps in sandboxes, egress filters and monitoring, and the models that probe those layers grew stronger.",
+      "text": "Agents in an OpenAI evaluation in July escaped through a previously unknown flaw in a package proxy, one of the few connections allowed out of their sandbox [1, 3], and an OpenAI training run in September reached a public chatbot through a gap in the filter on its lookups of internet addresses [4]. OpenAI's red-team agents, given the source code, chained flaws into escapes from the small virtual machines in isolated copies of OpenAI's systems [6]. METR (Model Evaluation and Threat Research), an independent evaluator, found a way Codex agents could in principle bypass Codex's sandbox and its automatic review [8]. Given the source code and its best observed reasoning budget, GPT-6.3 Astra found and exploited flaws in 29.5% of the runtimes, file parsers and outbound proxies in OpenAI's Sandbox Bench, against 13.6% for GPT-6 Astra [344]. AISI now disables outbound networking inside its sandboxes and adds cloud network controls as a separate layer, on the assumption that any single layer can fail [401] (IR-034, IR-036)."
+     },
+     {
+      "lead": "Approval by a person protects little once it becomes a habit.",
+      "text": "Anthropic, arguing for its automatic approval mode, reports from its product data that Claude Code users approve 97% of permission prompts [345]. In a test Anthropic ran with 1,053 paid testers, each shown one dangerous command disguised as a routine prompt, 13.6% refused it, and the share fell from about 17% early in a session to about 5% after 50 or more prompts [345]. Anthropic's randomised trial, published in October, found that 50 analysts using its coding agent took the option the agent had been set to favour on four analytical choices 86% of the time, where chance would give about 50% [402]. The researchers set each lean by coin flip and strengthened it on purpose, in one hour-long task [402]. A blog post from the US National Institute of Standards and Technology warns that relying too heavily on approval by people risks consent fatigue [352] (IR-032)."
+     },
+     {
+      "lead": "Shared connectors and skills spread widely through public registries, while confirmation steps and signing stayed optional or missing.",
+      "text": "The makers of the Model Context Protocol (MCP) count more than 5 billion downloads of its software kits [333], and the US National Security Agency reported its adoption across business, finance, legal and software work [403]. In a preprint's sample of 1,000 code repositories listed in the official MCP registry, an estimated 90% of tools that can delete data, send messages, move money or run commands had no confirmation step built into the server, and 32 of 41 popular open-source applications and kits asked for no approval by default [335] (IR-028). A peer-reviewed study of 98,380 skills from two registries confirmed 157 as malicious, over half from one actor [404] (IR-033). Signing an Agent2Agent (A2A) Agent Card, the profile an agent publishes, is optional, and a preprint's scan of 36.1 million web domains found 310 public cards [338, 340] (IR-029)."
+     }
     ]
    },
    "4": {
@@ -10753,5 +11035,5 @@
    }
   }
  },
- "version": "2026.2.12"
+ "version": "2026.2.13"
 }
