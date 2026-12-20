@@ -1,12 +1,12 @@
 # The Intelligence Radar MCP server
 
-![The Intelligence Radar, H2 2026: 108 entries on one radar, placed by readiness and coloured by dimension](https://raw.githubusercontent.com/BrightbeamAI/Intelligence-Radar-Contributions/main/assets/radar-wide.png)
+![The Intelligence Radar, H2 2026: every entry on one radar, placed by readiness and coloured by dimension](https://raw.githubusercontent.com/BrightbeamAI/Intelligence-Radar-Contributions/main/assets/radar-wide.png)
 
 [The Intelligence Radar](https://theintelligenceradar.com/) is a community-driven radar for technical leaders. This server brings it into your AI assistant for three things:
 
 | | What you can do | Who |
 |---|---|---|
-| **Read** | Search the 108 entries in nine dimensions, read the evidence, check a plan or roadmap against them, read the sector lens and see the interactive radar | Anyone. Runs on your computer, with no network needed |
+| **Read** | Search the entries in nine dimensions, read the evidence, check a plan or roadmap against them, read the sector lens and see the interactive radar | Anyone. Runs on your computer, with no network needed |
 | **Contribute** | Send a review of an entry, a correction, evidence, a label change or a new entry, checked against the current edition and shown to you before anything is sent | Anyone, after signing in with GitHub from the conversation |
 | **Decide** | See the contributions waiting for you, read each one beside the entry's current text, and approve, edit, ask for changes or decline, with your reason | Specialist reviewers and editors |
 

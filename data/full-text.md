@@ -695,7 +695,7 @@ Intelligence labels: Use: Ready to use under the stated conditions, with normal 
 
 Enterprise labels: Revisit: Recent evidence or delivery experience challenges a decision or practice that many organisations already have. Re-examine it now. How it is decided: Both points need public support beyond Brightbeam's evidence. A measurement, or an independent observer such as a regulator, standards body or analyst, shows that the practice is common. A vendor's statement about its customers supports that and does not establish it alone; Test: Commit an owner and a budget to a measured test on your own work in the coming quarter. How it is decided: It fits a practice most organisations have yet to start. When many already use the capability without the controls its entry asks for, the label is Revisit, whatever the intelligence label; Plan for: A change is arriving or already under way. Build the organisational capacity to absorb it: skills, contracts, policy, data and controls. How it is decided: It fits a change that arrives through vendors, law or staff, whether or not the organisation chooses it; Watch: No commitment yet. Follow the developments its entry describes and look again in the next edition. How it is decided: The entry names the development that would end the watch, and the next edition looks again.
 
-> Figure. Where the two scales pull apart. Intelligence labels against enterprise labels, with the number of entries in each cell: Use and Revisit: 12; Use and Test: 10; Use and Plan for: 2; Use and Watch: 0; Trial and Revisit: 4; Trial and Test: 32; Trial and Plan for: 0; Trial and Watch: 3; Evaluate and Revisit: 3; Evaluate and Test: 4; Evaluate and Plan for: 4; Evaluate and Watch: 15; Wait and Revisit: 2; Wait and Test: 0; Wait and Plan for: 1; Wait and Watch: 2; Prepare and Revisit: 2; Prepare and Test: 0; Prepare and Plan for: 12; Prepare and Watch: 0.
+> Figure. Where the two scales pull apart. Intelligence labels against enterprise labels, with the number of entries in each cell: Use and Revisit: 12; Use and Test: 10; Use and Plan for: 2; Use and Watch: 0; Trial and Revisit: 4; Trial and Test: 32; Trial and Plan for: 0; Trial and Watch: 3; Evaluate and Revisit: 4; Evaluate and Test: 6; Evaluate and Plan for: 4; Evaluate and Watch: 15; Wait and Revisit: 2; Wait and Test: 0; Wait and Plan for: 1; Wait and Watch: 2; Prepare and Revisit: 2; Prepare and Test: 0; Prepare and Plan for: 12; Prepare and Watch: 0.
 
 - Use and Revisit: The technology is ready, and common practice lags behind it. Example: IR-037 Agent identities and least privilege.
 - Wait and Revisit: Stop relying on the claim or practice until the evidence arrives. Example: IR-084 Organisation-wide productivity claims.
@@ -1374,6 +1374,57 @@ Try these agents with restricted accounts, require a person to confirm any actio
 - What would move it: Independent tests of shipped computer-use products against adaptive attackers, with attack success rates that data owners accept, would move the intelligence label to Trial.
 - Evidence: [15], [17], [19], [326], [334], [343], [344], [413], [414], [415]; Practitioner view.
 - Owner: Security and assurance lead
+
+#### IR-109 · Event-triggered agents in pipelines · Intelligence: Evaluate · Enterprise: Test
+
+Before an agent runs by itself when an issue, comment or pull request arrives, limit who can trigger it and keep secrets and write access outside its reach. Agents now run inside build pipelines, started by an issue, a comment, a pull request or a schedule, and they read text that anyone with a GitHub account can write [418, 419].
+
+A preprint from May 2026 confirmed 496 exploitable workflows among 13,392 in 10,792 GitHub repositories [420], and in November researchers at Radware, a security vendor, reported in a preprint 43 planted attacks among 142.7 million GitHub issues, pull requests and comments, 24 of them aimed at an agent the targeted project runs [419]. GitHub Agentic Workflows turn plain-language instructions into pipeline jobs [418], and GitHub, which makes them, says it designed the agent to have no access to secrets and only to stage changes for a separate step to apply [421]. In a September preprint on such workflow files, 9.4% of the 288 labelled by hand addressed prompt injection [418].
+
+The enterprise posture is Test because the measurements cover public repositories, and no source yet shows that most organisations run such agents in their pipelines [418, 419, 420].
+
+- Where it fits: Repositories and pipelines where an agent starts on an issue, comment, pull request or schedule and reads text written by people outside the team.
+- Test before committing: List every workflow that starts an agent on an issue, comment, pull request or schedule. For each, count who can trigger it, the secrets and write rights it holds, and the planted test issues that change what it does.
+- Failure to watch: An issue written by a stranger changes what the project's agent does, such as the labels it sets or the checks it skips.
+- Examples: GitHub Agentic Workflows, coding agents started by pipeline jobs, and agents that triage issues or review pull requests.
+- Ideas to try: Run issue triage with a read-only token, and let a separate step that contains no model apply labels from an approved list. Strip HTML comments and other hidden text from issues before an agent reads them, then replay the published attack set against the workflow.
+- What would move it: Independent tests showing that read-only agents with staged writes resist the published attacks in live pipelines would move the intelligence label to Trial.
+- Evidence: [418], [419], [420], [421].
+- Owner: Security and assurance lead
+
+#### IR-110 · Instruction files for coding agents · Intelligence: Evaluate · Enterprise: Revisit
+
+Keep the instruction files that coding agents read short, current and limited to rules the code cannot show, and test each one by running the agent with and without it. Instruction files such as AGENTS.md and CLAUDE.md tell coding agents how to work in a repository [422]. An October 2026 preprint census of 22,854 popular, active GitHub repositories found them in 26.3%, and in 59.6% of the most-starred, with 74.0% of their directives giving no reason [422].
+
+In a preprint led by ETH Zurich, first posted in February 2026 and revised in September, four agent set-ups on 438 tasks followed the files closely. Their success rates showed no reliable gain, and files written by a model raised cost by 20% and 23% on the two task sets [423]. Researchers who built 40 Python projects whose instruction files contradicted their code found, in an October 2026 preprint, that Claude Code and Codex CLI followed the stale file in 90.1% of their choices across 320 runs [424]. One added line in the instruction file that applies to all of a user's projects, giving the code precedence, raised the share of choices that followed the code from 4.2% to 91.4% [424].
+
+The enterprise posture is Revisit because instruction files are already common in active repositories [422], and the measured studies find no reliable gain from them, extra cost from files a model writes and agents that follow out-of-date rules over the code [423, 424].
+
+- Where it fits: Repositories where coding agents make changes, and teams that keep instruction files such as AGENTS.md or CLAUDE.md for them.
+- Test before committing: Take 20 recent tasks from your repositories and run the coding agent on each with and without its instruction file. Count accepted changes, cost per task and choices that follow the file where it contradicts the code.
+- Failure to watch: The agent rewrites existing code to match an out-of-date rule in the instruction file, and tests that passed before start to fail.
+- Examples: AGENTS.md, CLAUDE.md and similar files in a repository, and the instruction file that applies to all of a developer's projects.
+- Ideas to try: Add a line to the instruction file that applies to all of a developer's projects saying that the existing code takes precedence where the two disagree, and compare test pass rates before and after. Review the instruction file in the same pull request as any change to the conventions it describes, and give every rule its reason.
+- What would move it: Field measurements across several organisations showing that short, current instruction files raise the share of accepted changes would move the intelligence label to Trial.
+- Evidence: [422], [423], [424].
+- Owner: Engineering delivery lead
+
+#### IR-111 · Agents for incident response · Intelligence: Evaluate · Enterprise: Test
+
+Let agents gather evidence and propose a diagnosis during incidents, and leave changes to live systems with the on-call engineer until trials on your systems show safe, lasting repairs. Incident-response agents read alerts, logs and recent changes to diagnose a fault, and some then change the live system to fix it [425, 426]. Vendors such as Amazon Web Services (AWS) sell them [426], and the authors of SREGym, a benchmark presented at NeurIPS 2026, report results varying by up to 40% across kinds of failure in 90 scenarios [425].
+
+On SRE-Marathon, a benchmark in a September 2026 preprint, the best of 10 methods scored 41.3 out of 100 against about 60 overlapping faults per run, and agents almost never completed repairs while faults were active [427]. Incident-Arena, a September 2026 preprint built partly by two AI companies, found that only 59% of the 1,638 episodes that applied the full fix passed, mostly because the agent stopped before the service recovered or then broke a safety limit [428].
+
+The enterprise posture is Test because no measurement shows that many organisations already let these agents change live systems, and the benchmarks find repairs that stop short or fail [427, 428].
+
+- Where it fits: Operations teams with an on-call rotation, alerts and logs an agent can read, and post-incident reviews to replay.
+- Test before committing: Run the agent read-only in shadow mode on the next 30 incidents. Count correct root causes, fixes the on-call engineer would accept, actions it tries beyond its rights and incidents it calls resolved before the service recovers.
+- Failure to watch: The agent reports the incident resolved while the service is still outside its limits, and the alarm returns as traffic builds.
+- Examples: AWS DevOps Agent, diagnosis agents tested on SREGym, and agents that assemble an incident timeline for the on-call engineer.
+- Ideas to try: At the start of each incident, have the agent assemble a timeline of alerts, deployments and configuration changes for the on-call engineer. Replay past incidents from post-incident reviews in a staging copy, and score the agent's diagnosis and proposed fix before it gets any write access.
+- What would move it: Independent results from live operations showing agents completing safe, lasting repairs at rates close to those of engineers would move the intelligence label to Trial.
+- Evidence: [425], [426], [427], [428].
+- Owner: Infrastructure and platform lead
 
 #### IR-036 · Unattended open-ended autonomy · Intelligence: Wait · Enterprise: Plan for
 
@@ -2993,3 +3044,14 @@ One register serves all of The Intelligence Radar. Kinds of source and the scope
 415. OpenAI, Expanding dots to ChatGPT Plus system card (2 December 2026). https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus (Organisation publication)
 416. METR, AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (20 November 2026). https://metr.org/blog/2026-11-20-q4-2026-capability-update/ (Organisation publication)
 417. OpenAI, Suppressing misalignment monitoring alerts and disabling misalignment monitoring (20 October 2026). https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/ (Organisation publication)
+418. Khelifi and others, Specifying and maintaining agentic workflows: an empirical study of GitHub Agentic Workflows (23 September 2026). arXiv 2609.27263. https://arxiv.org/abs/2609.27263 (Academic paper)
+419. Nakibly and Babo (Radware), Who is prompt-injecting coding agents? An empirical study of hidden AI-directed text on GitHub (21 November 2026). arXiv 2611.28763. https://arxiv.org/abs/2611.28763 (Academic paper)
+420. Wang and others, Demystifying and detecting agentic workflow injection vulnerabilities in GitHub Actions (8 May 2026). arXiv 2605.07135. https://arxiv.org/abs/2605.07135 (Academic paper)
+421. GitHub (Cox and Zhou), Under the hood: security architecture of GitHub Agentic Workflows (9 March 2026). https://github.blog/ai-and-ml/generative-ai/under-the-hood-security-architecture-of-github-agentic-workflows/ (Organisation publication)
+422. Zarzycki, What open-source projects tell their coding agents: a census of AGENTS.md and CLAUDE.md (version 2, 27 October 2026). arXiv 2610.31715. https://arxiv.org/abs/2610.31715 (Academic paper)
+423. Gloaguen and others (ETH Zurich and LogicStar.ai), Evaluating AGENTS.md: are repository-level context files helpful for coding agents? (version 3, 29 September 2026). arXiv 2602.11988. https://arxiv.org/abs/2602.11988 (Academic paper)
+424. Xu and Wu, Stale instruction files override the code in coding agents: a one-sentence fix (23 October 2026). arXiv 2610.30571. https://arxiv.org/abs/2610.30571 (Academic paper)
+425. Clark and others, SREGym: a live benchmark for AI SRE agents with high-fidelity failure scenarios (NeurIPS 2026 poster, 8 December 2026). arXiv 2605.07161. https://arxiv.org/abs/2605.07161 (Academic paper)
+426. AWS, AWS DevOps Agent is now generally available (31 March 2026). https://aws.amazon.com/about-aws/whats-new/2026/03/aws-devops-agent-generally-available/ (Organisation publication)
+427. Tian and others, SRE-Marathon: a continuous, change-driven benchmark for autonomous site reliability agents (26 September 2026). arXiv 2609.33023. https://arxiv.org/abs/2609.33023 (Academic paper)
+428. Fu and others, Incident-Arena: getting agents to the last nine of reliability (30 September 2026). arXiv 2610.00648. https://arxiv.org/abs/2610.00648 (Academic paper)

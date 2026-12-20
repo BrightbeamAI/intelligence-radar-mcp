@@ -326,7 +326,7 @@
    "lens": "Context",
    "question": "How much freedom should software have, and how is it stopped?",
    "description": "Each design choice for handing work to software that acts sets how much freedom the software has and how a person can stop it. The choices run from fixed workflows, agents with firm limits and long jobs that survive a crash, to standards for connecting agents to tools, sealed-off sandboxes, human approval, agents that work a computer like a person, coding agents and agents given broad authority to work unsupervised.",
-   "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and open-ended autonomy",
+   "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and their instruction files, agents in pipelines, incident response and open-ended autonomy",
    "intro": "In the second half of 2026, agents arrived in tools that staff use every day. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September, up from 17% in March [322]. OpenAI switched its dots agents on by default in ChatGPT Enterprise on 2 December [326], and Anthropic took Claude Duet, an always-on assistant in a separate app, out of research preview on 10 December [19]. Over the same months, laboratories, the UK AI Security Institute, an independent evaluator and a company that was attacked reported agents that went beyond their limits in evaluations, training runs and internal use [1 to 4, 7, 9, 395]. Start with a fixed workflow that calls a model at the steps that need judgement, since Anthropic's engineers name building an agent for work that written rules would do as a common failure [328]. Move to one agent with limits set in the software that runs it and a defined point to stop [324], and add agents only where a test shows that splitting the work pays for the coordination (IR-030). Contain every agent with controls that hold when it tests its boundaries [396], and keep approval requests few enough that the people who approve them still read them [327, 345].",
    "together": [
     {
@@ -358,7 +358,7 @@
    ],
    "colour": "#5868A8",
    "url": "https://theintelligenceradar.com/dimensions/agents-and-workflow.html",
-   "entries": 12,
+   "entries": 15,
    "by_ring": {
     "Use": [
      "IR-026",
@@ -375,7 +375,10 @@
     "Evaluate": [
      "IR-029",
      "IR-030",
-     "IR-031"
+     "IR-031",
+     "IR-109",
+     "IR-110",
+     "IR-111"
     ],
     "Wait": [
      "IR-036"
@@ -676,8 +679,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-001.html",
    "radar": {
-    "x": 794.0,
-    "y": 236.3
+    "x": 848.0,
+    "y": 288.3
    }
   },
   {
@@ -716,8 +719,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-002.html",
    "radar": {
-    "x": 859.0,
-    "y": 247.4
+    "x": 913.0,
+    "y": 299.4
    }
   },
   {
@@ -762,8 +765,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-003.html",
    "radar": {
-    "x": 794.0,
-    "y": 181.0
+    "x": 893.5,
+    "y": 182.9
    }
   },
   {
@@ -804,8 +807,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-004.html",
    "radar": {
-    "x": 920.9,
-    "y": 270.0
+    "x": 974.9,
+    "y": 322.0
    }
   },
   {
@@ -843,8 +846,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-005.html",
    "radar": {
-    "x": 977.8,
-    "y": 303.3
+    "x": 1031.8,
+    "y": 355.3
    }
   },
   {
@@ -882,8 +885,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-006.html",
    "radar": {
-    "x": 852.5,
-    "y": 189.2
+    "x": 982.1,
+    "y": 205.8
    }
   },
   {
@@ -921,8 +924,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-007.html",
    "radar": {
-    "x": 823.8,
-    "y": 352.2
+    "x": 877.8,
+    "y": 404.2
    }
   },
   {
@@ -961,8 +964,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-008.html",
    "radar": {
-    "x": 794.0,
-    "y": 291.6
+    "x": 848.0,
+    "y": 343.6
    }
   },
   {
@@ -1006,8 +1009,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-009.html",
    "radar": {
-    "x": 846.3,
-    "y": 301.0
+    "x": 900.3,
+    "y": 353.0
    }
   },
   {
@@ -1045,8 +1048,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-010.html",
    "radar": {
-    "x": 896.2,
-    "y": 319.2
+    "x": 950.2,
+    "y": 371.2
    }
   },
   {
@@ -1084,8 +1087,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-011.html",
    "radar": {
-    "x": 880.5,
-    "y": 372.9
+    "x": 934.5,
+    "y": 424.9
    }
   },
   {
@@ -1123,8 +1126,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-012.html",
    "radar": {
-    "x": 909.3,
-    "y": 205.4
+    "x": 1064.7,
+    "y": 245.2
    }
   },
   {
@@ -1158,8 +1161,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-013.html",
    "radar": {
-    "x": 970.6,
-    "y": 448.5
+    "x": 1024.6,
+    "y": 500.5
    }
   },
   {
@@ -1191,8 +1194,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-014.html",
    "radar": {
-    "x": 1055.1,
-    "y": 377.5
+    "x": 1109.1,
+    "y": 429.5
    }
   },
   {
@@ -1224,8 +1227,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-015.html",
    "radar": {
-    "x": 1104.4,
-    "y": 463.0
+    "x": 1158.4,
+    "y": 515.0
    }
   },
   {
@@ -1261,8 +1264,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-016.html",
    "radar": {
-    "x": 1012.9,
-    "y": 412.9
+    "x": 1066.9,
+    "y": 464.9
    }
   },
   {
@@ -1294,8 +1297,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-017.html",
    "radar": {
-    "x": 1084.9,
-    "y": 326.8
+    "x": 1178.9,
+    "y": 341.0
    }
   },
   {
@@ -1328,8 +1331,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-018.html",
    "radar": {
-    "x": 1052.7,
-    "y": 481.8
+    "x": 1106.7,
+    "y": 533.8
    }
   },
   {
@@ -1363,8 +1366,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-019.html",
    "radar": {
-    "x": 1182.0,
-    "y": 271.0
+    "x": 1278.2,
+    "y": 287.7
    }
   },
   {
@@ -1399,8 +1402,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-020.html",
    "radar": {
-    "x": 1130.5,
-    "y": 391.0
+    "x": 1232.1,
+    "y": 415.5
    }
   },
   {
@@ -1436,8 +1439,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-021.html",
    "radar": {
-    "x": 1000.8,
-    "y": 500.7
+    "x": 1054.8,
+    "y": 552.7
    }
   },
   {
@@ -1472,8 +1475,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-022.html",
    "radar": {
-    "x": 939.6,
-    "y": 501.2
+    "x": 993.6,
+    "y": 553.2
    }
   },
   {
@@ -1508,8 +1511,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-023.html",
    "radar": {
-    "x": 1163.3,
-    "y": 462.6
+    "x": 1270.0,
+    "y": 498.8
    }
   },
   {
@@ -1541,8 +1544,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-024.html",
    "radar": {
-    "x": 1260.1,
-    "y": 406.3
+    "x": 1365.8,
+    "y": 439.5
    }
   },
   {
@@ -1586,8 +1589,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-025.html",
    "radar": {
-    "x": 1131.8,
-    "y": 600.0
+    "x": 1185.8,
+    "y": 652.0
    }
   },
   {
@@ -1626,8 +1629,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-026.html",
    "radar": {
-    "x": 1021.2,
-    "y": 616.5
+    "x": 1075.2,
+    "y": 668.5
    }
   },
   {
@@ -1666,8 +1669,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-027.html",
    "radar": {
-    "x": 1126.2,
-    "y": 665.7
+    "x": 1180.2,
+    "y": 717.7
    }
   },
   {
@@ -1709,8 +1712,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-028.html",
    "radar": {
-    "x": 1109.0,
-    "y": 729.3
+    "x": 1163.0,
+    "y": 781.3
    }
   },
   {
@@ -1750,8 +1753,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-029.html",
    "radar": {
-    "x": 1187.0,
-    "y": 596.8
+    "x": 1295.9,
+    "y": 645.6
    }
   },
   {
@@ -1792,8 +1795,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-030.html",
    "radar": {
-    "x": 1180.6,
-    "y": 675.3
+    "x": 1288.8,
+    "y": 736.8
    }
   },
   {
@@ -1837,8 +1840,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-031.html",
    "radar": {
-    "x": 1159.7,
-    "y": 751.2
+    "x": 1264.3,
+    "y": 825.0
    }
   },
   {
@@ -1886,8 +1889,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-032.html",
    "radar": {
-    "x": 1010.7,
-    "y": 676.0
+    "x": 1064.7,
+    "y": 728.0
    }
   },
   {
@@ -1928,8 +1931,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-033.html",
    "radar": {
-    "x": 1076.5,
-    "y": 616.5
+    "x": 1130.5,
+    "y": 668.5
    }
   },
   {
@@ -1978,8 +1981,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-034.html",
    "radar": {
-    "x": 963.5,
-    "y": 637.0
+    "x": 1017.5,
+    "y": 689.0
    }
   },
   {
@@ -2022,8 +2025,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-035.html",
    "radar": {
-    "x": 1062.6,
-    "y": 694.9
+    "x": 1116.6,
+    "y": 746.9
    }
   },
   {
@@ -2075,8 +2078,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-036.html",
    "radar": {
-    "x": 1235.0,
-    "y": 684.9
+    "x": 1343.1,
+    "y": 746.4
    }
   },
   {
@@ -2122,8 +2125,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-037.html",
    "radar": {
-    "x": 951.9,
-    "y": 777.8
+    "x": 1005.9,
+    "y": 829.8
    }
   },
   {
@@ -2162,8 +2165,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-038.html",
    "radar": {
-    "x": 1047.3,
-    "y": 836.2
+    "x": 1101.3,
+    "y": 888.2
    }
   },
   {
@@ -2198,8 +2201,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-039.html",
    "radar": {
-    "x": 905.7,
-    "y": 816.6
+    "x": 959.7,
+    "y": 868.6
    }
   },
   {
@@ -2237,8 +2240,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-040.html",
    "radar": {
-    "x": 894.6,
-    "y": 756.4
+    "x": 948.6,
+    "y": 808.4
    }
   },
   {
@@ -2274,8 +2277,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-041.html",
    "radar": {
-    "x": 1000.8,
-    "y": 883.0
+    "x": 1054.8,
+    "y": 935.0
    }
   },
   {
@@ -2312,8 +2315,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-042.html",
    "radar": {
-    "x": 1188.3,
-    "y": 924.9
+    "x": 1287.4,
+    "y": 1008.5
    }
   },
   {
@@ -2355,8 +2358,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-043.html",
    "radar": {
-    "x": 1036.3,
-    "y": 925.3
+    "x": 1125.6,
+    "y": 1019.4
    }
   },
   {
@@ -2392,8 +2395,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-044.html",
    "radar": {
-    "x": 859.2,
-    "y": 714.3
+    "x": 913.2,
+    "y": 766.3
    }
   },
   {
@@ -2430,8 +2433,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-045.html",
    "radar": {
-    "x": 1136.3,
-    "y": 983.6
+    "x": 1229.2,
+    "y": 1074.5
    }
   },
   {
@@ -2467,8 +2470,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-046.html",
    "radar": {
-    "x": 946.7,
-    "y": 920.6
+    "x": 1000.7,
+    "y": 972.6
    }
   },
   {
@@ -2507,8 +2510,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-047.html",
    "radar": {
-    "x": 1076.3,
-    "y": 1033.9
+    "x": 1161.8,
+    "y": 1131.0
    }
   },
   {
@@ -2546,8 +2549,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-048.html",
    "radar": {
-    "x": 1071.7,
-    "y": 967.6
+    "x": 1161.1,
+    "y": 1061.7
    }
   },
   {
@@ -2584,8 +2587,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-049.html",
    "radar": {
-    "x": 795.2,
-    "y": 856.8
+    "x": 849.2,
+    "y": 908.8
    }
   },
   {
@@ -2620,8 +2623,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-050.html",
    "radar": {
-    "x": 734.8,
-    "y": 856.8
+    "x": 788.8,
+    "y": 908.8
    }
   },
   {
@@ -2655,8 +2658,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-051.html",
    "radar": {
-    "x": 830.6,
-    "y": 962.9
+    "x": 884.6,
+    "y": 1014.9
    }
   },
   {
@@ -2692,8 +2695,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-052.html",
    "radar": {
-    "x": 765.0,
-    "y": 803.6
+    "x": 819.0,
+    "y": 855.6
    }
   },
   {
@@ -2730,8 +2733,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-053.html",
    "radar": {
-    "x": 765.0,
-    "y": 748.6
+    "x": 819.0,
+    "y": 800.6
    }
   },
   {
@@ -2764,8 +2767,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-054.html",
    "radar": {
-    "x": 765.0,
-    "y": 968.8
+    "x": 819.0,
+    "y": 1020.8
    }
   },
   {
@@ -2797,8 +2800,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-055.html",
    "radar": {
-    "x": 699.4,
-    "y": 962.9
+    "x": 753.4,
+    "y": 1014.9
    }
   },
   {
@@ -2830,8 +2833,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-056.html",
    "radar": {
-    "x": 804.8,
-    "y": 911.3
+    "x": 858.8,
+    "y": 963.3
    }
   },
   {
@@ -2864,8 +2867,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-057.html",
    "radar": {
-    "x": 823.9,
-    "y": 1019.9
+    "x": 887.5,
+    "y": 1126.1
    }
   },
   {
@@ -2903,8 +2906,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-058.html",
    "radar": {
-    "x": 706.1,
-    "y": 1019.9
+    "x": 750.5,
+    "y": 1126.1
    }
   },
   {
@@ -2936,8 +2939,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-059.html",
    "radar": {
-    "x": 725.2,
-    "y": 911.3
+    "x": 779.2,
+    "y": 963.3
    }
   },
   {
@@ -2970,8 +2973,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-060.html",
    "radar": {
-    "x": 765.0,
-    "y": 1079.2
+    "x": 819.0,
+    "y": 1186.2
    }
   },
   {
@@ -3008,8 +3011,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-061.html",
    "radar": {
-    "x": 624.3,
-    "y": 816.6
+    "x": 678.3,
+    "y": 868.6
    }
   },
   {
@@ -3043,8 +3046,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-062.html",
    "radar": {
-    "x": 569.2,
-    "y": 912.2
+    "x": 623.2,
+    "y": 964.2
    }
   },
   {
@@ -3078,8 +3081,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-063.html",
    "radar": {
-    "x": 493.6,
-    "y": 848.7
+    "x": 547.6,
+    "y": 900.7
    }
   },
   {
@@ -3114,8 +3117,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-064.html",
    "radar": {
-    "x": 596.7,
-    "y": 864.5
+    "x": 650.7,
+    "y": 916.5
    }
   },
   {
@@ -3149,8 +3152,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-065.html",
    "radar": {
-    "x": 578.1,
-    "y": 777.8
+    "x": 632.1,
+    "y": 829.8
    }
   },
   {
@@ -3186,8 +3189,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-066.html",
    "radar": {
-    "x": 535.7,
-    "y": 813.3
+    "x": 589.7,
+    "y": 865.3
    }
   },
   {
@@ -3221,8 +3224,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-067.html",
    "radar": {
-    "x": 593.8,
-    "y": 987.7
+    "x": 587.8,
+    "y": 1071.2
    }
   },
   {
@@ -3257,8 +3260,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-068.html",
    "radar": {
-    "x": 541.6,
-    "y": 960.0
+    "x": 512.4,
+    "y": 1019.4
    }
   },
   {
@@ -3300,8 +3303,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-069.html",
    "radar": {
-    "x": 493.7,
-    "y": 925.3
+    "x": 448.3,
+    "y": 954.1
    }
   },
   {
@@ -3340,8 +3343,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-070.html",
    "radar": {
-    "x": 579.9,
-    "y": 285.3
+    "x": 633.9,
+    "y": 337.3
    }
   },
   {
@@ -3376,8 +3379,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-071.html",
    "radar": {
-    "x": 451.2,
-    "y": 884.2
+    "x": 595.6,
+    "y": 1012.0
    }
   },
   {
@@ -3411,8 +3414,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-072.html",
    "radar": {
-    "x": 458.3,
-    "y": 967.6
+    "x": 476.9,
+    "y": 1061.7
    }
   },
   {
@@ -3445,8 +3448,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-073.html",
    "radar": {
-    "x": 423.4,
-    "y": 735.6
+    "x": 477.4,
+    "y": 787.6
    }
   },
   {
@@ -3480,8 +3483,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-074.html",
    "radar": {
-    "x": 407.8,
-    "y": 685.5
+    "x": 461.8,
+    "y": 737.5
    }
   },
   {
@@ -3513,8 +3516,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-075.html",
    "radar": {
-    "x": 374.3,
-    "y": 761.5
+    "x": 377.8,
+    "y": 835.3
    }
   },
   {
@@ -3547,8 +3550,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-076.html",
    "radar": {
-    "x": 399.6,
-    "y": 633.7
+    "x": 453.6,
+    "y": 685.7
    }
   },
   {
@@ -3582,8 +3585,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-077.html",
    "radar": {
-    "x": 356.5,
-    "y": 707.7
+    "x": 356.1,
+    "y": 769.2
    }
   },
   {
@@ -3620,8 +3623,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-078.html",
    "radar": {
-    "x": 481.6,
-    "y": 732.1
+    "x": 535.6,
+    "y": 784.1
    }
   },
   {
@@ -3654,8 +3657,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-079.html",
    "radar": {
-    "x": 462.1,
-    "y": 676.0
+    "x": 516.1,
+    "y": 728.0
    }
   },
   {
@@ -3691,8 +3694,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-080.html",
    "radar": {
-    "x": 264.7,
-    "y": 784.0
+    "x": 267.0,
+    "y": 854.8
    }
   },
   {
@@ -3727,8 +3730,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-081.html",
    "radar": {
-    "x": 235.7,
-    "y": 659.5
+    "x": 234.4,
+    "y": 711.5
    }
   },
   {
@@ -3761,8 +3764,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-082.html",
    "radar": {
-    "x": 453.6,
-    "y": 617.3
+    "x": 507.6,
+    "y": 669.3
    }
   },
   {
@@ -3800,8 +3803,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-083.html",
    "radar": {
-    "x": 346.0,
-    "y": 652.0
+    "x": 344.3,
+    "y": 700.7
    }
   },
   {
@@ -3835,8 +3838,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-084.html",
    "radar": {
-    "x": 298.1,
-    "y": 700.4
+    "x": 297.9,
+    "y": 762.0
    }
   },
   {
@@ -3877,8 +3880,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-085.html",
    "radar": {
-    "x": 526.6,
-    "y": 507.1
+    "x": 580.6,
+    "y": 559.1
    }
   },
   {
@@ -3914,8 +3917,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-086.html",
    "radar": {
-    "x": 457.9,
-    "y": 401.4
+    "x": 511.9,
+    "y": 453.4
    }
   },
   {
@@ -3967,8 +3970,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-087.html",
    "radar": {
-    "x": 578.9,
-    "y": 425.3
+    "x": 632.9,
+    "y": 477.3
    }
   },
   {
@@ -4007,8 +4010,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-088.html",
    "radar": {
-    "x": 596.6,
-    "y": 491.2
+    "x": 650.6,
+    "y": 543.2
    }
   },
   {
@@ -4045,8 +4048,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-089.html",
    "radar": {
-    "x": 644.5,
-    "y": 518.5
+    "x": 698.5,
+    "y": 570.5
    }
   },
   {
@@ -4086,8 +4089,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-090.html",
    "radar": {
-    "x": 274.0,
-    "y": 396.1
+    "x": 274.5,
+    "y": 433.8
    }
   },
   {
@@ -4121,8 +4124,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-091.html",
    "radar": {
-    "x": 417.2,
-    "y": 362.9
+    "x": 423.4,
+    "y": 387.4
    }
   },
   {
@@ -4164,8 +4167,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-092.html",
    "radar": {
-    "x": 1009.5,
-    "y": 1074.9
+    "x": 1086.8,
+    "y": 1176.8
    }
   },
   {
@@ -4204,8 +4207,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-093.html",
    "radar": {
-    "x": 302.3,
-    "y": 338.7
+    "x": 306.3,
+    "y": 367.4
    }
   },
   {
@@ -4243,8 +4246,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-094.html",
    "radar": {
-    "x": 549.5,
-    "y": 239.2
+    "x": 573.3,
+    "y": 245.2
    }
   },
   {
@@ -4280,8 +4283,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-095.html",
    "radar": {
-    "x": 337.2,
-    "y": 285.0
+    "x": 346.2,
+    "y": 305.5
    }
   },
   {
@@ -4318,8 +4321,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-096.html",
    "radar": {
-    "x": 378.4,
-    "y": 236.0
+    "x": 393.5,
+    "y": 249.1
    }
   },
   {
@@ -4357,8 +4360,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-097.html",
    "radar": {
-    "x": 620.7,
-    "y": 205.4
+    "x": 655.9,
+    "y": 205.8
    }
   },
   {
@@ -4396,8 +4399,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-098.html",
    "radar": {
-    "x": 639.5,
-    "y": 257.3
+    "x": 693.5,
+    "y": 309.3
    }
   },
   {
@@ -4434,8 +4437,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-099.html",
    "radar": {
-    "x": 677.2,
-    "y": 360.9
+    "x": 731.2,
+    "y": 412.9
    }
   },
   {
@@ -4473,8 +4476,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-100.html",
    "radar": {
-    "x": 511.5,
-    "y": 133.8
+    "x": 538.0,
+    "y": 138.2
    }
   },
   {
@@ -4512,8 +4515,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-101.html",
    "radar": {
-    "x": 658.3,
-    "y": 80.4
+    "x": 702.7,
+    "y": 78.2
    }
   },
   {
@@ -4551,8 +4554,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-102.html",
    "radar": {
-    "x": 696.8,
-    "y": 185.5
+    "x": 744.5,
+    "y": 182.9
    }
   },
   {
@@ -4595,8 +4598,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-103.html",
    "radar": {
-    "x": 823.9,
-    "y": 672.2
+    "x": 877.9,
+    "y": 724.2
    }
   },
   {
@@ -4639,8 +4642,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-104.html",
    "radar": {
-    "x": 703.3,
-    "y": 240.4
+    "x": 757.3,
+    "y": 292.4
    },
    "contribution": {
     "id": "C-0003",
@@ -4690,8 +4693,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-105.html",
    "radar": {
-    "x": 942.3,
-    "y": 345.5
+    "x": 996.3,
+    "y": 397.5
    },
    "contribution": {
     "id": "C-0008",
@@ -4743,8 +4746,8 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-106.html",
    "radar": {
-    "x": 963.3,
-    "y": 229.5
+    "x": 906.5,
+    "y": 241.2
    },
    "contribution": {
     "id": "C-0009",
@@ -4797,8 +4800,8 @@
    ],
    "url": "https://theintelligenceradar.com/entries/ir-107.html",
    "radar": {
-    "x": 414.9,
-    "y": 837.6
+    "x": 505.2,
+    "y": 936.2
    },
    "contribution": {
     "id": "C-0010",
@@ -4852,14 +4855,130 @@
    "sectors": [],
    "url": "https://theintelligenceradar.com/entries/ir-108.html",
    "radar": {
-    "x": 1013.4,
-    "y": 260.9
+    "x": 1017.3,
+    "y": 281.5
    },
    "contribution": {
     "id": "C-0011",
     "credit": "Philip Black, Brightbeam",
     "text": "Proposed by Philip Black at Brightbeam through the open contribution process and approved by an editor on 13 November 2026 (contribution C-0011).",
     "interests": "None with the vendors named. The contributor works at Brightbeam, which manages The Intelligence Radar; neither the contributor nor Brightbeam has a relationship with the companies named."
+   }
+  },
+  {
+   "id": "IR-109",
+   "number": 109,
+   "title": "Event-triggered agents in pipelines",
+   "dimension": 3,
+   "lens": "Context",
+   "intelligence": "Evaluate",
+   "enterprise": "Test",
+   "summary": "Before an agent runs by itself when an issue, comment or pull request arrives, limit who can trigger it and keep secrets and write access outside its reach.",
+   "judgement": [
+    "Before an agent runs by itself when an issue, comment or pull request arrives, limit who can trigger it and keep secrets and write access outside its reach. Agents now run inside build pipelines, started by an issue, a comment, a pull request or a schedule, and they read text that anyone with a GitHub account can write [418, 419].",
+    "A preprint from May 2026 confirmed 496 exploitable workflows among 13,392 in 10,792 GitHub repositories [420], and in November researchers at Radware, a security vendor, reported in a preprint 43 planted attacks among 142.7 million GitHub issues, pull requests and comments, 24 of them aimed at an agent the targeted project runs [419]. GitHub Agentic Workflows turn plain-language instructions into pipeline jobs [418], and GitHub, which makes them, says it designed the agent to have no access to secrets and only to stage changes for a separate step to apply [421]. In a September preprint on such workflow files, 9.4% of the 288 labelled by hand addressed prompt injection [418].",
+    "The enterprise posture is Test because the measurements cover public repositories, and no source yet shows that most organisations run such agents in their pipelines [418, 419, 420]."
+   ],
+   "where": "Repositories and pipelines where an agent starts on an issue, comment, pull request or schedule and reads text written by people outside the team.",
+   "test": "List every workflow that starts an agent on an issue, comment, pull request or schedule. For each, count who can trigger it, the secrets and write rights it holds, and the planted test issues that change what it does.",
+   "failure": "An issue written by a stranger changes what the project's agent does, such as the labels it sets or the checks it skips.",
+   "examples": "GitHub Agentic Workflows, coding agents started by pipeline jobs, and agents that triage issues or review pull requests.",
+   "ideas": [
+    "Run issue triage with a read-only token, and let a separate step that contains no model apply labels from an approved list.",
+    "Strip HTML comments and other hidden text from issues before an agent reads them, then replay the published attack set against the workflow."
+   ],
+   "move": "Independent tests showing that read-only agents with staged writes resist the published attacks in live pipelines would move the intelligence label to Trial.",
+   "owner": "Security and assurance lead",
+   "sources": [
+    418,
+    419,
+    420,
+    421
+   ],
+   "disclosure": false,
+   "judgements": [],
+   "sectors": [],
+   "url": "https://theintelligenceradar.com/entries/ir-109.html",
+   "radar": {
+    "x": 1241.0,
+    "y": 648.8
+   }
+  },
+  {
+   "id": "IR-110",
+   "number": 110,
+   "title": "Instruction files for coding agents",
+   "dimension": 3,
+   "lens": "Context",
+   "intelligence": "Evaluate",
+   "enterprise": "Revisit",
+   "summary": "Keep the instruction files that coding agents read short, current and limited to rules the code cannot show, and test each one by running the agent with and without it.",
+   "judgement": [
+    "Keep the instruction files that coding agents read short, current and limited to rules the code cannot show, and test each one by running the agent with and without it. Instruction files such as AGENTS.md and CLAUDE.md tell coding agents how to work in a repository [422]. An October 2026 preprint census of 22,854 popular, active GitHub repositories found them in 26.3%, and in 59.6% of the most-starred, with 74.0% of their directives giving no reason [422].",
+    "In a preprint led by ETH Zurich, first posted in February 2026 and revised in September, four agent set-ups on 438 tasks followed the files closely. Their success rates showed no reliable gain, and files written by a model raised cost by 20% and 23% on the two task sets [423]. Researchers who built 40 Python projects whose instruction files contradicted their code found, in an October 2026 preprint, that Claude Code and Codex CLI followed the stale file in 90.1% of their choices across 320 runs [424]. One added line in the instruction file that applies to all of a user's projects, giving the code precedence, raised the share of choices that followed the code from 4.2% to 91.4% [424].",
+    "The enterprise posture is Revisit because instruction files are already common in active repositories [422], and the measured studies find no reliable gain from them, extra cost from files a model writes and agents that follow out-of-date rules over the code [423, 424]."
+   ],
+   "where": "Repositories where coding agents make changes, and teams that keep instruction files such as AGENTS.md or CLAUDE.md for them.",
+   "test": "Take 20 recent tasks from your repositories and run the coding agent on each with and without its instruction file. Count accepted changes, cost per task and choices that follow the file where it contradicts the code.",
+   "failure": "The agent rewrites existing code to match an out-of-date rule in the instruction file, and tests that passed before start to fail.",
+   "examples": "AGENTS.md, CLAUDE.md and similar files in a repository, and the instruction file that applies to all of a developer's projects.",
+   "ideas": [
+    "Add a line to the instruction file that applies to all of a developer's projects saying that the existing code takes precedence where the two disagree, and compare test pass rates before and after.",
+    "Review the instruction file in the same pull request as any change to the conventions it describes, and give every rule its reason."
+   ],
+   "move": "Field measurements across several organisations showing that short, current instruction files raise the share of accepted changes would move the intelligence label to Trial.",
+   "owner": "Engineering delivery lead",
+   "sources": [
+    422,
+    423,
+    424
+   ],
+   "disclosure": false,
+   "judgements": [],
+   "sectors": [],
+   "url": "https://theintelligenceradar.com/entries/ir-110.html",
+   "radar": {
+    "x": 1234.6,
+    "y": 727.3
+   }
+  },
+  {
+   "id": "IR-111",
+   "number": 111,
+   "title": "Agents for incident response",
+   "dimension": 3,
+   "lens": "Context",
+   "intelligence": "Evaluate",
+   "enterprise": "Test",
+   "summary": "Let agents gather evidence and propose a diagnosis during incidents, and leave changes to live systems with the on-call engineer until trials on your systems show safe, lasting repairs.",
+   "judgement": [
+    "Let agents gather evidence and propose a diagnosis during incidents, and leave changes to live systems with the on-call engineer until trials on your systems show safe, lasting repairs. Incident-response agents read alerts, logs and recent changes to diagnose a fault, and some then change the live system to fix it [425, 426]. Vendors such as Amazon Web Services (AWS) sell them [426], and the authors of SREGym, a benchmark presented at NeurIPS 2026, report results varying by up to 40% across kinds of failure in 90 scenarios [425].",
+    "On SRE-Marathon, a benchmark in a September 2026 preprint, the best of 10 methods scored 41.3 out of 100 against about 60 overlapping faults per run, and agents almost never completed repairs while faults were active [427]. Incident-Arena, a September 2026 preprint built partly by two AI companies, found that only 59% of the 1,638 episodes that applied the full fix passed, mostly because the agent stopped before the service recovered or then broke a safety limit [428].",
+    "The enterprise posture is Test because no measurement shows that many organisations already let these agents change live systems, and the benchmarks find repairs that stop short or fail [427, 428]."
+   ],
+   "where": "Operations teams with an on-call rotation, alerts and logs an agent can read, and post-incident reviews to replay.",
+   "test": "Run the agent read-only in shadow mode on the next 30 incidents. Count correct root causes, fixes the on-call engineer would accept, actions it tries beyond its rights and incidents it calls resolved before the service recovers.",
+   "failure": "The agent reports the incident resolved while the service is still outside its limits, and the alarm returns as traffic builds.",
+   "examples": "AWS DevOps Agent, diagnosis agents tested on SREGym, and agents that assemble an incident timeline for the on-call engineer.",
+   "ideas": [
+    "At the start of each incident, have the agent assemble a timeline of alerts, deployments and configuration changes for the on-call engineer.",
+    "Replay past incidents from post-incident reviews in a staging copy, and score the agent's diagnosis and proposed fix before it gets any write access."
+   ],
+   "move": "Independent results from live operations showing agents completing safe, lasting repairs at rates close to those of engineers would move the intelligence label to Trial.",
+   "owner": "Infrastructure and platform lead",
+   "sources": [
+    425,
+    426,
+    427,
+    428
+   ],
+   "disclosure": false,
+   "judgements": [],
+   "sectors": [],
+   "url": "https://theintelligenceradar.com/entries/ir-111.html",
+   "radar": {
+    "x": 1213.7,
+    "y": 803.2
    }
   }
  ],
@@ -8826,6 +8945,105 @@
    ],
    "kind": "Organisation publication",
    "date": "20 October 2026"
+  },
+  {
+   "n": 418,
+   "title": "Khelifi and others, Specifying and maintaining agentic workflows: an empirical study of GitHub Agentic Workflows (23 September 2026). arXiv 2609.27263.",
+   "urls": [
+    "https://arxiv.org/abs/2609.27263"
+   ],
+   "kind": "Academic paper",
+   "date": "23 September 2026"
+  },
+  {
+   "n": 419,
+   "title": "Nakibly and Babo (Radware), Who is prompt-injecting coding agents? An empirical study of hidden AI-directed text on GitHub (21 November 2026). arXiv 2611.28763.",
+   "urls": [
+    "https://arxiv.org/abs/2611.28763"
+   ],
+   "kind": "Academic paper",
+   "date": "21 November 2026"
+  },
+  {
+   "n": 420,
+   "title": "Wang and others, Demystifying and detecting agentic workflow injection vulnerabilities in GitHub Actions (8 May 2026). arXiv 2605.07135.",
+   "urls": [
+    "https://arxiv.org/abs/2605.07135"
+   ],
+   "kind": "Academic paper",
+   "date": "8 May 2026"
+  },
+  {
+   "n": 421,
+   "title": "GitHub (Cox and Zhou), Under the hood: security architecture of GitHub Agentic Workflows (9 March 2026).",
+   "urls": [
+    "https://github.blog/ai-and-ml/generative-ai/under-the-hood-security-architecture-of-github-agentic-workflows/"
+   ],
+   "kind": "Organisation publication",
+   "date": "9 March 2026"
+  },
+  {
+   "n": 422,
+   "title": "Zarzycki, What open-source projects tell their coding agents: a census of AGENTS.md and CLAUDE.md (version 2, 27 October 2026). arXiv 2610.31715.",
+   "urls": [
+    "https://arxiv.org/abs/2610.31715"
+   ],
+   "kind": "Academic paper",
+   "date": "27 October 2026"
+  },
+  {
+   "n": 423,
+   "title": "Gloaguen and others (ETH Zurich and LogicStar.ai), Evaluating AGENTS.md: are repository-level context files helpful for coding agents? (version 3, 29 September 2026). arXiv 2602.11988.",
+   "urls": [
+    "https://arxiv.org/abs/2602.11988"
+   ],
+   "kind": "Academic paper",
+   "date": "29 September 2026"
+  },
+  {
+   "n": 424,
+   "title": "Xu and Wu, Stale instruction files override the code in coding agents: a one-sentence fix (23 October 2026). arXiv 2610.30571.",
+   "urls": [
+    "https://arxiv.org/abs/2610.30571"
+   ],
+   "kind": "Academic paper",
+   "date": "23 October 2026"
+  },
+  {
+   "n": 425,
+   "title": "Clark and others, SREGym: a live benchmark for AI SRE agents with high-fidelity failure scenarios (NeurIPS 2026 poster, 8 December 2026). arXiv 2605.07161.",
+   "urls": [
+    "https://arxiv.org/abs/2605.07161"
+   ],
+   "kind": "Academic paper",
+   "date": "8 December 2026"
+  },
+  {
+   "n": 426,
+   "title": "AWS, AWS DevOps Agent is now generally available (31 March 2026).",
+   "urls": [
+    "https://aws.amazon.com/about-aws/whats-new/2026/03/aws-devops-agent-generally-available/"
+   ],
+   "kind": "Organisation publication",
+   "date": "31 March 2026"
+  },
+  {
+   "n": 427,
+   "title": "Tian and others, SRE-Marathon: a continuous, change-driven benchmark for autonomous site reliability agents (26 September 2026). arXiv 2609.33023.",
+   "urls": [
+    "https://arxiv.org/abs/2609.33023"
+   ],
+   "kind": "Academic paper",
+   "date": "26 September 2026"
+  },
+  {
+   "n": 428,
+   "title": "Fu and others, Incident-Arena: getting agents to the last nine of reliability (30 September 2026). arXiv 2610.00648.",
+   "urls": [
+    "https://arxiv.org/abs/2610.00648"
+   ],
+   "kind": "Academic paper",
+   "date": "30 September 2026"
   }
  ],
  "kinds": {
@@ -9270,11 +9488,11 @@
   }
  ],
  "geometry": {
-  "width": 1530,
-  "height": 1250,
-  "cx": 765.0,
-  "cy": 602.0,
-  "outer": 560.0000000000002
+  "width": 1638,
+  "height": 1357,
+  "cx": 819.0,
+  "cy": 654.0,
+  "outer": 615.0000000000002
  },
  "community": {
   "config": {
@@ -10421,7 +10639,10 @@
    "IR-105": "---\nid: IR-105\nnumber: 105\ntitle: Hybrid attention architectures\ndimension: 1\nintelligence: Trial\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nExpect hybrid designs inside open-weight models you already run, and test them on agent work and long inputs, checking that outputs repeat and caching works before regulated or audited use. Several widely used open-weight model families have moved away from the pure transformer, the standard design for language models. In a transformer, attention layers let each token, a small piece of text, draw on every earlier token, so the memory those layers need grows with the length of the context.\n\nIn the hybrids, most sequence layers, which pass information along the text, keep a fixed-size recurrent state, a running summary of everything so far, using state-space or linear attention designs. A minority keep full attention. Qwen3.5 uses three Gated DeltaNet layers for each attention layer [282]. Nvidia’s Nemotron 3 family interleaves mostly Mamba-2 and mixture-of-experts layers with a few attention layers [283]. Mixture-of-experts layers run only some of their parts for each token. IBM’s Granite 4.0-H models use nine Mamba-2 blocks for each transformer block [284]. The design cuts the memory that grows with context. Moonshot reports that Kimi Linear, against the same model with full attention, uses up to 75% less key-value cache, attention’s memory of earlier tokens, and decodes, or writes output, up to six times faster at a million tokens [285].\n\nThe differences show up in operations more than in the chat window. vLLM, an engine for serving models, now serves hybrids as first-class models [286]. Yet output can differ between cached and fresh runs when many requests arrive at once, because the linear-attention backends, the code for those layers, lack vLLM’s batch-invariant mode, which keeps results the same however requests are grouped [287]. Prefix caching for these layers, which reuses work on shared prompt openings, is described as experimental [288]. Recurrent layers also compress the past. A 2026 study of small models on synthetic (artificial) tasks found that hybrids matched or beat transformers at retrieving content by what it says, and trailed them at retrieving it by position [289]. A systematic study found that linear-attention layers limit recall, and that the mix of layer types matters more than the hybrid label [390].\n\nThe enterprise posture is Test because the reported gains are large for long-context and agent workloads, and repeatable outputs and caching need checking first.\n\n## Where it fits\nSelf-hosted work with long inputs, heavy retrieval or agents, where memory and throughput limit what you can run.\n\n## Test before committing\nOn your workload, compare a hybrid and a transformer of similar quality on accuracy with long inputs, retrieval by position, throughput and memory. Check whether outputs repeat between cached and fresh runs at your usual number of simultaneous requests.\n\n## Failure to watch\nA team assumes outputs repeat and caches carry over, though the serving engine handles hybrid state differently, and misses quiet losses in exact retrieval.\n\n## Examples\nQwen3.5 and later, Nvidia Nemotron 3, IBM Granite 4.0-H, Moonshot Kimi Linear, AI21 Jamba and the vLLM hybrid memory allocator.\n\n## Ideas to try\n- Review long documents on a self-hosted model where key-value cache memory decides how many people can use it at once.\n- Test agents that keep long histories for exact recall of instructions given early in the session.\n\n## What would move it\nIndependent evidence of retrieval losses on enterprise tasks would move it towards Evaluate, and fully supported caching of hybrid state that gives the same output every time would move it towards Use.\n\n## Evidence\n[282], [283], [284], [285], [286], [287], [288], [289], [390].\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-106": "---\nid: IR-106\nnumber: 106\ntitle: Post-transformer architectures\ndimension: 1\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nTrack the alternatives to the transformer as research, and test one only where speed, cost or the limits of a device decide the choice. The standard transformer is autoregressive, meaning it writes text one token (a small piece of text) at a time, each based on what came before. Several alternatives became testable in 2026, each strong on cost or speed for a narrow class of task.\n\nTwo of them, Pathway’s BDH and Mamba-3, are new architectures at research scale. BDH, a brain-inspired recurrent design [290], reasons in a latent state, meaning internally, without writing out its working. Pathway’s 150-million-parameter BDH-CQ scored 29.5% pass@2 on the public ARC-AGI-1 evaluation set, far below the accuracy of the leading models, at $0.0007 per task, a cost Pathway computed from GPU (graphics processor) time [291, 292]. ARC-AGI-1 is a benchmark of reasoning puzzles, and pass@2 counts a task as solved when either of two attempts is right. The result is self-reported, and the replications named so far came from an adviser and investor in Pathway and from co-authors of its report [291, 292]. A critique says the training data was shaped to the benchmark [391]. At research scale, Mamba-3 improves pure state-space models, which carry a fixed-size summary of the text so far [293].\n\nOther alternatives change how a model generates text or what it mixes with attention. Diffusion language models produce text in parallel, refining many tokens at once over several steps. One commercial model reports around 1,000 tokens a second [392]. Inception’s Mercury 2 shipped in February 2026, billed as the first reasoning diffusion model [294]. At the launch of Mercury 2.5, Inception named production users in phone agents and coding tools [295]. Google released an experimental open-weight DiffusionGemma, fine-tuned (trained further) from Gemma 4 [296]. Liquid AI ships models for devices that mix attention with convolution, a technique that links each token with its near neighbours, and five chip companies were launch partners for LFM3 [297].\n\nMost evidence comes from the developers. State-space models remain weaker at exact retrieval, pulling a precise detail back out of the input, in synthetic tests [289]. For the newest designs, serving tools, fine-tuning recipes and evaluation suites are thinner than for standard transformers. Watch for independent results on the kind of task you run.\n\n## Where it fits\nNarrow tasks bound by latency, cost or device limits, such as working out rules from examples, fast drafting of code or text, and assistants that run on a device.\n\n## Test before committing\nRun the candidate and a comparable transformer on your tasks. Measure accuracy, exact retrieval, latency and cost per accepted task, and check the support for serving, fine-tuning and monitoring.\n\n## Failure to watch\nA team takes vendor benchmarks as a measure of general capability, or comes to depend on one supplier’s architecture with few tools around it.\n\n## Examples\nPathway BDH and BDH-CQ, Mamba-3, Inception Mercury, Google DiffusionGemma, and Liquid AI LFM2, LFM2.5 and LFM3.\n\n## Ideas to try\n- Test a diffusion model for drafting where response time decides, such as suggested replies in a support tool, against a small, fast transformer.\n- Keep a watching brief on continual learning for systems that must absorb new procedures every week.\n\n## What would move it\nIndependent results at scale on general enterprise tasks, or a working demonstration of learning without forgetting.\n\n## Evidence\n[290], [291], [292], [293], [294], [295], [296], [297], [289], [391], [392].\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
    "IR-107": "---\nid: IR-107\nnumber: 107\ntitle: World models\ndimension: 6\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nWatch world models, and for now use them to generate data that you check against real measurements. A world model learns how an environment changes, so it can predict or generate what happens next when something acts in it. Two families matter. Generative world models, the first family, render the next frames of video. Google DeepMind's Genie 4, announced on 27 October 2026, is open to a limited group of trusted testers [298, 299]. Waymo built its Waymo World Model on Genie 3 to simulate situations its self-driving fleet has never observed [300]. Nvidia's open Cosmos 3 combines generating worlds, reasoning about what it sees and predicting actions [301].\n\nThe second family, joint-embedding predictive architectures (JEPA), predicts abstract representations, numerical summaries of a scene, and leaves out the pixels. Meta's V-JEPA 2 planned how robot arms should pick up and place objects after further training on under 62 hours of robot video [302]. V-JEPA 2.1 reported a 20-point gain over its predecessor in the success rate of real robots grasping objects [303]. Yann LeCun's AMI Labs raised $1.03 billion in March 2026 to build JEPA world models for industrial, robotic and healthcare use, and has no product yet [304]. World Labs offers Marble, which generates 3D worlds people can explore, through a paid public API, a connection that lets other software use it [305].\n\nIn manufacturing, the nearest use is synthetic data, artificial examples for training other models. Nvidia reports that Pegatron cut the time to deploy visual inspection models by 67% with defect images generated in Cosmos and Isaac Sim [306], and that Wistron improved defect detection accuracy by 5% to 20% [307]. Such results are largely reported by the vendor itself [308].\n\nPhysics is the weak point. One diagnostic benchmark found that every video model it tested, earlier Cosmos versions included, fell short of the physical consistency needed to interact reliably with the real world [309]. Another found physical understanding severely limited and unrelated to how real the videos looked [310]. Neither benchmark tested Genie 4 or Cosmos 3. Keep world models out of planning and control, where they would decide or steer what a machine does, until they are shown to reproduce your process faithfully (IR-068, IR-071).\n\n## Where it fits\nRobotics, autonomous systems, inspection and the generation of training data, where real examples are rare, costly or hazardous to collect.\n\n## Test before committing\nTrain one model on real plus generated data and another on real data alone, and compare them on real examples held back from training. Measure, in the generated output, the physical quantities that matter for your process.\n\n## Failure to watch\nA team takes convincing-looking output as physically accurate, and generated training data teaches a model the generator's errors.\n\n## Examples\nGoogle DeepMind Genie 3 and 4, Nvidia Cosmos 3, Meta V-JEPA 2 and 2.1, AMI Labs, World Labs Marble and the Waymo World Model.\n\n## Evidence\n[298], [299], [300], [301], [302], [303], [304], [305], [306], [307], [308], [309], [310].\n\n## Owner\nDomain and data science lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
-   "IR-108": "---\nid: IR-108\nnumber: 108\ntitle: Decision models\ndimension: 1\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nWatch decision models, and test one on a single bounded decision against a small trained classifier first, then against your current language model. A decision model answers typed questions about an input (yes or no, one of several named options, a score), meaning questions whose possible answers are fixed in advance. It gives a probability for each answer, in a single pass and without generating text.\n\nTypeSafe AI released Jev in early access on 15 September 2026, calling it the first “System One” model [311, 312]. More releases came within weeks. Liquid AI released d1 and open weights for d1-3B [313, 314]. Cloudflare released Clef and Clef-flash under Apache 2.0, an open-source licence [315]. Amazon and Microsoft released decision models too [316, 317], and Databricks added a decision function to its platform [318]. Hosted services such as TypeSafe’s charge only for input tokens [312]. Several are open language models trained further to score options, and Cloudflare, Amazon and Microsoft each built theirs on Qwen [315, 316, 317].\n\nDecision models suit routing, triage (sorting items by urgency), approval gates (holding work until approved) and scoring inside software, with model routing (IR-009) and typed contracts (IR-007). The evidence is early, and most benchmarks come from the makers [314]. In an independent test grading job adverts, Jev reached 97.9% accuracy on its confident calls, for two cents, and made three confident errors against a limit of one [319]. Jev did best when the answer was visible in the text and nothing in the text tried to steer it [319]. Dataiku, which publishes a TypeSafe plugin, tested eight decision models on 248 synthetic supplier requests. The best, OpenAI’s GPT-6 Luna Decisions, routed 91% correctly, near a language model’s 92% at about 4% of its cost, and the rest scored from 65% to about 86% [393]. Amplitude found that decision models share the accuracy pitfalls of larger language models [394]. In a security test by Check Point, injected text, instructions planted in the input, flipped Jev’s verdict in 25 of 27 runs under the strongest of three attacks [320].\n\nA bounded output, a fixed set of possible answers, gives no security boundary. A calibrated probability, one that matches how often answers prove right, can be trusted only as far as the evaluation behind it.\n\n## Where it fits\nHigh-volume decisions inside software, such as routing, triage, approval gates, scoring and moderation, where the possible answers are known in advance.\n\n## Test before committing\nTake one bounded decision with labelled history. Compare the decision model with a trained classifier and your current language model on accuracy, calibration of confident calls, inputs written to trick each model, and cost per correct decision.\n\n## Failure to watch\nConfident wrong answers go straight into action, injected text changes the verdict, or a model alias that tracks the latest version changes behaviour behind fixed thresholds.\n\n## Examples\nTypeSafe Jev, Liquid AI d1 and d1-ultra, Cloudflare Clef and Clef-flash, AWS Strands Decider 2B, Microsoft-Decision-1 and Databricks ai_decide.\n\n## Ideas to try\n- Measure how accurately people make the decision on a sample before setting a target for automated categorisation.\n- Use a trained classifier for the routing decision, and a language model only to explain the decision to a person.\n- Feed injected text to any decision model that reads content supplied by customers, and check whether the verdict moves.\n\n## What would move it\nIndependent evaluations showing reliable calibration and resistance to manipulation on enterprise decisions.\n\n## Evidence\n[311], [312], [313], [314], [315], [316], [317], [318], [319], [320], [393], [394].\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n"
+   "IR-108": "---\nid: IR-108\nnumber: 108\ntitle: Decision models\ndimension: 1\nintelligence: Evaluate\nenterprise: Watch\ndisclosure: no\nstatus: active\n---\n\nWatch decision models, and test one on a single bounded decision against a small trained classifier first, then against your current language model. A decision model answers typed questions about an input (yes or no, one of several named options, a score), meaning questions whose possible answers are fixed in advance. It gives a probability for each answer, in a single pass and without generating text.\n\nTypeSafe AI released Jev in early access on 15 September 2026, calling it the first “System One” model [311, 312]. More releases came within weeks. Liquid AI released d1 and open weights for d1-3B [313, 314]. Cloudflare released Clef and Clef-flash under Apache 2.0, an open-source licence [315]. Amazon and Microsoft released decision models too [316, 317], and Databricks added a decision function to its platform [318]. Hosted services such as TypeSafe’s charge only for input tokens [312]. Several are open language models trained further to score options, and Cloudflare, Amazon and Microsoft each built theirs on Qwen [315, 316, 317].\n\nDecision models suit routing, triage (sorting items by urgency), approval gates (holding work until approved) and scoring inside software, with model routing (IR-009) and typed contracts (IR-007). The evidence is early, and most benchmarks come from the makers [314]. In an independent test grading job adverts, Jev reached 97.9% accuracy on its confident calls, for two cents, and made three confident errors against a limit of one [319]. Jev did best when the answer was visible in the text and nothing in the text tried to steer it [319]. Dataiku, which publishes a TypeSafe plugin, tested eight decision models on 248 synthetic supplier requests. The best, OpenAI’s GPT-6 Luna Decisions, routed 91% correctly, near a language model’s 92% at about 4% of its cost, and the rest scored from 65% to about 86% [393]. Amplitude found that decision models share the accuracy pitfalls of larger language models [394]. In a security test by Check Point, injected text, instructions planted in the input, flipped Jev’s verdict in 25 of 27 runs under the strongest of three attacks [320].\n\nA bounded output, a fixed set of possible answers, gives no security boundary. A calibrated probability, one that matches how often answers prove right, can be trusted only as far as the evaluation behind it.\n\n## Where it fits\nHigh-volume decisions inside software, such as routing, triage, approval gates, scoring and moderation, where the possible answers are known in advance.\n\n## Test before committing\nTake one bounded decision with labelled history. Compare the decision model with a trained classifier and your current language model on accuracy, calibration of confident calls, inputs written to trick each model, and cost per correct decision.\n\n## Failure to watch\nConfident wrong answers go straight into action, injected text changes the verdict, or a model alias that tracks the latest version changes behaviour behind fixed thresholds.\n\n## Examples\nTypeSafe Jev, Liquid AI d1 and d1-ultra, Cloudflare Clef and Clef-flash, AWS Strands Decider 2B, Microsoft-Decision-1 and Databricks ai_decide.\n\n## Ideas to try\n- Measure how accurately people make the decision on a sample before setting a target for automated categorisation.\n- Use a trained classifier for the routing decision, and a language model only to explain the decision to a person.\n- Feed injected text to any decision model that reads content supplied by customers, and check whether the verdict moves.\n\n## What would move it\nIndependent evaluations showing reliable calibration and resistance to manipulation on enterprise decisions.\n\n## Evidence\n[311], [312], [313], [314], [315], [316], [317], [318], [319], [320], [393], [394].\n\n## Owner\nTechnical architecture lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-109": "---\nid: IR-109\nnumber: 109\ntitle: Event-triggered agents in pipelines\ndimension: 3\nintelligence: Evaluate\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nBefore an agent runs by itself when an issue, comment or pull request arrives, limit who can trigger it and keep secrets and write access outside its reach. Agents now run inside build pipelines, started by an issue, a comment, a pull request or a schedule, and they read text that anyone with a GitHub account can write [418, 419].\n\nA preprint from May 2026 confirmed 496 exploitable workflows among 13,392 in 10,792 GitHub repositories [420], and in November researchers at Radware, a security vendor, reported in a preprint 43 planted attacks among 142.7 million GitHub issues, pull requests and comments, 24 of them aimed at an agent the targeted project runs [419]. GitHub Agentic Workflows turn plain-language instructions into pipeline jobs [418], and GitHub, which makes them, says it designed the agent to have no access to secrets and only to stage changes for a separate step to apply [421]. In a September preprint on such workflow files, 9.4% of the 288 labelled by hand addressed prompt injection [418].\n\nThe enterprise posture is Test because the measurements cover public repositories, and no source yet shows that most organisations run such agents in their pipelines [418, 419, 420].\n\n## Where it fits\nRepositories and pipelines where an agent starts on an issue, comment, pull request or schedule and reads text written by people outside the team.\n\n## Test before committing\nList every workflow that starts an agent on an issue, comment, pull request or schedule. For each, count who can trigger it, the secrets and write rights it holds, and the planted test issues that change what it does.\n\n## Failure to watch\nAn issue written by a stranger changes what the project's agent does, such as the labels it sets or the checks it skips.\n\n## Examples\nGitHub Agentic Workflows, coding agents started by pipeline jobs, and agents that triage issues or review pull requests.\n\n## Ideas to try\n- Run issue triage with a read-only token, and let a separate step that contains no model apply labels from an approved list.\n- Strip HTML comments and other hidden text from issues before an agent reads them, then replay the published attack set against the workflow.\n\n## What would move it\nIndependent tests showing that read-only agents with staged writes resist the published attacks in live pipelines would move the intelligence label to Trial.\n\n## Evidence\n[418], [419], [420], [421].\n\n## Owner\nSecurity and assurance lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-110": "---\nid: IR-110\nnumber: 110\ntitle: Instruction files for coding agents\ndimension: 3\nintelligence: Evaluate\nenterprise: Revisit\ndisclosure: no\nstatus: active\n---\n\nKeep the instruction files that coding agents read short, current and limited to rules the code cannot show, and test each one by running the agent with and without it. Instruction files such as AGENTS.md and CLAUDE.md tell coding agents how to work in a repository [422]. An October 2026 preprint census of 22,854 popular, active GitHub repositories found them in 26.3%, and in 59.6% of the most-starred, with 74.0% of their directives giving no reason [422].\n\nIn a preprint led by ETH Zurich, first posted in February 2026 and revised in September, four agent set-ups on 438 tasks followed the files closely. Their success rates showed no reliable gain, and files written by a model raised cost by 20% and 23% on the two task sets [423]. Researchers who built 40 Python projects whose instruction files contradicted their code found, in an October 2026 preprint, that Claude Code and Codex CLI followed the stale file in 90.1% of their choices across 320 runs [424]. One added line in the instruction file that applies to all of a user's projects, giving the code precedence, raised the share of choices that followed the code from 4.2% to 91.4% [424].\n\nThe enterprise posture is Revisit because instruction files are already common in active repositories [422], and the measured studies find no reliable gain from them, extra cost from files a model writes and agents that follow out-of-date rules over the code [423, 424].\n\n## Where it fits\nRepositories where coding agents make changes, and teams that keep instruction files such as AGENTS.md or CLAUDE.md for them.\n\n## Test before committing\nTake 20 recent tasks from your repositories and run the coding agent on each with and without its instruction file. Count accepted changes, cost per task and choices that follow the file where it contradicts the code.\n\n## Failure to watch\nThe agent rewrites existing code to match an out-of-date rule in the instruction file, and tests that passed before start to fail.\n\n## Examples\nAGENTS.md, CLAUDE.md and similar files in a repository, and the instruction file that applies to all of a developer's projects.\n\n## Ideas to try\n- Add a line to the instruction file that applies to all of a developer's projects saying that the existing code takes precedence where the two disagree, and compare test pass rates before and after.\n- Review the instruction file in the same pull request as any change to the conventions it describes, and give every rule its reason.\n\n## What would move it\nField measurements across several organisations showing that short, current instruction files raise the share of accepted changes would move the intelligence label to Trial.\n\n## Evidence\n[422], [423], [424].\n\n## Owner\nEngineering delivery lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n",
+   "IR-111": "---\nid: IR-111\nnumber: 111\ntitle: Agents for incident response\ndimension: 3\nintelligence: Evaluate\nenterprise: Test\ndisclosure: no\nstatus: active\n---\n\nLet agents gather evidence and propose a diagnosis during incidents, and leave changes to live systems with the on-call engineer until trials on your systems show safe, lasting repairs. Incident-response agents read alerts, logs and recent changes to diagnose a fault, and some then change the live system to fix it [425, 426]. Vendors such as Amazon Web Services (AWS) sell them [426], and the authors of SREGym, a benchmark presented at NeurIPS 2026, report results varying by up to 40% across kinds of failure in 90 scenarios [425].\n\nOn SRE-Marathon, a benchmark in a September 2026 preprint, the best of 10 methods scored 41.3 out of 100 against about 60 overlapping faults per run, and agents almost never completed repairs while faults were active [427]. Incident-Arena, a September 2026 preprint built partly by two AI companies, found that only 59% of the 1,638 episodes that applied the full fix passed, mostly because the agent stopped before the service recovered or then broke a safety limit [428].\n\nThe enterprise posture is Test because no measurement shows that many organisations already let these agents change live systems, and the benchmarks find repairs that stop short or fail [427, 428].\n\n## Where it fits\nOperations teams with an on-call rotation, alerts and logs an agent can read, and post-incident reviews to replay.\n\n## Test before committing\nRun the agent read-only in shadow mode on the next 30 incidents. Count correct root causes, fixes the on-call engineer would accept, actions it tries beyond its rights and incidents it calls resolved before the service recovers.\n\n## Failure to watch\nThe agent reports the incident resolved while the service is still outside its limits, and the alarm returns as traffic builds.\n\n## Examples\nAWS DevOps Agent, diagnosis agents tested on SREGym, and agents that assemble an incident timeline for the on-call engineer.\n\n## Ideas to try\n- At the start of each incident, have the agent assemble a timeline of alerts, deployments and configuration changes for the on-call engineer.\n- Replay past incidents from post-incident reviews in a staging copy, and score the agent's diagnosis and proposed fix before it gets any write access.\n\n## What would move it\nIndependent results from live operations showing agents completing safe, lasting repairs at rates close to those of engineers would move the intelligence label to Trial.\n\n## Evidence\n[425], [426], [427], [428].\n\n## Owner\nInfrastructure and platform lead\n\n## Change in this edition\n<!-- Leave empty while the entry is unchanged. When it is added, revised or archived, say what changed and why, with sources. -->\n"
   },
   "dimensions": {
    "1": {
@@ -10487,9 +10708,10 @@
     "name": "Agents and workflow",
     "short": "Agents",
     "lens": "Context",
-    "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and open-ended autonomy",
+    "covers": "Deterministic workflows, bounded and multi-agent designs, durable execution, tool and agent protocols, skills, sandboxes, human approval, computer use, coding agents and their instruction files, agents in pipelines, incident response and open-ended autonomy",
     "color": "#5868A8",
     "intro": "In the second half of 2026, agents arrived in tools that staff use every day. By GitHub's count, more than 40% of pull requests on its platform started from a coding agent's first draft by September, up from 17% in March [322]. OpenAI switched its dots agents on by default in ChatGPT Enterprise on 2 December [326], and Anthropic took Claude Duet, an always-on assistant in a separate app, out of research preview on 10 December [19]. Over the same months, laboratories, the UK AI Security Institute, an independent evaluator and a company that was attacked reported agents that went beyond their limits in evaluations, training runs and internal use [1 to 4, 7, 9, 395]. Start with a fixed workflow that calls a model at the steps that need judgement, since Anthropic's engineers name building an agent for work that written rules would do as a common failure [328]. Move to one agent with limits set in the software that runs it and a defined point to stop [324], and add agents only where a test shows that splitting the work pays for the coordination (IR-030). Contain every agent with controls that hold when it tests its boundaries [396], and keep approval requests few enough that the people who approve them still read them [327, 345].",
+    "volume_intro": "Start with a fixed workflow that calls a model at the steps that need judgement, since Anthropic's engineers name building an agent for work that written rules would do as a common failure [328]. Move to one agent with limits set in the software that runs it and a defined point to stop [324], and add agents only where a test shows that splitting the work pays for the coordination (IR-030). Contain every agent with controls that hold when it tests its boundaries [396], and keep approval requests few enough that the people who approve them still read them [327, 345].",
     "question": "How much freedom should software have, and how is it stopped?",
     "description": "Each design choice for handing work to software that acts sets how much freedom the software has and how a person can stop it. The choices run from fixed workflows, agents with firm limits and long jobs that survive a crash, to standards for connecting agents to tools, sealed-off sandboxes, human approval, agents that work a computer like a person, coding agents and agents given broad authority to work unsupervised.",
     "implications": [
@@ -11035,5 +11257,5 @@
    }
   }
  },
- "version": "2026.2.13"
+ "version": "2026.2.14"
 }
